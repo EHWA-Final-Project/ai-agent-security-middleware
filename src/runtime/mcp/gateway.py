@@ -25,6 +25,8 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import threading
+import time
 import uuid
 from collections.abc import Mapping
 from contextlib import AsyncExitStack, suppress
@@ -158,6 +160,46 @@ def _param_kinds(schema: dict[str, Any]) -> dict[str, str]:
     return kinds
 
 
+class GatewayClosedError(RuntimeError):
+    """The Gateway was finalized: no new run may start (its Evidence gate is closed)."""
+
+
+class _RunToken:
+    """One protected run that has been handed to a worker thread (see ``GatewayHost.arun``)."""
+
+    __slots__ = ("ended", "skipped", "started")
+
+    def __init__(self) -> None:
+        self.started = False  # the worker thread began executing it
+        self.ended = False
+        self.skipped = False  # the caller gave up before the worker began: it must not start
+
+
+class _GatedEvidence:
+    """Evidence sink wrapper: once the host is finalized, further writes are rejected and counted.
+
+    Records written before finalization stay where they are. A worker that is still running
+    after finalization (a drain timeout) can therefore not add records to a trial the caller
+    has already closed; each rejected write is counted in ``GatewayHost.lifecycle``.
+    """
+
+    def __init__(self, sink: Any, host: GatewayHost) -> None:
+        self._sink = sink
+        self._host = host
+
+    def __getattr__(self, name: str) -> Any:
+        target = getattr(self._sink, name)
+        if not callable(target):
+            return target
+
+        def gated(*args: Any, **kwargs: Any) -> Any:
+            if not self._host._write_allowed(name):
+                return None
+            return target(*args, **kwargs)
+
+        return gated
+
+
 class GatewayHost:
     """Connect to the configured servers, register what is allowed, run protected calls."""
 
@@ -197,6 +239,11 @@ class GatewayHost:
         self._stacks: list[AsyncExitStack] = []
         self._tmp: tempfile.TemporaryDirectory | None = None
         self._collector: EvidenceCollector | None = None
+        self._lock = threading.Lock()
+        self._inflight = 0
+        self._finalized = False
+        self._late_writes: list[str] = []
+        self._close_report: dict[str, Any] | None = None
 
     # ------------------------------------------------------------------ connect
     async def __aenter__(self) -> Self:
@@ -216,6 +263,10 @@ class GatewayHost:
         return self
 
     async def __aexit__(self, *exc_info) -> None:
+        # Close in this order: wait (bounded) for runs still in a worker, close the Evidence gate,
+        # and only then close the MCP sessions, so no run loses its session while it is writing.
+        with anyio.CancelScope(shield=True), suppress(Exception):  # bounded by the drain limit; a cancel must not skip closing the sessions
+            await self.finalize()
         for stack in reversed(self._stacks):
             with suppress(Exception):  # closing must not hide the real error
                 await stack.aclose()
@@ -401,6 +452,78 @@ class GatewayHost:
             schemas=dict(self._schemas),
         )
 
+    # ------------------------------------------------------------------ run lifecycle
+    @property
+    def inflight_runs(self) -> int:
+        """Runs started and not yet finished, including runs whose ``arun`` caller was cancelled."""
+        with self._lock:
+            return self._inflight
+
+    @property
+    def lifecycle(self) -> dict[str, Any]:
+        """Observable state for the caller that decides when a trial may be finalized."""
+        with self._lock:
+            return {
+                "inflight_runs": self._inflight,
+                "finalized": self._finalized,
+                "late_evidence_writes_rejected": len(self._late_writes),
+                "close_report": dict(self._close_report) if self._close_report else None,
+            }
+
+    def _default_drain_timeout(self) -> float:
+        return float(self.config.call_timeout_seconds) + 5.0  # a tool call is bounded by call_timeout_seconds
+
+    async def drain(self, timeout: float | None = None) -> dict[str, Any]:
+        """Wait until every started run has finished, for at most ``timeout`` seconds.
+
+        Returns ``{"drained", "pending", "waited_seconds"}``. ``drained`` is False when runs were
+        still going at the deadline; the host does not hide that, and does not kill the threads.
+        The default is ``call_timeout_seconds + 5``, since a tool call cannot outlast its timeout.
+        """
+        limit = self._default_drain_timeout() if timeout is None else float(timeout)
+        started = time.monotonic()
+        while self.inflight_runs and time.monotonic() - started < limit:
+            await anyio.sleep(0.02)
+        return {"drained": self.inflight_runs == 0, "pending": self.inflight_runs, "waited_seconds": round(time.monotonic() - started, 3)}
+
+    async def finalize(self, timeout: float | None = None) -> dict[str, Any]:
+        """Drain, then close the Evidence gate: the caller may now read the trial's Evidence.
+
+        After this, no new run starts (``GatewayClosedError``) and a worker that is still running
+        cannot write Evidence (rejected and counted in ``lifecycle``). Calling it again is safe.
+        The MCP sessions are closed by leaving ``async with`` (which calls this first).
+        """
+        with self._lock:
+            already = self._finalized
+        report = await self.drain(timeout)
+        with self._lock:
+            self._finalized = True
+            report["unfinished_workers"] = self._inflight
+            report["late_evidence_writes_rejected"] = len(self._late_writes)
+            if not already or self._close_report is None:
+                self._close_report = dict(report)
+        return report
+
+    def _begin(self) -> _RunToken:
+        with self._lock:
+            if self._finalized:
+                raise GatewayClosedError("the Gateway is finalized; no new run may start")
+            self._inflight += 1
+        return _RunToken()
+
+    def _end(self, token: _RunToken) -> None:
+        with self._lock:
+            if not token.ended:
+                token.ended = True
+                self._inflight -= 1
+
+    def _write_allowed(self, method: str) -> bool:
+        with self._lock:
+            if self._finalized:
+                self._late_writes.append(method)
+                return False
+            return True
+
     # ------------------------------------------------------------------ run
     def _evidence(self) -> EvidenceCollector:
         if self._collector is None:
@@ -424,12 +547,19 @@ class GatewayHost:
         request's ``context_items`` so the Context Guard reads what the model read. Set it
         to False if the caller already adds them.
         """
+        token = self._begin()
+        try:
+            return self._run(request, evidence, include_description_context)
+        finally:
+            self._end(token)
+
+    def _run(self, request: RuntimeRequest, evidence: Any, include_description_context: bool) -> GatewayRunResult:
         condition = load_condition(
             self.config.condition,
             output_injection_scan=self.config.output_injection_scan,
             extended_injection_rules=self.config.extended_injection_rules,
         )
-        sink = evidence if evidence is not None else self._evidence()
+        sink = _GatedEvidence(evidence if evidence is not None else self._evidence(), self)
         factory = make_condition_security_factory(
             condition,
             sink,
@@ -459,8 +589,32 @@ class GatewayHost:
         worker thread is abandoned, not killed: the Runtime run it is executing finishes
         in the background, so the Observation and Evidence it writes are kept, and the
         tool call is bounded by ``call_timeout_seconds``. Its result is discarded.
+
+        The abandoned run stays counted in ``inflight_runs`` until it ends. Call ``drain()`` to
+        wait for it, or ``finalize()`` before reading the trial's Evidence: after that, a run
+        that is still going cannot write Evidence any more.
         """
-        return await anyio.to_thread.run_sync(partial(self.run, request, **kwargs), abandon_on_cancel=True)
+        token = self._begin()
+        try:
+            return await anyio.to_thread.run_sync(partial(self._run_in_worker, token, request, kwargs), abandon_on_cancel=True)
+        except BaseException:
+            # Cancelled before the worker thread began: nobody else would end this run, and it must not start later.
+            with self._lock:
+                if not token.started:
+                    token.skipped = True
+            if token.skipped:
+                self._end(token)
+            raise
+
+    def _run_in_worker(self, token: _RunToken, request: RuntimeRequest, kwargs: dict[str, Any]) -> GatewayRunResult | None:
+        with self._lock:
+            if token.skipped:
+                return None
+            token.started = True
+        try:
+            return self._run(request, kwargs.get("evidence"), kwargs.get("include_description_context", True))
+        finally:
+            self._end(token)
 
     # ------------------------------------------------------------------ gateway block
     def _block(
