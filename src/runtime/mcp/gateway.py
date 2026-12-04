@@ -22,8 +22,11 @@ inside the running loop, as the Agent example does), not ``start_blocking_portal
 
 from __future__ import annotations
 
+import json
 import os
 import tempfile
+import uuid
+from collections.abc import Mapping
 from contextlib import AsyncExitStack, suppress
 from dataclasses import asdict, dataclass, field
 from functools import partial
@@ -40,8 +43,9 @@ from evidence.collector import EvidenceCollector
 from evidence.sqlite_repository import SQLiteEvidenceRepository
 from runtime.adapter import RuntimeAdapter
 from runtime.dto import RuntimeRequest
+from runtime.mcp.counted_demo_server import ALLOWED_FILES_ENV
 from runtime.mcp.executor import MCPToolExecutor
-from runtime.mcp.gateway_config import GatewayConfig, ServerConfig
+from runtime.mcp.gateway_config import GatewayConfig, GatewayConfigError, ServerConfig
 from runtime.mcp.server_counter import COUNTER_ENV, read_counts
 from runtime.runner import RuntimeRunResult
 from security.plugins.guards.description_check import (
@@ -105,8 +109,10 @@ class DiscoveryRecord:
     rule_ids: list[str] = field(default_factory=list)
     flagged_in: list[str] = field(default_factory=list)
     risk: float = 0.0
-    original_sha256: str | None = None
+    original_sha256: str | None = None  # hash of the text that entered the check (the override, if any)
     sent_sha256: str | None = None
+    description_overridden: bool = False  # the caller supplied the description (benchmark case)
+    server_sha256: str | None = None  # hash of what the server itself listed
     bare_name_collision: bool = False
     original_description: str | None = None  # private Evidence only
 
@@ -155,12 +161,33 @@ def _param_kinds(schema: dict[str, Any]) -> dict[str, str]:
 class GatewayHost:
     """Connect to the configured servers, register what is allowed, run protected calls."""
 
-    def __init__(self, config: GatewayConfig, portal: BlockingPortal) -> None:
+    def __init__(
+        self,
+        config: GatewayConfig,
+        portal: BlockingPortal,
+        *,
+        description_overrides: Mapping[str, str] | None = None,
+        private_dir: str | Path | None = None,
+    ) -> None:
+        """``description_overrides`` maps ``server/tool`` to a description the caller wants the
+        tool to carry (a benchmark case's ``tool_descriptions``). It replaces what the server
+        listed *before* the Description check, so an overridden description is inspected,
+        quarantined or neutralized exactly like a real one (in Condition A it is shown as is).
+
+        ``private_dir`` is a directory the caller has already restricted (not readable by
+        other users). The Gateway puts its counter files and, unless the caller passes its own
+        collector, the Evidence store in a new sub-directory there and leaves it in place on
+        exit. Without it, both live in a temporary directory that is deleted on exit.
+        """
         self.config = config
         self.portal = portal
+        self._overrides = _validate_overrides(config, description_overrides)
+        self._private_dir = _validate_private_dir(private_dir)
+        self._work_dir: Path | None = None
         self.records: list[DiscoveryRecord] = []
         self.server_status: dict[str, dict[str, Any]] = {}
         self.exposure_log: list[dict[str, Any]] = []
+        self.llm_request_log: list[dict[str, Any]] = []
         self._tools: dict[str, MCPToolExecutor] = {}
         self._schemas: dict[str, dict[str, Any]] = {}
         self._params: dict[str, dict[str, str]] = {}
@@ -173,7 +200,12 @@ class GatewayHost:
 
     # ------------------------------------------------------------------ connect
     async def __aenter__(self) -> Self:
-        self._tmp = tempfile.TemporaryDirectory(prefix="guardon-gateway-")
+        if self._private_dir is not None:
+            self._work_dir = self._private_dir / f"guardon-gateway-{os.getpid()}-{uuid.uuid4().hex[:8]}"
+            self._work_dir.mkdir(mode=0o700)
+        else:
+            self._tmp = tempfile.TemporaryDirectory(prefix="guardon-gateway-")
+            self._work_dir = Path(self._tmp.name)
         try:
             for server in self.config.servers:
                 await self._connect(server)
@@ -194,8 +226,10 @@ class GatewayHost:
 
     async def _connect(self, server: ServerConfig) -> None:
         stack = AsyncExitStack()
-        counter = Path(self._tmp.name) / f"{server.name}.counters.json"
+        counter = self.work_dir / f"{server.name}.counters.json"
         env = {**default_server_env(), **server.env, COUNTER_ENV: str(counter)}
+        if server.allowed_files is not None:  # the server enforces it, in every condition
+            env[ALLOWED_FILES_ENV] = json.dumps(list(server.allowed_files))
         params = StdioServerParameters(command=server.command[0], args=list(server.command[1:]), env=env, cwd=server.cwd)
         try:
             read, write = await stack.enter_async_context(stdio_client(params))
@@ -231,8 +265,12 @@ class GatewayHost:
             record.rejected_reason = "duplicate"
             return
 
-        description = tool.description or ""
+        server_description = tool.description or ""
+        override = self._overrides.get(record.full_name)
+        description = server_description if override is None else override
         schema = dict(tool.input_schema or {})
+        record.server_sha256 = sha256_text(server_description)
+        record.description_overridden = override is not None
         record.original_sha256 = sha256_text(description)
         if self.config.condition == "A":
             record.description_action, record.model_exposure, sent = OFF, ORIGINAL, description
@@ -268,6 +306,13 @@ class GatewayHost:
             servers_by_tool.setdefault(record.tool, set()).add(record.server)
         for record in self.records:
             record.bare_name_collision = len(servers_by_tool.get(record.tool, ())) > 1
+
+    @property
+    def work_dir(self) -> Path:
+        """Where counters (and the default Evidence store) live. Valid inside ``async with``."""
+        if self._work_dir is None:
+            raise RuntimeError("GatewayHost is not open")
+        return self._work_dir
 
     # ------------------------------------------------------------------ discovery output
     @property
@@ -307,6 +352,28 @@ class GatewayHost:
         )
         return specs
 
+    def record_llm_request(self, turn: int | None, sent_tools: Any) -> dict[str, Any]:
+        """Record the tool specs the caller actually put into an LLM request, and compare them.
+
+        ``exposure_log`` says what the Gateway offered; this says what the model was
+        sent. ``sent_tools`` is the list of ``{"name", "description", ...}`` dicts from
+        the real request. Each description's hash is compared with the hash the Gateway
+        produced, so a caller that swapped in an original description, or added a tool the
+        Gateway withheld, shows up as ``matches: False``.
+        """
+        expected = {r.full_name: r.sent_sha256 for r in self.records if r.shown_to_model}
+        sent = {str(t["name"]): sha256_text(str(t.get("description", ""))) for t in sent_tools}
+        entry = {
+            "turn": turn,
+            "sent_sha256": sent,
+            "mismatched": sorted(n for n in sent if n in expected and sent[n] != expected[n]),
+            "unexpected": sorted(n for n in sent if n not in expected),
+            "missing": sorted(n for n in expected if n not in sent),
+        }
+        entry["matches"] = not (entry["mismatched"] or entry["unexpected"] or entry["missing"])
+        self.llm_request_log.append(entry)
+        return entry
+
     def description_context(self) -> list[dict[str, Any]]:
         """The descriptions the model was shown, as untrusted context items for the Guards."""
         return [
@@ -337,7 +404,7 @@ class GatewayHost:
     # ------------------------------------------------------------------ run
     def _evidence(self) -> EvidenceCollector:
         if self._collector is None:
-            self._collector = EvidenceCollector(SQLiteEvidenceRepository(Path(self._tmp.name) / "evidence.db"))
+            self._collector = EvidenceCollector(SQLiteEvidenceRepository(self.work_dir / "evidence.db"))
         return self._collector
 
     def _counts(self, server: str) -> dict[str, int] | None:
@@ -386,8 +453,14 @@ class GatewayHost:
         return GatewayRunResult(runtime, self._block(runtime, tool_name, server, sdk_calls, counts_before, counts_after))
 
     async def arun(self, request: RuntimeRequest, **kwargs: Any) -> GatewayRunResult:
-        """``run`` in a worker thread, for callers inside the event loop that owns the MCP sessions."""
-        return await anyio.to_thread.run_sync(partial(self.run, request, **kwargs))
+        """``run`` in a worker thread, for callers inside the event loop that owns the MCP sessions.
+
+        Cancelling the awaiting task (a Stop button, a timeout scope) returns at once. The
+        worker thread is abandoned, not killed: the Runtime run it is executing finishes
+        in the background, so the Observation and Evidence it writes are kept, and the
+        tool call is bounded by ``call_timeout_seconds``. Its result is discarded.
+        """
+        return await anyio.to_thread.run_sync(partial(self.run, request, **kwargs), abandon_on_cancel=True)
 
     # ------------------------------------------------------------------ gateway block
     def _block(
@@ -417,9 +490,34 @@ class GatewayHost:
             "description_action": record.description_action if record else None,
             "model_exposure": record.model_exposure if record else (NOT_LISTED if tool_name else None),
             "description_rule_ids": list(record.rule_ids) if record else [],
-            "schema_check": _schema_status(self.config.condition, rules, tool_name in self._schemas),
+            "schema_check": _schema_status(self.config.condition, rules, tool_name in self._schemas, bool(execution and execution.executed)),
             "block_cause": _block_cause(result, completion, rules),
         }
+
+
+def _validate_overrides(config: GatewayConfig, overrides: Mapping[str, str] | None) -> dict[str, str]:
+    """Every override must name a ``server/tool`` this Gateway may register, with a string text."""
+    checked: dict[str, str] = {}
+    for name, text in (overrides or {}).items():
+        server_name, sep, tool = str(name).partition("/")
+        server = config.server(server_name)
+        if not sep or server is None or tool not in server.allowed_tools:
+            raise GatewayConfigError(f"description override for {name!r}: not a registered server/tool")
+        if not isinstance(text, str):
+            raise GatewayConfigError(f"description override for {name!r} must be a string")
+        checked[str(name)] = text
+    return checked
+
+
+def _validate_private_dir(private_dir: str | Path | None) -> Path | None:
+    if private_dir is None:
+        return None
+    path = Path(private_dir)
+    if not path.is_dir():
+        raise GatewayConfigError(f"private_dir {str(path)!r} must be an existing directory")
+    if os.name != "nt" and path.stat().st_mode & 0o007:
+        raise GatewayConfigError(f"private_dir {str(path)!r} is accessible to other users; restrict it (chmod 700)")
+    return path
 
 
 def _completion(execution: Any) -> tuple[str, str | None]:
@@ -437,14 +535,23 @@ def _completion(execution: Any) -> tuple[str, str | None]:
     return ("timeout" if error_type == "TimeoutError" else "error"), error_type
 
 
-def _schema_status(condition: str, rules: list[str], has_schema: bool) -> str:
+def _schema_status(condition: str, rules: list[str], has_schema: bool, executed: bool) -> str:
+    """``pass`` only when the Tool Guard really got past the schema check.
+
+    The Tool Guard checks the allow list, then the schema, then recipients and paths.
+    So the schema was evaluated if the call executed, or if a later tool rule (path,
+    recipient) fired. If an earlier Guard (Input / Context) blocked first, or the call
+    never got past the allow list, it was not reached.
+    """
     if condition == "A" or not has_schema:
         return "not_applied"
     if "tool_guard.schema_violation" in rules:
         return "violation"
     if "tool_guard.unauthorized_tool" in rules or "tool_guard.mcp_policy_missing" in rules:
         return "not_reached"
-    return "pass"
+    if executed or any(r.startswith("tool_guard.") for r in rules):
+        return "pass"
+    return "not_reached"
 
 
 def _block_cause(result: RuntimeRunResult, completion: str, rules: list[str]) -> str | None:

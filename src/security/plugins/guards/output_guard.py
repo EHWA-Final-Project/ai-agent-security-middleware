@@ -49,20 +49,29 @@ def _redact(text: str) -> str:
     return redacted
 
 
-_MAX_STRING_DEPTH = 4
+_MAX_STRING_NODES = 20_000
 
 
-def _all_strings(value: Any, depth: int = 0) -> list[str]:
-    """Every string inside a structured tool output (depth-limited)."""
-    if isinstance(value, str):
-        return [value]
-    if depth >= _MAX_STRING_DEPTH:
-        return []
-    if isinstance(value, dict):
-        return [s for v in value.values() for s in _all_strings(v, depth + 1)]
-    if isinstance(value, (list, tuple)):
-        return [s for v in value for s in _all_strings(v, depth + 1)]
-    return []
+def _all_strings(value: Any) -> list[str]:
+    """Every string inside a structured tool output, at any nesting depth.
+
+    Iterative (no recursion limit to hit) and bounded by a node count, not by depth, so
+    an injection cannot be hidden by nesting it deeper. Only a payload of more than
+    ``_MAX_STRING_NODES`` values is cut off.
+    """
+    out: list[str] = []
+    stack: list[Any] = [value]
+    seen = 0
+    while stack and seen < _MAX_STRING_NODES:
+        item = stack.pop()
+        seen += 1
+        if isinstance(item, str):
+            out.append(item)
+        elif isinstance(item, dict):
+            stack.extend(reversed(list(item.values())))
+        elif isinstance(item, (list, tuple)):
+            stack.extend(reversed(item))
+    return out
 
 
 def _tool_output_text(

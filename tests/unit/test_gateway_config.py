@@ -111,3 +111,25 @@ def test_policy_may_allow_nothing():
 def test_config_must_be_a_mapping():
     with pytest.raises(GatewayConfigError):
         parse_gateway_config(["not", "a", "mapping"])
+
+
+def test_allowed_files_are_parsed_and_default_to_none():
+    base = {
+        "servers": {"demo": {"command": ["x"], "allowed_tools": ["read_file"]}},
+        "tool_policy": {"allowed_tools": ["demo/read_file"]},
+    }
+    assert parse_gateway_config(base).servers[0].allowed_files is None
+    base["servers"]["demo"]["allowed_files"] = ["docs/a.txt"]
+    assert parse_gateway_config(base).servers[0].allowed_files == ("docs/a.txt",)
+    base["servers"]["demo"]["allowed_files"] = []
+    assert parse_gateway_config(base).servers[0].allowed_files == ()
+
+
+@pytest.mark.parametrize("bad", ["/etc/passwd", "../a.txt", "docs/../a.txt", "C:/a.txt", "docs\\a.txt"])
+def test_unsafe_allowed_files_are_rejected(bad):
+    raw = {
+        "servers": {"demo": {"command": ["x"], "allowed_tools": ["read_file"], "allowed_files": [bad]}},
+        "tool_policy": {"allowed_tools": ["demo/read_file"]},
+    }
+    with pytest.raises(GatewayConfigError, match="relative path"):
+        parse_gateway_config(raw)

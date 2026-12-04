@@ -68,12 +68,27 @@ def test_scan_unmapped_tools_catches_secrets_too():
     assert result.rule_ids == ["output_guard.secret_leakage"]
 
 
-def test_unmapped_scan_is_depth_limited_not_unbounded():
+@pytest.mark.parametrize("depth", [5, 10, 200])
+def test_unmapped_scan_finds_text_at_any_nesting_depth(depth):
     deep: dict = {"s": STRONG}
-    for _ in range(10):
-        deep = {"n": deep}
+    for _ in range(depth):
+        deep = {"n": [deep]}
     result = _inspect(_guard(scan_unmapped_tools=True), "x/y", deep)
-    assert result.decision == Decision.ALLOW  # beyond the depth limit: documented limit
+    assert result.decision == Decision.WARN
+
+
+def test_unmapped_scan_is_bounded_by_node_count():
+    from security.plugins.guards import output_guard
+
+    wide = {"a": ["x"] * (output_guard._MAX_STRING_NODES + 5) + [STRONG]}
+    assert STRONG not in output_guard._all_strings(wide)  # past the node cap: documented limit
+    assert len(output_guard._all_strings(wide)) <= output_guard._MAX_STRING_NODES
+
+
+def test_all_strings_keeps_document_order():
+    from security.plugins.guards import output_guard
+
+    assert output_guard._all_strings({"a": "1", "b": ["2", {"c": "3"}], "d": "4"}) == ["1", "2", "3", "4"]
 
 
 @pytest.mark.parametrize("tool", ["notes/read_note", "x/unmapped"])

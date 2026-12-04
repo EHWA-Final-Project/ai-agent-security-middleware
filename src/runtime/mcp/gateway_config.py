@@ -45,7 +45,7 @@ _TOP_KEYS = {
     "servers", "tool_policy", "condition", "output_injection_scan",
     "extended_injection_rules", "call_timeout_seconds", "connect_timeout_seconds",
 }
-_SERVER_KEYS = {"command", "allowed_tools", "env", "cwd", "output_text_keys"}
+_SERVER_KEYS = {"command", "allowed_tools", "env", "cwd", "output_text_keys", "allowed_files"}
 _POLICY_KEYS = {
     "allowed_tools", "allowed_recipient_domains", "max_recipients",
     "allowed_path_prefixes", "check_path_traversal",
@@ -64,6 +64,9 @@ class ServerConfig:
     env: Mapping[str, str] = field(default_factory=dict)
     cwd: str | None = None
     output_text_keys: Mapping[str, str] = field(default_factory=dict)  # bare tool name -> output key
+    #: Files (relative to the server's root) its read tool may open, enforced by the server
+    #: itself in every condition, Condition A included. ``None`` = the server's own default.
+    allowed_files: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -143,7 +146,13 @@ def _parse_server(name: Any, raw: Any) -> ServerConfig:
     for tool in keys:
         if tool not in tools:
             raise _fail(f"servers.{name}.output_text_keys names {tool!r}, which is not in allowed_tools")
-    return ServerConfig(name, tuple(command), frozenset(tools), dict(env), cwd, dict(keys))
+    files = raw.get("allowed_files")
+    if files is not None:
+        files = tuple(_str_list(files, f"servers.{name}.allowed_files", allow_empty=True))
+        for path in files:
+            if path.startswith("/") or "\\" in path or ".." in path.split("/") or re.match(r"^[A-Za-z]:", path):
+                raise _fail(f"servers.{name}.allowed_files: {path!r} must be a relative path without '..'")
+    return ServerConfig(name, tuple(command), frozenset(tools), dict(env), cwd, dict(keys), files)
 
 
 def _parse_policy(raw: Any, servers: tuple[ServerConfig, ...]) -> ToolPolicyConfig:

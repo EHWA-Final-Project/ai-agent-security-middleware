@@ -3,6 +3,10 @@
 # servers.<name>.allowed_tools   tools that are registered and shown to the model
 # tool_policy.allowed_tools      tools the model may actually call (Tool Guard, B/C/D)
 # A tool can be registered but not callable: demo/send_email is shown, then blocked.
+#
+# Python options (not in this file): GatewayHost(config, portal,
+#   description_overrides={"demo/read_file": "..."},  # benchmark descriptions, inspected like real ones
+#   private_dir=Path(...))                            # a restricted directory for counters and Evidence
 
 servers:
   demo:
@@ -11,6 +15,7 @@ servers:
     env:
       GUARDON_DEMO_ROOT: "."          # directory read_file may read (relative to the working directory)
     output_text_keys: {read_file: content}
+    # allowed_files: [docs/safe.txt]  # optional: the server itself refuses every other file, in all conditions (A included)
   notes:
     command: ["{python}", "-m", "runtime.mcp.notes_server"]
     allowed_tools: [search_notes, read_note]
