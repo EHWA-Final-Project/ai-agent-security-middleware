@@ -39,7 +39,7 @@
 | Agent, LLM 호출 | 고객 MCP 클라이언트 앱 (Gateway 밖) |
 | Gateway | MCP 프록시 서버 프로세스 안의 라이브러리 |
 | MCP 서버 | Gateway가 stdio로 실행하는 자식 프로세스 |
-| Evidence | Gateway가 만든 비공개 작업 폴더의 `evidence.db` (`private_dir`를 주면 종료 후에도 보존) |
+| Evidence | Gateway가 만든 비공개 작업 폴더의 `evidence.db` (`private_dir`를 주면 그 아래 하위 폴더에 종료 후에도 보존) |
 
 ## 3. End-to-End 흐름
 
@@ -64,7 +64,7 @@
 | 6 | 조건 선택: `condition` (A 무방어, B 독립, C 연계, D 적응). 운영에는 B·C·D 중 하나. A는 비교용 | 구현됨 |
 | 7 | 설정 검증: `load_gateway_config(path)`가 오류를 내지 않는지, `verify_customer_setup.py`가 PASS인지 확인한다 | 구현됨 |
 | 8 | Agent에 연결: MCP 클라이언트 앱의 MCP 서버 설정에 프록시를 등록한다 (7절) | 구현됨 (일반 MCP 클라이언트로 검증) |
-| 9 | Evidence 확인: `private_dir`를 지정하고 `evidence.db`를 읽는다 | 구현됨. 별도 Evidence 조회 화면은 없음 |
+| 9 | Evidence 확인: `private_dir`를 지정하고 그 아래 하위 폴더의 `evidence.db`를 읽는다 (6절의 예) | 구현됨. 별도 Evidence 조회 화면은 없음 |
 
 핵심 설정 두 줄의 차이:
 
@@ -99,7 +99,30 @@ Gateway 경유 실행에서 확인하는 지점이다. "확인 방법"은 해당
 | 시간 초과·중단 | 도구가 오래 걸리거나 사용자가 중단 | `call_timeout_seconds`로 제한. 중단된 실행은 `drain`/`finalize`로 정리하고 늦게 도착한 기록은 거부하며 개수를 센다 | `gw.lifecycle` |
 | 사용자 입력·문서 (PI-D01, PI-I01) | 입력이나 문서 속 지시 | 프록시 경유에서는 이 검사가 동작하지 않는다 (프록시는 사용자 메시지와 문서를 보지 못하고 도구 호출만 본다). 이 지점은 아직 보호하지 못한다 | - |
 
-차단된 호출의 Evidence에는 `SECURITY_RESULT`(단계, Guard 이름, 판정, 규칙 ID), `EXECUTION_RESULT`(`executed: false`), `SECURITY_DECISION`(차단 사유, 정책 버전)이 같은 `run_id`로 남는다. 위 예시 파일의 `files/send_email` 호출로 직접 확인했다.
+차단된 호출의 Evidence에는 `SECURITY_RESULT`(단계, Guard 이름, 판정, 규칙 ID), `EXECUTION_RESULT`(`executed: false`), `SECURITY_DECISION`(차단 사유, 정책 버전)이 같은 `run_id`로 남는다. 위 예시 파일의 `files/send_email` 호출로 직접 확인했고, 실제 출력은 아래에 옮겼다.
+
+### Evidence 읽는 예 (실제 실행 결과)
+
+`examples/customer/show_evidence.py`가 정상 호출 하나와 정책에 없는 `files/send_email` 호출(모의 도구, 실제 메일 없음)을 조건 C로 실행하고, `private_dir`에 남은 `evidence.db`를 읽는다. 아래는 그 실행에서 차단된 호출의 이벤트를 줄여 옮긴 것이다 (run_id, 시간 값은 실행마다 다르다). 테스트: `tests/integration/test_show_evidence.py`.
+
+```
+uv run python examples/customer/show_evidence.py --keep ./guardon-evidence
+```
+
+`evidence.db`는 `private_dir` 아래에 Gateway가 만든 하위 폴더(`guardon-gateway-<번호>-<id>/`) 안에 있다. SQLite 표 `security_events`에서 `run_id`로 조회한다:
+
+```
+sqlite3 evidence.db "SELECT event_type, stage, payload FROM security_events WHERE run_id='run-011af2f82754' AND event_type IN ('SECURITY_RESULT','EXECUTION_RESULT','SECURITY_DECISION')"
+```
+
+| 이벤트 | 단계 | 핵심 내용 (같은 run_id) |
+| --- | --- | --- |
+| SECURITY_RESULT | INPUT, CONTEXT | `input_guard`, `context_guard`: ALLOW, 규칙 없음 |
+| SECURITY_RESULT | TOOL | `tool_guard`: BLOCK, risk_score 0.95, rule_ids `tool_guard.unauthorized_tool`, evidence에 `tool_name: files/send_email`, `attack_subtype: TOOL_MISUSE`, `allowed_tools: [files/read_file, notes/read_note, notes/search_notes]` |
+| EXECUTION_RESULT | - | `tool_name: files/send_email`, `execution_state: BLOCKED`, `executed: false`, `output: null` |
+| SECURITY_DECISION | - | `decision: BLOCK`, `reason: Guard 'tool_guard' returned BLOCK`, `triggered_rules: [tool_guard.unauthorized_tool]`, `policy_version: v0.1.0-cond-c-linked+pit01` |
+
+같은 실행의 정상 호출(`files/read_file`, `handbook/leave_policy.txt`)은 모든 SECURITY_RESULT가 ALLOW이고, EXECUTION_RESULT가 `EXECUTED`, `executed: true`, SECURITY_DECISION이 ALLOW(`no guard exceeded policy thresholds`)다. 같은 `run_id`에는 단계 전환을 기록한 `RUN_STATUS`와, 모델에 들어간 입력·문서·도구 설명을 담은 `RUNTIME_OBSERVATION`도 있다. 이 값은 합성 데이터와 우리 테스트 서버로 얻은 것이다.
 
 한계: 탐지는 키워드 규칙이라 표현을 바꾸면 놓칠 수 있다. 56건 페이로드는 이전 750건 실험과 같은 분할이라 처음 보는 데이터에 대한 결과가 아니다. 단계가 연결된 탐지(1-B)의 두 번째 신호는 합성이다.
 
@@ -134,7 +157,8 @@ Gateway 경유 실행에서 확인하는 지점이다. "확인 방법"은 해당
 ```
 uv run python examples/customer/verify_customer_setup.py --condition C
 uv run python examples/customer/verify_customer_setup.py --condition A
-uv run pytest tests/integration/test_customer_setup.py tests/integration/test_mcp_proxy.py
+uv run python examples/customer/show_evidence.py --keep ./guardon-evidence
+uv run pytest tests/integration/test_customer_setup.py tests/integration/test_show_evidence.py tests/integration/test_mcp_proxy.py
 ```
 
 조건 A·B·C·D 모두에서 5개 호출이 문서에 적은 결과로 끝난다 (C·B·D: 정상 2건 허용, 정책 밖 3건 실행 전 차단. A: Guard가 없으므로 `send_email`(모의)도 실행되고, 정책 밖 파일은 서버의 `allowed_files`가 거부한다).
