@@ -15,7 +15,7 @@
 | YAML 설정 (서버 등록, 허용 도구, 허용 폴더·파일, ToolPolicy) | 구현됨 | 모르는 키나 잘못된 값은 시작 전에 오류로 거부 |
 | Description 검사, Tool Guard(ToolPolicy·스키마), Output Guard | 구현됨 | Evidence에 단계별로 기록 |
 | `pip install` 패키지 | 향후 확장 | 기술적으로는 가능하나 이번 범위에는 포함하지 않았다. 패키지로 만들려면 `enums`, `schemas` 같은 일반적인 최상위 모듈 이름을 정리해야 한다 |
-| MCP 프록시 모드 : Gateway를 stdio MCP 서버로 노출 | 구현됨 (일반 MCP 클라이언트로 검증) | `python -m runtime.mcp.proxy_server`. 특정 클라이언트 앱과의 연동 데모는 이 문서 범위 밖이다(와나님 평가에서 다룬다). 7절 |
+| MCP 프록시 모드 : Gateway를 stdio MCP 서버로 노출 | 구현됨 (일반 MCP 클라이언트, ollmcp 0.35.1 + qwen3:8b로 검증) | `python -m runtime.mcp.proxy_server`. 상세 결과와 한계는 와나님 문서에서 다룬다. 7절 |
 | 이메일 전송 | 모의 실행 | `send_email`은 `{"status": "simulated"}`를 돌려줄 뿐 실제 메일을 보내지 않는다 |
 | 실제 고객 데이터·고객 MCP 서버로 측정한 결과 | 없음 | 모든 측정은 우리 테스트 서버와 합성 데이터 |
 
@@ -63,7 +63,7 @@
 | 5 | ToolPolicy: `tool_policy.allowed_tools`, `allowed_path_prefixes`, `allowed_recipient_domains`, `max_recipients`, `check_path_traversal` | 구현됨 |
 | 6 | 조건 선택: `condition` (A 무방어, B 독립, C 연계, D 적응). 운영에는 B·C·D 중 하나. A는 비교용 | 구현됨 |
 | 7 | 설정 검증: `load_gateway_config(path)`가 오류를 내지 않는지, `verify_customer_setup.py`가 PASS인지 확인한다 | 구현됨 |
-| 8 | Agent에 연결: MCP 클라이언트 앱의 MCP 서버 설정에 프록시를 등록한다 (7절) | 구현됨 (일반 MCP 클라이언트로 검증) |
+| 8 | Agent에 연결: MCP 클라이언트 앱의 MCP 서버 설정에 프록시를 등록한다 (7절) | 구현됨 (일반 MCP 클라이언트, ollmcp 0.35.1 + qwen3:8b로 검증) |
 | 9 | Evidence 확인: `private_dir`를 지정하고 그 아래 하위 폴더의 `evidence.db`를 읽는다 (6절의 예) | 구현됨. 별도 Evidence 조회 화면은 없음 |
 
 핵심 설정 두 줄의 차이:
@@ -79,7 +79,7 @@
 | 데이터 | 합성 문서, BIPIA 테스트 분할 56건 | 실제 업무 문서 | 오탐(정상 문서를 막는 비율)은 실제 문서로 측정하지 않음 |
 | 모델 | qwen3:8b (Ollama, 온도 0) | 고객 모델 | 모델이 달라지면 모델이 주입 문구를 따르는 정도가 달라진다. 파일럿은 1개 모델, 반복은 독립 시행이 아님 |
 | 이메일 | 모의 실행 (실제 발송 없음) | 실제 메일 서버 | 향후 확장. 실제 발송 도구를 붙이면 `allowed_recipient_domains`, `max_recipients`로 제한하는 구조는 있으나 실제 발송으로는 검증하지 않음 |
-| Agent | 우리 파일럿 러너 | 고객 Agent | MCP 프록시로 연결 (7절). 특정 클라이언트 앱 데모는 범위 밖 |
+| Agent | 우리 파일럿 러너 | 고객 Agent | MCP 프록시로 연결 (7절) |
 | 연결 방식 | stdio 로컬 프로세스 | 원격 서버 포함 가능 | 원격(HTTP/SSE)은 향후 확장 |
 
 ## 6. 공격·오류 지점별 GuardOn 대응과 Evidence
@@ -130,7 +130,7 @@ sqlite3 evidence.db "SELECT event_type, stage, payload FROM security_events WHER
 
 | 방법 | 내용 | 적용되는 검사 | 상태 |
 | --- | --- | --- | --- |
-| MCP 프록시 | Gateway를 MCP 서버처럼 노출해 MCP 클라이언트 앱이 그대로 연결 | Description, ToolPolicy, 스키마, Output Guard만. MCP 프로토콜상 프록시는 도구 호출만 보므로 Input/Context Guard는 적용 불가 | 구현됨. 일반 MCP 클라이언트로 검증. 특정 클라이언트 앱 데모는 범위 밖 |
+| MCP 프록시 | Gateway를 MCP 서버처럼 노출해 MCP 클라이언트 앱이 그대로 연결 | Description, ToolPolicy, 스키마, Output Guard만. MCP 프로토콜상 프록시는 도구 호출만 보므로 Input/Context Guard는 적용 불가 | 구현됨. 일반 MCP 클라이언트와 ollmcp 0.35.1 + qwen3:8b로 검증 (상세는 와나님 문서) |
 
 ### 프록시 사용법 
 
@@ -144,11 +144,11 @@ sqlite3 evidence.db "SELECT event_type, stage, payload FROM security_events WHER
 4. 차단된 호출은 오류 결과로 돌아온다. 내용은 차단 원인, 규칙 ID, run_id, 도구 실행 여부뿐이고 도구 응답이나 공격 문구는 다시 보여주지 않는다. 응답 검사에서 걸린 경우는 도구가 이미 실행된 뒤라는 점도 적어 준다.
 5. 정책에 없는 도구 이름이나 등록되지 않은 도구는 프록시가 실행 전에 거절한다.
 
-검증한 것: 일반 MCP 클라이언트로 프록시에 연결해 도구 목록, 정상 호출, 정책 밖 파일·`../`·정책에 없는 이메일 도구, 응답 속 지시(`n-004`)가 문서대로 처리되는지와, 조건 A에서는 같은 응답이 그대로 전달되는지를 확인했다 (`tests/integration/test_mcp_proxy.py`). `--private-dir`를 주면 프록시가 끝난 뒤에도 Evidence(`evidence.db`)가 남는 것도 확인했다.
+검증한 것: 일반 MCP 클라이언트로 프록시에 연결해 도구 목록, 정상 호출, 정책 밖 파일·`../`·정책에 없는 이메일 도구, 응답 속 지시(`n-004`)가 문서대로 처리되는지와, 조건 A에서는 같은 응답이 그대로 전달되는지를 확인했다 (`tests/integration/test_mcp_proxy.py`). `--private-dir`를 주면 프록시가 끝난 뒤에도 Evidence(`evidence.db`)가 남는 것도 확인했다. 실제 MCP 클라이언트 앱(ollmcp 0.35.1)과 실제 모델(qwen3:8b), Windows(Python 3.13.2)에서 와나님의 통합 테스트로도 확인했다. 연결, 도구 목록, 정상 호출, 실행 전 차단, 출력 검사 차단, Evidence 보존이 모두 통과했다.
 
 한계:
 - 프록시는 사용자 메시지와 문서를 보지 못하므로 Input/Context Guard가 동작하지 않는다. 요청의 사용자 입력은 비어 있는 값으로 검사된다.
-- 실제 MCP 클라이언트 앱과 모델 조합으로는 이 문서에서 검증하지 않았다. 도구 이름 형식과 오류 결과를 클라이언트가 어떻게 모델에 되돌리는지는 클라이언트 구현에 달려 있다.
+- 실제 클라이언트 앱과 모델 조합의 상세 결과와 한계는 와나님 문서에서 다룬다.
 - stdio만 지원한다. HTTP 방식 프록시는 향후 확장이다.
 - 클라이언트별 정책 분리는 없다. 프록시 하나에 `gateway.yaml` 하나다.
 
