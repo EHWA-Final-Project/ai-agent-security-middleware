@@ -615,9 +615,10 @@ def test_cancelling_the_host_task_while_it_closes_still_waits_and_closes_the_ses
     holder = {}
 
     async def main():
-        with anyio.move_on_after(1.2):  # fires while the host is still draining on exit
+        with anyio.CancelScope() as outer:  # its deadline is set once the host is ready, so a slow start cannot move it
             async with BlockingPortal() as portal, GatewayHost(_slow_config(), portal) as gw:
                 holder["gw"] = gw
+                outer.deadline = anyio.current_time() + 0.8  # fires while the host is still draining on exit
                 with anyio.move_on_after(0.4):
                     await gw.arun(_request("slow/slow", {"seconds": 2}, scenario="shield-test"), evidence=collector)
 
@@ -626,6 +627,25 @@ def test_cancelling_the_host_task_while_it_closes_still_waits_and_closes_the_ses
     assert gw.inflight_runs == 0  # the exit drained the worker despite the outer cancel
     assert gw.lifecycle["finalized"] is True
     assert SQLiteEvidenceRepository(db).list_events_by_scenario("shield-test")
+
+
+@pytest.mark.parametrize("cancel_after", [0.02, 0.1, 0.3])
+def test_cancelling_while_the_host_is_starting_closes_the_half_open_session_without_a_scope_error(cancel_after):
+    """A cancel during MCP startup (connect/initialize) must clean up the stack that is not yet in use.
+
+    CancelledError is a BaseException, so an `except Exception` around the connect would skip the cleanup and the
+    abandoned stdio client would fail later with 'exit cancel scope in a different task'.
+    """
+    entered = []
+
+    async def main():
+        with anyio.move_on_after(cancel_after):
+            async with BlockingPortal() as portal, GatewayHost(_slow_config(), portal) as gw:
+                entered.append(gw)
+                await anyio.sleep(5)
+
+    anyio.run(main)  # raises RuntimeError (cancel scope) if the half-open session is left behind
+    assert entered == []  # the cancel came before the host was ready, and nothing was left open
 
 
 def test_a_run_abandoned_before_its_worker_started_never_runs_and_is_not_counted():

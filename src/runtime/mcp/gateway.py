@@ -277,6 +277,7 @@ class GatewayHost:
 
     async def _connect(self, server: ServerConfig) -> None:
         stack = AsyncExitStack()
+        self._stacks.append(stack)  # registered first: if the task is cancelled while connecting, __aexit__ closes it
         counter = self.work_dir / f"{server.name}.counters.json"
         env = {**default_server_env(), **server.env, COUNTER_ENV: str(counter)}
         if server.allowed_files is not None:  # the server enforces it, in every condition
@@ -291,11 +292,14 @@ class GatewayHost:
             with anyio.fail_after(self.config.connect_timeout_seconds):
                 listed = await counting.list_tools()
         except Exception as exc:  # noqa: BLE001 — a server that cannot be reached is refused, not fatal
+            self._stacks.remove(stack)
             with suppress(Exception):
                 await stack.aclose()
             self.server_status[server.name] = {"connected": False, "error_type": type(exc).__name__, "tools_listed": 0}
             return
-        self._stacks.append(stack)
+        # Cancellation (a BaseException) is not caught above on purpose: the stack is already in self._stacks, so
+        # __aexit__ closes it in the task that entered it. It must not be closed inside a shielded scope entered later,
+        # because anyio requires cancel scopes to exit in the reverse order they were entered.
         self._sessions[server.name] = counting
         self._counter_paths[server.name] = counter
         self.server_status[server.name] = {"connected": True, "error_type": None, "tools_listed": len(listed.tools)}
