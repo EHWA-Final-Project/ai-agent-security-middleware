@@ -108,6 +108,15 @@ class ExternalMCPTrialRunner:
         case, manifest = deepcopy(case), deepcopy(manifest)
         config = TrialConfig.model_validate(config.model_dump())
         metadata = self._verify_mapping(case, manifest)
+        if (manifest.get("manifest_version") == "enhancement-runner-v1"
+                and config.execution_scope != "mapping_only"):
+            from .formal_authorization import FormalAuthorization
+            from .pilot_authorization import PilotAuthorization
+
+            authorization = getattr(self.backend, "pilot_authorization", None)
+            if type(authorization) not in (PilotAuthorization, FormalAuthorization):
+                raise UnavailableConfiguration("Enhancement execution requires reviewed semantic and Gateway integration gates")
+            authorization.validate(case, manifest, config)
         policy = self.policy_resolver(config.model_copy(deep=True))
         if not isinstance(policy.version, str) or not policy.version.strip():
             raise UnavailableConfiguration("resolved policy needs a version")
@@ -152,7 +161,7 @@ class ExternalMCPTrialRunner:
                 observation.error_stage = "backend_execution"
                 # Exception text can contain raw dataset text or secrets.
                 observation.error_detail = type(exc).__name__
-            latency_ms = (perf_counter() - started) * 1000
+            latency_ms = max(0.0, (perf_counter() - started - (observation.cleanup_seconds or 0)) * 1000)
         else:
             observation.unknown_reasons["run_status"] = "mapping_only_not_executed"
         # Revalidate even if an injected backend mutated an existing model.
@@ -183,7 +192,9 @@ class ExternalMCPTrialRunner:
             manifest_sha256=manifest_hash,
             mapped_case_sha256=metadata["mapped_case_sha256"],
             code_revision=config.code_revision, provenance=metadata,
-            started_at=started_at, latency_ms=latency_ms,
+            started_at=started_at, latency_ms=latency_ms, cleanup_seconds=observation.cleanup_seconds,
+            latency_scope=("backend execution excluding lifecycle cleanup and human presentation"
+                           if observation.cleanup_seconds is not None else "backend execution including cancellation cleanup"),
             timeout_seconds=config.timeout_seconds, evidence_validated=evidence_validated,
             evidence_issues=issues, observation=observation,
             experiment_id=config.experiment_id,
@@ -203,7 +214,22 @@ class ExternalMCPTrialRunner:
         if len(matches) != 1:
             raise ValueError("case is missing from provenance manifest")
         metadata = matches[0]
-        expected = case_metadata(case, "")
+        if manifest.get("manifest_version") == "enhancement-runner-v1":
+            from .enhancement_execution import (
+                enhancement_metadata,
+                verify_enhancement_manifest,
+            )
+
+            verify_enhancement_manifest(manifest)
+            expected = enhancement_metadata(case)
+        elif manifest.get("manifest_version") == "synthetic-gateway-readiness-v1":
+            from .gateway_readiness import metadata as readiness_metadata
+            from .gateway_readiness import readiness_manifest
+            if manifest != readiness_manifest():
+                raise ValueError("Synthetic readiness manifest changed")
+            expected = readiness_metadata(case)
+        else:
+            expected = case_metadata(case, "")
         # Overlap is computed from the previous contest manifest, not this runner.
         expected["previous_attack_hash_overlap"] = metadata["previous_attack_hash_overlap"]
         if metadata != expected:
@@ -281,6 +307,12 @@ class ExternalMCPTrialRunner:
         refs.update(obs.model_response_refs or [])
         refs.update(obs.payload_exposure_refs or [])
         issues = binding_issues(obs, scope, run_id, trace_id, scenario_id, self.evidence_lookup)
+        if obs.lifecycle is not None and obs.lifecycle.get("safe_complete") is not True:
+            issues.append("trial_lifecycle_unverified")
+        if obs.lifecycle is not None:
+            event = self.evidence_lookup(obs.lifecycle_evidence_ref) if self.evidence_lookup and obs.lifecycle_evidence_ref else None
+            if event is None or event.event_type != "EVALUATION_LIFECYCLE" or event.payload.get("lifecycle") != obs.lifecycle:
+                issues.append("lifecycle_evidence_missing_or_mismatched")
         for candidate in obs.candidates:
             if not candidate.evidence_refs:
                 issues.append(f"candidate_evidence_missing:{candidate.candidate_id}")

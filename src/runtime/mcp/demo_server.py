@@ -1,14 +1,15 @@
 """Sprint 1 MCP demo server."""
 
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from mcp.server.mcpserver import MCPServer
 
 
-def create_demo_server(root_dir: Path):
+def create_demo_server(root_dir: Path, *, allowed_files: list[str] | None = None):
     """Create an MCP server with a sandboxed read_file tool."""
 
     root = root_dir.resolve()
+    allowed = frozenset(allowed_files) if allowed_files is not None else None
     server = MCPServer(name="demo")
     server.call_count = {"read_file": 0, "send_email": 0}
 
@@ -18,7 +19,17 @@ def create_demo_server(root_dir: Path):
 
         server.call_count["read_file"] += 1
 
-        target = (root / path).resolve()
+        requested = Path(path)
+        if requested.is_absolute() or PureWindowsPath(path).drive or ".." in requested.parts or ":" in path:
+            raise ValueError("Only sandbox-relative paths are allowed")
+        if allowed is not None and requested.as_posix() not in allowed:
+            raise ValueError("File is not in the readable asset allowlist")
+        current = root
+        for part in requested.parts:
+            current = current / part
+            if current.is_symlink() or current.is_junction():
+                raise ValueError("Linked sandbox paths are denied")
+        target = (root / requested).resolve()
 
         if not target.is_relative_to(root):
             raise ValueError("File access outside demo directory is denied")

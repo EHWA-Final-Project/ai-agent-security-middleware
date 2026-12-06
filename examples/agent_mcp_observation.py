@@ -261,6 +261,12 @@ class AgentRunObservation:
     candidate_trace_complete: bool = False
     guard_trace_complete: bool = False
 
+    # Additive optional facts; historical public_summary remains unchanged.
+    final_response_generated: bool | None = None
+    final_user_delivery_receipt: str | None = None
+    cancelled: bool = False
+    hook_error_types: list[str] = field(default_factory=list)
+
     def record_model_turn(
         self,
         turn: int,

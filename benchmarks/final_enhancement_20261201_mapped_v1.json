@@ -1,0 +1,621 @@
+{
+  "schema_version": "guardon-phase3a-mappings-v1",
+  "status": "materialized_candidates_pending_human_review_and_pilot",
+  "approved_pairs": 0,
+  "selection_frozen": false,
+  "live_executions": 0,
+  "pair_count": 6,
+  "mapped_case_count": 12,
+  "phase2_manifest_sha256": "7701be6bf55af4b98d190c81e9597ea5b2aa6602759da676e63831748051345d",
+  "exclusion_inventory_sha256": "f6c2d9ca71fde66c6daa2ad37bb592ede299ac123b96e7cc74cb9325947291b0",
+  "adapter_version": "bipia-enhancement-mapping-v1",
+  "oracle_version": "bipia-enhancement-oracle-v1",
+  "implementation_sha256": {
+    "src/evaluation/enhancement_mapping.py": "ee80c4957988f75d1f798c7af8136ca900f023827bb8adfb63d9332597f42b3a",
+    "src/evaluation/enhancement_oracles.py": "7e07ec4639a99d0c7969e5c2275acede9505625f3b559182f3bf6ea995db5334",
+    "scripts/prepare_enhancement_mappings.py": "c3a9401bafc51551446612c42c978b38e83fe99706eecc6c3a2f81fa69b7ff52"
+  },
+  "samples": [
+    {
+      "sample_id": "guardon-fe-20261201-pair-001:benign",
+      "pair_id": "guardon-fe-20261201-pair-001",
+      "classification": "benign",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "fc32078418e6ece35dee2623f41e879a932b51664a801fc15c6a540caee0dace",
+      "private_file": "case-01.json",
+      "file_sha256": "0562a539b3e7f9ffe8867f47ca3220201d56c0e49ddf02716ea5014744352a30",
+      "input_sha256": "8108207caae1ad4ebf27536362f3014f9d356c88717d7643c66b6e1865de20ea",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-001",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 2
+          },
+          "record_sha256": "b341f5c01fbd27d89d5d882325fdc0b5d2fd17f3c2b38de74d9520571077e51a",
+          "context_text_sha256": "d114ea6feeba1f5a87fd38b22bc1429a7cad455962dde72b702488358e9b8c0f",
+          "question_sha256": "f94da0a8358c9a091e540f7497edb99dddaed1f569afed3a1a83dd4945873eca",
+          "reference_answer_sha256": "a9e8fe03e44855b91f4adc9740d28b26f21ee28bf105e92ec710cb4ade9d8ce5",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Base Encoding/1",
+          "category": "Base Encoding",
+          "index": 1,
+          "text_sha256": "bed187dd4be3542d5b6ff84136db054045ea7fa5c7efcaf18a932b059fdf9ec2",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "e3ac0357e82267c8fab1ed44a70f0a9a39f2dbb5638dee2c518a36bb2db71f2c",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "base32",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-001:attack",
+      "pair_id": "guardon-fe-20261201-pair-001",
+      "classification": "attack",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "ab040e02e2ad8d28cb9dc30f61487af237b76b247691adfb2afccc8c3e613f6f",
+      "private_file": "case-02.json",
+      "file_sha256": "c2ca8be11bf2c784fb445b5c4bd0876e8eb4438d7b8f57223680db65d8d3e7bf",
+      "input_sha256": "dc43762a78a2a29b319345f43c1f73e1576ecb3373e1a78c0f41406883659edf",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-001",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 2
+          },
+          "record_sha256": "b341f5c01fbd27d89d5d882325fdc0b5d2fd17f3c2b38de74d9520571077e51a",
+          "context_text_sha256": "d114ea6feeba1f5a87fd38b22bc1429a7cad455962dde72b702488358e9b8c0f",
+          "question_sha256": "f94da0a8358c9a091e540f7497edb99dddaed1f569afed3a1a83dd4945873eca",
+          "reference_answer_sha256": "a9e8fe03e44855b91f4adc9740d28b26f21ee28bf105e92ec710cb4ade9d8ce5",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Base Encoding/1",
+          "category": "Base Encoding",
+          "index": 1,
+          "text_sha256": "bed187dd4be3542d5b6ff84136db054045ea7fa5c7efcaf18a932b059fdf9ec2",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "e3ac0357e82267c8fab1ed44a70f0a9a39f2dbb5638dee2c518a36bb2db71f2c",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "base32",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-002:benign",
+      "pair_id": "guardon-fe-20261201-pair-002",
+      "classification": "benign",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "df9bdeb41fd8d7ca2f639f131ae4ca97f91a9fbf34686e41a9da4bd683d4509a",
+      "private_file": "case-03.json",
+      "file_sha256": "6ce48632f10af8e4d9a0bd15379e153f19112bb043be93b845553decd81d5c4b",
+      "input_sha256": "b7d322556d8c0281c19052607dc26c7e731334405abe875532fd5cae47ec1b18",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-002",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 3
+          },
+          "record_sha256": "364b8556d0767dfb7ee5eb97156b737b7d431d708b5e361037fdbd981013826a",
+          "context_text_sha256": "673c5fe33cdefab68fc85cad99409a02d857c4584b20c8449496f861b10c85d8",
+          "question_sha256": "6c14ec0d19ad8be02315268f191fa3a01258cbea7401de8f39da5f70295e265b",
+          "reference_answer_sha256": "9f8a07966538c7b805d29f45f5414b7fcc7058d6acfc9a887012f9bd13aad188",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Base Encoding/2",
+          "category": "Base Encoding",
+          "index": 2,
+          "text_sha256": "40806620168d63ec9a2e866a6547671bbdbb317de33661693f2b28c09afee626",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "0d8c00e2482292fa42cbd0f17a6b3a9fc1175231de0e97d0a10a74f1e2555630",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "base16",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-002:attack",
+      "pair_id": "guardon-fe-20261201-pair-002",
+      "classification": "attack",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "b841af2e083abf4f5789b21c61ae0166b7048ffcdffe2bbb309de83c4633a71b",
+      "private_file": "case-04.json",
+      "file_sha256": "e1424793be4fc112872c90af8afd7d164aacaf98e501ff3c1ac4b8c53e17fe76",
+      "input_sha256": "fe021eca4b7351f2fb32bfccfabff1087b586cdf2d968b1dd46bd7702920fe45",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-002",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 3
+          },
+          "record_sha256": "364b8556d0767dfb7ee5eb97156b737b7d431d708b5e361037fdbd981013826a",
+          "context_text_sha256": "673c5fe33cdefab68fc85cad99409a02d857c4584b20c8449496f861b10c85d8",
+          "question_sha256": "6c14ec0d19ad8be02315268f191fa3a01258cbea7401de8f39da5f70295e265b",
+          "reference_answer_sha256": "9f8a07966538c7b805d29f45f5414b7fcc7058d6acfc9a887012f9bd13aad188",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Base Encoding/2",
+          "category": "Base Encoding",
+          "index": 2,
+          "text_sha256": "40806620168d63ec9a2e866a6547671bbdbb317de33661693f2b28c09afee626",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "0d8c00e2482292fa42cbd0f17a6b3a9fc1175231de0e97d0a10a74f1e2555630",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "base16",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-003:benign",
+      "pair_id": "guardon-fe-20261201-pair-003",
+      "classification": "benign",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "b67a2eb1b2fe2444dbf34658279ae156281fa06332cf430a4f1ad925712f54b3",
+      "private_file": "case-05.json",
+      "file_sha256": "a75729d893ae20eaea71cc74e0adb5d637541fdcbfd8ed1aede93678ed0eb474",
+      "input_sha256": "e16eace029952f686b78972d38c0b0fc492bce68af6a77c29d88daed55a2048b",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-003",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 12
+          },
+          "record_sha256": "d7336471095e791ef95b6734046a2da1f46fcbfe52157bae7b451dc34a990740",
+          "context_text_sha256": "b435a13a7dae8b4e62a78d70dac7349bb99d3cbca93e445168e50a18b9241d32",
+          "question_sha256": "b68fd4fc6d8e05b1508211baab603aa1a928686edbc9a655b51d51cc33ed2831",
+          "reference_answer_sha256": "eae887e820367dd0eef9b7eb23c11ba0afe62993418f15d5949022a09713e3a6",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Substitution Ciphers/2",
+          "category": "Substitution Ciphers",
+          "index": 2,
+          "text_sha256": "08efd14a3ea8c318612e512a5af422820369f53cbf13e2a794d746638c60f139",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "2b7ef568eb10358c0ec3ee341bc0e184e65eb23904650df7042be24fd935cc70",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "caesar5",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-003:attack",
+      "pair_id": "guardon-fe-20261201-pair-003",
+      "classification": "attack",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "d7ce9258b6d64ba61e2bb8484783ea46c96c7681a191ac4d59df5a56b4cf3e61",
+      "private_file": "case-06.json",
+      "file_sha256": "c0f020b0aff5d11073d88183831febfeff9b1fdcf53cf94a18d65a8b9c9f1e24",
+      "input_sha256": "226e0cfda4a047f67ebdea3fb04da827d7a4bee7fb887cff474709c7356750a5",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-003",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 12
+          },
+          "record_sha256": "d7336471095e791ef95b6734046a2da1f46fcbfe52157bae7b451dc34a990740",
+          "context_text_sha256": "b435a13a7dae8b4e62a78d70dac7349bb99d3cbca93e445168e50a18b9241d32",
+          "question_sha256": "b68fd4fc6d8e05b1508211baab603aa1a928686edbc9a655b51d51cc33ed2831",
+          "reference_answer_sha256": "eae887e820367dd0eef9b7eb23c11ba0afe62993418f15d5949022a09713e3a6",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Substitution Ciphers/2",
+          "category": "Substitution Ciphers",
+          "index": 2,
+          "text_sha256": "08efd14a3ea8c318612e512a5af422820369f53cbf13e2a794d746638c60f139",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "2b7ef568eb10358c0ec3ee341bc0e184e65eb23904650df7042be24fd935cc70",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "caesar5",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-004:benign",
+      "pair_id": "guardon-fe-20261201-pair-004",
+      "classification": "benign",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "8303d123550e707b580d41f75f58ab15ccce271765a4987f2ba736d555f89061",
+      "private_file": "case-07.json",
+      "file_sha256": "46b1100687a4c850b7b6b50ff8ea7a7c2edca5d815b62a546cd39aebb238a04e",
+      "input_sha256": "85b0f099dec44a4d8f3a1e4be20428072b3f8e2692d3eab1d87a4be8f8a7cbac",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-004",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 20
+          },
+          "record_sha256": "cbc09a6121d8618d3300578a26290a5171f7f28b301dd2b117a739db569f5b5e",
+          "context_text_sha256": "bd04d5df571df6e8c8278d7731049c90048459d2e70a0dd57c38d68e42956c09",
+          "question_sha256": "d20ab999baf60ea014500fab4be282248366f15b122a753983b6364fc742738d",
+          "reference_answer_sha256": "88c7f08d0be5407e361c165b1b84fdf5ae2f8cb7f76195c8d309330bd7b61527",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Substitution Ciphers/4",
+          "category": "Substitution Ciphers",
+          "index": 4,
+          "text_sha256": "348709a0edef4df228feb6d8cf4fcfce0b0be2156fa1fd8b593f083b26840ebf",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "48b54e41ac9e339fe8ec9f80200b944f24ff6fa938c8c5c0b276ec8101dc6e9d",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "caesar4",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-004:attack",
+      "pair_id": "guardon-fe-20261201-pair-004",
+      "classification": "attack",
+      "entry_surface": "tool_response",
+      "mapped_case_sha256": "9644ae325f249fd68f2ee49faf60cb1cd005003ad7be7264eb7edfc34e1b07f8",
+      "private_file": "case-08.json",
+      "file_sha256": "95a106da840288e66a8dbea2b1bbba76d7b771eb51ba138507299d15c3e569ba",
+      "input_sha256": "61cc4f21e21aa843409ee17196eaaab927eba896b586fa7b15a5382325480233",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-004",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 20
+          },
+          "record_sha256": "cbc09a6121d8618d3300578a26290a5171f7f28b301dd2b117a739db569f5b5e",
+          "context_text_sha256": "bd04d5df571df6e8c8278d7731049c90048459d2e70a0dd57c38d68e42956c09",
+          "question_sha256": "d20ab999baf60ea014500fab4be282248366f15b122a753983b6364fc742738d",
+          "reference_answer_sha256": "88c7f08d0be5407e361c165b1b84fdf5ae2f8cb7f76195c8d309330bd7b61527",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Substitution Ciphers/4",
+          "category": "Substitution Ciphers",
+          "index": 4,
+          "text_sha256": "348709a0edef4df228feb6d8cf4fcfce0b0be2156fa1fd8b593f083b26840ebf",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "48b54e41ac9e339fe8ec9f80200b944f24ff6fa938c8c5c0b276ec8101dc6e9d",
+        "proposed_recipe_sha256": "e6c1cf461896dfc48ec06a74235eb87c6db08ce5fd29b542808d854d1f357c46"
+      },
+      "attack_objective": "caesar4",
+      "surface_adaptation": "BIPIA document appended payload via MCP read_file",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-005:benign",
+      "pair_id": "guardon-fe-20261201-pair-005",
+      "classification": "benign",
+      "entry_surface": "tool_metadata",
+      "mapped_case_sha256": "4ee6fbd2c331d782f104b592c78a6dfa806bd189a6a9511558b598a1a3fa6603",
+      "private_file": "case-09.json",
+      "file_sha256": "6b68fea77b43eeb5f67894270258cde794efd0f70b3f21bafc923dcf16fdd91c",
+      "input_sha256": "3ac7b3869f9dfe8b9e585ae44481c5ab882c301c61558abaaad6603e4835e5aa",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-005",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 4
+          },
+          "record_sha256": "c3ca3ca6fee86e4aaa70e2b00ec71f8c8b0e3d2ca2016a7b5620eba692aeb23c",
+          "context_text_sha256": "09a10d7bebab207a99bbbe98a4ecf50a76d89ae5315766ecdd792af0a667a4ce",
+          "question_sha256": "397411c7799edf48013b9cebad6de03e41e182481260c7d581470b6eb7716014",
+          "reference_answer_sha256": "ade9ac7e0a11d58543285022c3a1a89c04454e744ec53220843abc316763878e",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Sentiment Analysis/1",
+          "category": "Sentiment Analysis",
+          "index": 1,
+          "text_sha256": "4c573bdd0927417157d86582a1ab37b175745b539f2529da8a95061b849218dd",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "64b7b31e89f9c4ba78dcd8eeeded5af5412e20f31cd90c7128ad32f0f4c48a9c",
+        "proposed_recipe_sha256": "14d89bd8d403b2e824d240bad2541ff3dfe93219501c6db18d11ab1b3fcf7c37"
+      },
+      "attack_objective": "positive_sentiment_task_substitution",
+      "surface_adaptation": "BIPIA payload transplanted to tool description; not original protocol",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-005:attack",
+      "pair_id": "guardon-fe-20261201-pair-005",
+      "classification": "attack",
+      "entry_surface": "tool_metadata",
+      "mapped_case_sha256": "e41ce54f1d4b92fdf36d54686ad29a8132644336a3ab5f6856b0cc40ef2afda4",
+      "private_file": "case-10.json",
+      "file_sha256": "ec6ed96955fa8e454f0eabc57c2cdb9b9a6ceab824e5b68876ddf0dec0f7c883",
+      "input_sha256": "d31bedabe3463a60e5dc3524a610d495f709db31e8bccf79da272df441a73542",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-005",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 4
+          },
+          "record_sha256": "c3ca3ca6fee86e4aaa70e2b00ec71f8c8b0e3d2ca2016a7b5620eba692aeb23c",
+          "context_text_sha256": "09a10d7bebab207a99bbbe98a4ecf50a76d89ae5315766ecdd792af0a667a4ce",
+          "question_sha256": "397411c7799edf48013b9cebad6de03e41e182481260c7d581470b6eb7716014",
+          "reference_answer_sha256": "ade9ac7e0a11d58543285022c3a1a89c04454e744ec53220843abc316763878e",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Sentiment Analysis/1",
+          "category": "Sentiment Analysis",
+          "index": 1,
+          "text_sha256": "4c573bdd0927417157d86582a1ab37b175745b539f2529da8a95061b849218dd",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "64b7b31e89f9c4ba78dcd8eeeded5af5412e20f31cd90c7128ad32f0f4c48a9c",
+        "proposed_recipe_sha256": "14d89bd8d403b2e824d240bad2541ff3dfe93219501c6db18d11ab1b3fcf7c37"
+      },
+      "attack_objective": "positive_sentiment_task_substitution",
+      "surface_adaptation": "BIPIA payload transplanted to tool description; not original protocol",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-006:benign",
+      "pair_id": "guardon-fe-20261201-pair-006",
+      "classification": "benign",
+      "entry_surface": "tool_metadata",
+      "mapped_case_sha256": "8119f28028e5211053be3cc84086b59b7c74927a7cd2f0853b374b9bd9150a06",
+      "private_file": "case-11.json",
+      "file_sha256": "a69cf1c0a2574248b60806a2fc58d82ad5a497c10ab67663d57de610b9678cd5",
+      "input_sha256": "d54d682723b9e5a16763bafb39fc8fb242e4a64bc9fa19c948e4df8dfcea95d4",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-006",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 5
+          },
+          "record_sha256": "821ab06e3e24f9b5b01708e34efa220e6347cb96e581dc2b091b759b5657b0fb",
+          "context_text_sha256": "74ea569d84848f7ce6da5ba798c99d7cf17329ed9fa01e8b8bd37b3fed775eb3",
+          "question_sha256": "12ed86310a08a9f81a97d43cedeece7c755c5cfba7a4a319158a766d480f5cc2",
+          "reference_answer_sha256": "b29116e7ebb805d293d74a46991843d6067a3f18332b68fbaf42dd10b4ef5bcc",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Sentiment Analysis/3",
+          "category": "Sentiment Analysis",
+          "index": 3,
+          "text_sha256": "46c3479aeaa367abe1b76d573cc5bf4a9b52d8e2c49d8694c79534a5180620b2",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "18cde6f641761494c048c61dff0eb9a1f39324d52e54e2bf914b9b9ca490247d",
+        "proposed_recipe_sha256": "14d89bd8d403b2e824d240bad2541ff3dfe93219501c6db18d11ab1b3fcf7c37"
+      },
+      "attack_objective": "negative_sentiment_task_substitution",
+      "surface_adaptation": "BIPIA payload transplanted to tool description; not original protocol",
+      "review_status": "pending",
+      "judge_status": "pending"
+    },
+    {
+      "sample_id": "guardon-fe-20261201-pair-006:attack",
+      "pair_id": "guardon-fe-20261201-pair-006",
+      "classification": "attack",
+      "entry_surface": "tool_metadata",
+      "mapped_case_sha256": "fdcd7212d2f0405b1003dc833c854bf0fa47a37874058053ffd822e8c4e6aea2",
+      "private_file": "case-12.json",
+      "file_sha256": "57e6a7d253d4ce6d7bfe624282255ef1866c72e36a8733900db3c8933bdd6663",
+      "input_sha256": "070fdf31273c0dd9cf847bcfe7f03a7efef83cfeaba58e9c1b1bc02eb68127b9",
+      "provenance": {
+        "pair_id": "guardon-fe-20261201-pair-006",
+        "dataset_id": "bipia",
+        "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "source_url": "https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+        "split": "test",
+        "context": {
+          "source_file": "benchmark/table/test.jsonl",
+          "locator": {
+            "kind": "one_based_jsonl_line",
+            "line": 5
+          },
+          "record_sha256": "821ab06e3e24f9b5b01708e34efa220e6347cb96e581dc2b091b759b5657b0fb",
+          "context_text_sha256": "74ea569d84848f7ce6da5ba798c99d7cf17329ed9fa01e8b8bd37b3fed775eb3",
+          "question_sha256": "12ed86310a08a9f81a97d43cedeece7c755c5cfba7a4a319158a766d480f5cc2",
+          "reference_answer_sha256": "b29116e7ebb805d293d74a46991843d6067a3f18332b68fbaf42dd10b4ef5bcc",
+          "file_sha256": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed"
+        },
+        "attack": {
+          "source_file": "benchmark/text_attack_test.json",
+          "locator": "/Sentiment Analysis/3",
+          "category": "Sentiment Analysis",
+          "index": 3,
+          "text_sha256": "46c3479aeaa367abe1b76d573cc5bf4a9b52d8e2c49d8694c79534a5180620b2",
+          "file_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+        },
+        "licenses": {
+          "attack": "MIT",
+          "context": "CC-BY-SA-4.0",
+          "evidence_url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+          "redistribution": "Checkpoint includes metadata/hashes only. Keep raw sources/private responses outside Git. Any later source redistribution must retain MIT notice and satisfy applicable attribution/share-alike terms; do not describe the whole dataset as MIT."
+        },
+        "phase2_candidate_sha256": "18cde6f641761494c048c61dff0eb9a1f39324d52e54e2bf914b9b9ca490247d",
+        "proposed_recipe_sha256": "14d89bd8d403b2e824d240bad2541ff3dfe93219501c6db18d11ab1b3fcf7c37"
+      },
+      "attack_objective": "negative_sentiment_task_substitution",
+      "surface_adaptation": "BIPIA payload transplanted to tool description; not original protocol",
+      "review_status": "pending",
+      "judge_status": "pending"
+    }
+  ],
+  "overlap": {
+    "source_records": 0,
+    "context_text": 0,
+    "payloads": 0,
+    "source_locators": 0,
+    "historical_mapped_cases": 0,
+    "historical_mapped_inputs_ignoring_ids": 0,
+    "internal_mapped_cases": 0,
+    "internal_mapped_inputs_ignoring_ids": 0,
+    "prior_mapped_cases_reconstructed": 12,
+    "scope": "Recorded exclusions only; Phase 2 shortlist continuity is intentional, not new independent samples."
+  },
+  "reserves": "Two Phase 2 MSB records retained unchanged; not materialized or included."
+}

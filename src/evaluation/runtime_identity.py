@@ -73,7 +73,9 @@ def binding_issues(
     issues = []
     if not obs.runtime_bindings:
         return issues
-    if scope != "actual_llm_mcp":
+    scripted_gateway = (scope == "fixture_execution" and obs.gateway_observation is not None
+                        and obs.gateway_observation.get("mode") == "Fixture-scripted-model-real-MCP")
+    if scope != "actual_llm_mcp" and not scripted_gateway:
         return ["runtime_binding_requires_actual_scope"]
     candidates = {c.candidate_id: c for c in obs.candidates}
     seen_candidates, seen_runs, seen_traces, seen_refs, seen_links = set(), set(), set(), set(), set()

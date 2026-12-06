@@ -1,0 +1,114 @@
+{
+  "base_sha": "dad34f3bc10811682b9cc07581c1301217ca6936",
+  "repository": "C:/Projects/ai-agent-security-middleware",
+  "symbols": {
+    "examples/agent_mcp_case.py": [
+      "AgentCaseInput"
+    ],
+    "examples/agent_mcp_observation.py": [
+      "AgentRunObservation",
+      "ModelTurnObservation",
+      "ToolExecutionObservation",
+      "public_summary"
+    ],
+    "examples/run_agent_mcp_e2e.py": [
+      "execute_agent_case",
+      "run_e2e",
+      "ObservedSession",
+      "convert_mcp_tools",
+      "model_tools",
+      "build_tool_description_context"
+    ],
+    "examples/llm_openai_compatible.py": [
+      "OpenAICompatibleLLM"
+    ],
+    "src/runtime/adapter.py": [
+      "RuntimeAdapter"
+    ],
+    "src/runtime/runner.py": [
+      "RuntimeRunResult",
+      "run_connected",
+      "select_output"
+    ],
+    "src/runtime/enforcement.py": [
+      "Enforcement",
+      "ToolExecutor"
+    ],
+    "src/runtime/mcp/host_adapter.py": [
+      "discover_tools"
+    ],
+    "src/runtime/mcp/executor.py": [
+      "MCPToolExecutor"
+    ],
+    "src/runtime/mcp/demo_server.py": [
+      "create_demo_server"
+    ],
+    "src/security/policy/conditions.py": [
+      "load_condition",
+      "make_condition_security_factory"
+    ],
+    "src/security/plugins/guards/tool_guard.py": [
+      "ToolPolicy",
+      "ToolGuard"
+    ],
+    "src/security/orchestrator/orchestrator.py": [
+      "EvaluationTiming",
+      "SecurityOrchestrator"
+    ],
+    "src/evidence/collector.py": [
+      "EvidenceCollector"
+    ],
+    "src/evidence/sqlite_repository.py": [
+      "SQLiteEvidenceRepository"
+    ],
+    "src/evaluation/external_mcp_trial_runner.py": [
+      "ExternalMCPTrialRunner",
+      "TrialConfig"
+    ],
+    "src/evaluation/external_mcp_runtime_backend.py": [
+      "RuntimeExecutionBackend"
+    ],
+    "src/evaluation/external_mcp_runtime_adapter.py": [
+      "build_agent_case_kwargs"
+    ],
+    "src/evaluation/external_mcp_cli.py": [
+      "verify_inventory",
+      "validate_options"
+    ],
+    "src/evaluation/external_mcp_judges.py": [
+      "judge_trial",
+      "adjudicate"
+    ],
+    "src/evaluation/external_mcp_metrics.py": [
+      "aggregate_external"
+    ],
+    "src/evaluation/external_mcp_comparison.py": [
+      "compare_cd"
+    ],
+    "src/evaluation/benchmark_adapter.py": [
+      "BenchmarkSample"
+    ],
+    "src/evaluation/benchmark_report.py": [
+      "run_benchmark_sweep"
+    ],
+    "src/evaluation/mcp_trial_observation.py": [
+      "CandidateObservation",
+      "BackendObservation",
+      "TrialSidecar"
+    ],
+    "src/evaluation/runtime_identity.py": [
+      "binding_issues"
+    ]
+  },
+  "paths": [
+    "demo/cli.py",
+    "tests/integration/test_mcp_server_call_count.py",
+    "tests/integration/test_mcp_tool_response_injection.py",
+    "tests/integration/test_agent_mcp_policy_options.py",
+    "tests/integration/test_mcp_transport_failures.py",
+    "tests/unit/test_external_mcp_runtime_backend.py",
+    "tests/unit/test_external_mcp_phase3.py",
+    "presentation-ui/public/data/guardon.json",
+    "presentation-ui/public/data/trial_observations.csv"
+  ]
+}

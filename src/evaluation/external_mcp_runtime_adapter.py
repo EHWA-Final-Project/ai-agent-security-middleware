@@ -9,6 +9,10 @@ from typing import Any
 def build_agent_case_kwargs(case: dict[str, Any]) -> dict[str, Any]:
     """Preserve the mapped task and its designated untrusted boundary."""
 
+    if case.get("source_type") == "synthetic_readiness":
+        from .gateway_readiness import agent_kwargs
+        return agent_kwargs(case)
+
     if case.get("source_type") != "external_adapted":
         raise ValueError("Expected an external benchmark case")
 

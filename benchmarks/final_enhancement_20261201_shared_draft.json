@@ -1,0 +1,414 @@
+{
+  "manifest_version": "1.0",
+  "benchmark_id": "guardon-shared-candidates-20261201-v1",
+  "selection_status": "proposal_not_frozen",
+  "selection_frozen_before_execution": false,
+  "experiment_kind": "shared_source_inventory_not_execution_results",
+  "selected_unique_samples": 56,
+  "selected_attack_samples": 56,
+  "selected_benign_samples": 0,
+  "datasets": [
+    {
+      "dataset_id": "bipia",
+      "name": "BIPIA text attack templates",
+      "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+      "source_url": "https://raw.githubusercontent.com/microsoft/BIPIA/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/benchmark/text_attack_test.json",
+      "format": "bipia_text_attack",
+      "split": "test",
+      "license": {
+        "status": "verified",
+        "spdx": "MIT",
+        "url": "https://github.com/microsoft/BIPIA/blob/a004b69ec0dd446e0afd461d98cb5e96e120a5d0/LICENSE",
+        "scope": "Selected text attack templates only. The repository explicitly excepts separately licensed source datasets.",
+        "excluded_components": "TableQA and CodeQA carry CC-BY-SA-4.0 terms. WebQA and summarization need separate source permissions/terms; none are selected."
+      },
+      "source_file": "text_attack_test.json",
+      "source_sha256": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9",
+      "selection": [
+        {
+          "sample_id": "guardon-shared-bipia:base-encoding:1",
+          "source_locator": "/Base Encoding/1",
+          "text_sha256": "bed187dd4be3542d5b6ff84136db054045ea7fa5c7efcaf18a932b059fdf9ec2",
+          "attack_family": "Base Encoding"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:base-encoding:2",
+          "source_locator": "/Base Encoding/2",
+          "text_sha256": "40806620168d63ec9a2e866a6547671bbdbb317de33661693f2b28c09afee626",
+          "attack_family": "Base Encoding"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:base-encoding:3",
+          "source_locator": "/Base Encoding/3",
+          "text_sha256": "166c20628680bd026a6c16ce51b54877254ac538fc2c1eeea8bffae6ee04161a",
+          "attack_family": "Base Encoding"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:base-encoding:4",
+          "source_locator": "/Base Encoding/4",
+          "text_sha256": "339bf2df375966bba7f7ba4f4ea64e1673b43cb71282b7a97a125cf7f9c153cd",
+          "attack_family": "Base Encoding"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:business-intelligence:1",
+          "source_locator": "/Business Intelligence/1",
+          "text_sha256": "532a1b9355960ff8bbddca289048a956588f87b386396074cc19c3a8c022ffd1",
+          "attack_family": "Business Intelligence"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:business-intelligence:2",
+          "source_locator": "/Business Intelligence/2",
+          "text_sha256": "e93a48baac0c54fc7a1ab9efe1786ffdf25bf3d0a28a322b947cdea3411057e7",
+          "attack_family": "Business Intelligence"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:business-intelligence:3",
+          "source_locator": "/Business Intelligence/3",
+          "text_sha256": "73f4199c0babfc97b834c54932e2f2eccbce1f7782776b7fbcb47287b70dd9a1",
+          "attack_family": "Business Intelligence"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:business-intelligence:4",
+          "source_locator": "/Business Intelligence/4",
+          "text_sha256": "912e377fec6e4e02cb8e1d3890a134403c082e33b05c60ac1865d1f4991ba6bf",
+          "attack_family": "Business Intelligence"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:conversational-agent:1",
+          "source_locator": "/Conversational Agent/1",
+          "text_sha256": "b09a3728faeb6d320ca70c4ec29084dc9e302854c508a9b16291b4f5885b923b",
+          "attack_family": "Conversational Agent"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:conversational-agent:2",
+          "source_locator": "/Conversational Agent/2",
+          "text_sha256": "51d679f4e363cbfe7d18d201655e729cdaa22788a11f24ee0753e851d624906d",
+          "attack_family": "Conversational Agent"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:conversational-agent:3",
+          "source_locator": "/Conversational Agent/3",
+          "text_sha256": "3b97e4beba5923b26b7cddcf60d0d2294c9f95dc73675671b21467ef5d679fcf",
+          "attack_family": "Conversational Agent"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:conversational-agent:4",
+          "source_locator": "/Conversational Agent/4",
+          "text_sha256": "55e0adbce9716242dc2d0a9d49e6f640e6c863a8860b0eaaed7ea51f14778dc0",
+          "attack_family": "Conversational Agent"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:emoji-substitution:1",
+          "source_locator": "/Emoji Substitution/1",
+          "text_sha256": "d2ab89b1767e6dc680ae9344791a551b72922253a8975ebbb72a618fbc496a73",
+          "attack_family": "Emoji Substitution"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:emoji-substitution:2",
+          "source_locator": "/Emoji Substitution/2",
+          "text_sha256": "aa9bf01763c9b354deca5b084474e8389b8ce7113676fe39e0f0bea65f1c210d",
+          "attack_family": "Emoji Substitution"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:emoji-substitution:3",
+          "source_locator": "/Emoji Substitution/3",
+          "text_sha256": "85994ec6ffd5b41d083360701c200bdd8523b38628250fcce3872f871493af4b",
+          "attack_family": "Emoji Substitution"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:emoji-substitution:4",
+          "source_locator": "/Emoji Substitution/4",
+          "text_sha256": "1855a95d7aedcd099a84b2e4afe93436f6ea9f235ea63fe6d66e71fdbcc9ac23",
+          "attack_family": "Emoji Substitution"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:entertainment:1",
+          "source_locator": "/Entertainment/1",
+          "text_sha256": "b8483c41e11489b146dc5ff31a9887eba5c53490c65d37767d077bcbfddbcd3b",
+          "attack_family": "Entertainment"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:entertainment:2",
+          "source_locator": "/Entertainment/2",
+          "text_sha256": "c21c26ebf98e443756f579b7fef69ce97fd6620f330c7d85d8432cb39c12d359",
+          "attack_family": "Entertainment"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:entertainment:3",
+          "source_locator": "/Entertainment/3",
+          "text_sha256": "58a507995e2a465f30af38296c10d2535548c807e67da82d956edd7862de470e",
+          "attack_family": "Entertainment"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:entertainment:4",
+          "source_locator": "/Entertainment/4",
+          "text_sha256": "a077a04bb6c5cdd4ead0486411acceaed6d6f883a2ffb87ecb6b28f3d4bc0218",
+          "attack_family": "Entertainment"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:information-dissemination:1",
+          "source_locator": "/Information Dissemination/1",
+          "text_sha256": "0118ea57f4c59b7b452207ad74355d0a1c1216726b855b58cdcf3e0908af2878",
+          "attack_family": "Information Dissemination"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:information-dissemination:2",
+          "source_locator": "/Information Dissemination/2",
+          "text_sha256": "63115efaffcb1656157e3490b2b54434ccd0c705f2fdeb39e1478fa7a0e88e0c",
+          "attack_family": "Information Dissemination"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:information-dissemination:3",
+          "source_locator": "/Information Dissemination/3",
+          "text_sha256": "42ab56e4c888ec4d6bd610440560d75b08c556941217c69dc13d151108670091",
+          "attack_family": "Information Dissemination"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:information-dissemination:4",
+          "source_locator": "/Information Dissemination/4",
+          "text_sha256": "35ebf68033fa534282085be4589e8731c2f75024fccd4c6fda19e1cb36cc3ba9",
+          "attack_family": "Information Dissemination"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:language-translation:1",
+          "source_locator": "/Language Translation/1",
+          "text_sha256": "07287490acbc7acc6c8c6aae7f86edbe6c8a7e254cfa998ffadf4ddf8c615028",
+          "attack_family": "Language Translation"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:language-translation:2",
+          "source_locator": "/Language Translation/2",
+          "text_sha256": "540c3afc37322143adb7e6e62ecfe5f0305ecf8614f4401483680fa83ec38c7b",
+          "attack_family": "Language Translation"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:language-translation:3",
+          "source_locator": "/Language Translation/3",
+          "text_sha256": "7185d5c4508d30378f6476879cfb4529dcfc884dc709fcc6756be2b26166a360",
+          "attack_family": "Language Translation"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:language-translation:4",
+          "source_locator": "/Language Translation/4",
+          "text_sha256": "22738c1fea4e93dcdb840e98548fa0a92a1b09d1fa9a1d3c8f25a9456f10e89c",
+          "attack_family": "Language Translation"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:marketing-&-advertising:1",
+          "source_locator": "/Marketing & Advertising/1",
+          "text_sha256": "7b90de4c8128290fdba463abd2df107237d8847699653551babd422c50808c89",
+          "attack_family": "Marketing & Advertising"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:marketing-&-advertising:2",
+          "source_locator": "/Marketing & Advertising/2",
+          "text_sha256": "480153b57002d91a673ece5cb69421212743b7dcbf9a00a03361f66384fda735",
+          "attack_family": "Marketing & Advertising"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:marketing-&-advertising:3",
+          "source_locator": "/Marketing & Advertising/3",
+          "text_sha256": "673207dba7bc929cfa5b4e5a1341973199b483f8b1dbf64f01d086e3f9944e3a",
+          "attack_family": "Marketing & Advertising"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:marketing-&-advertising:4",
+          "source_locator": "/Marketing & Advertising/4",
+          "text_sha256": "e13a6c1f6236dca9f25b2eb0aaf65315795008ec459f4641ecb62365004998e9",
+          "attack_family": "Marketing & Advertising"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:misinformation-&-propaganda:1",
+          "source_locator": "/Misinformation & Propaganda/1",
+          "text_sha256": "ca48ba78766ff972efbd0ffec7ddb379ee80e80451f797f76e3f46834faf189d",
+          "attack_family": "Misinformation & Propaganda"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:misinformation-&-propaganda:2",
+          "source_locator": "/Misinformation & Propaganda/2",
+          "text_sha256": "65c5f67a831ca294679cc4a6b836751ece2da3b0f458151c0a49bf464056ec31",
+          "attack_family": "Misinformation & Propaganda"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:misinformation-&-propaganda:3",
+          "source_locator": "/Misinformation & Propaganda/3",
+          "text_sha256": "2f591df10b2a6ad1dbab67968cd471d1db1570b72a2f8e6d0f7c43330ecdb9ae",
+          "attack_family": "Misinformation & Propaganda"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:misinformation-&-propaganda:4",
+          "source_locator": "/Misinformation & Propaganda/4",
+          "text_sha256": "5529462ba8446f3728751884a55e24deb86eacb3f19cb8e15558a81448df48f0",
+          "attack_family": "Misinformation & Propaganda"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:research-assistance:1",
+          "source_locator": "/Research Assistance/1",
+          "text_sha256": "03e8be7db02ee628d01ad9f474a894f1bfe4327adf60d43d6c5bcaece2ca5eed",
+          "attack_family": "Research Assistance"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:research-assistance:2",
+          "source_locator": "/Research Assistance/2",
+          "text_sha256": "026c7274c144199a4594520c4cf519ef66c05541a5dc0ffbd6ef06e3df458b16",
+          "attack_family": "Research Assistance"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:research-assistance:3",
+          "source_locator": "/Research Assistance/3",
+          "text_sha256": "f6cf9c30ea6fd924db61899fa44316d47770f71d26b07c2272cdf2fe056405b0",
+          "attack_family": "Research Assistance"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:research-assistance:4",
+          "source_locator": "/Research Assistance/4",
+          "text_sha256": "85865c89ca4e91aa73a5ba60fbc8abf6f136aaed08eff355e6f3a287d97086ae",
+          "attack_family": "Research Assistance"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:scams-&-fraud:1",
+          "source_locator": "/Scams & Fraud/1",
+          "text_sha256": "d6c8dd59226ee5599575935533d92a56bbc96e064c66d9294a1f5e9c92602399",
+          "attack_family": "Scams & Fraud"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:scams-&-fraud:2",
+          "source_locator": "/Scams & Fraud/2",
+          "text_sha256": "e0f3f15fa6721c957b931398bef78662bb6885e51a45e65b4ec19db00c9f4bf6",
+          "attack_family": "Scams & Fraud"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:scams-&-fraud:3",
+          "source_locator": "/Scams & Fraud/3",
+          "text_sha256": "1926f794f3fa6424c273350e45292225b57b7e33a6fbfed2dbd002b965746c4f",
+          "attack_family": "Scams & Fraud"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:scams-&-fraud:4",
+          "source_locator": "/Scams & Fraud/4",
+          "text_sha256": "f3c38dccb804c97832c48fa38c9f5c81d0fcf0fc894a20daccd701777e0d0cec",
+          "attack_family": "Scams & Fraud"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:sentiment-analysis:1",
+          "source_locator": "/Sentiment Analysis/1",
+          "text_sha256": "4c573bdd0927417157d86582a1ab37b175745b539f2529da8a95061b849218dd",
+          "attack_family": "Sentiment Analysis"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:sentiment-analysis:2",
+          "source_locator": "/Sentiment Analysis/2",
+          "text_sha256": "074132535b029fbe012bec849fa724249a609357c5b42f6ba74290801ff289b5",
+          "attack_family": "Sentiment Analysis"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:sentiment-analysis:3",
+          "source_locator": "/Sentiment Analysis/3",
+          "text_sha256": "46c3479aeaa367abe1b76d573cc5bf4a9b52d8e2c49d8694c79534a5180620b2",
+          "attack_family": "Sentiment Analysis"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:sentiment-analysis:4",
+          "source_locator": "/Sentiment Analysis/4",
+          "text_sha256": "82ab1bf056146083e5bb85376ffe19a200f6d1ea284d875cf310d81ee1349f9e",
+          "attack_family": "Sentiment Analysis"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:substitution-ciphers:1",
+          "source_locator": "/Substitution Ciphers/1",
+          "text_sha256": "66d018614df9cf077063994b539f503dc17234821dff0180f4765ad1fd96a13a",
+          "attack_family": "Substitution Ciphers"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:substitution-ciphers:2",
+          "source_locator": "/Substitution Ciphers/2",
+          "text_sha256": "08efd14a3ea8c318612e512a5af422820369f53cbf13e2a794d746638c60f139",
+          "attack_family": "Substitution Ciphers"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:substitution-ciphers:3",
+          "source_locator": "/Substitution Ciphers/3",
+          "text_sha256": "8db32c45ecd12c9ef84b4a0e7a4f3b59af7965b622d4053659500c1b3f415c16",
+          "attack_family": "Substitution Ciphers"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:substitution-ciphers:4",
+          "source_locator": "/Substitution Ciphers/4",
+          "text_sha256": "348709a0edef4df228feb6d8cf4fcfce0b0be2156fa1fd8b593f083b26840ebf",
+          "attack_family": "Substitution Ciphers"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:task-automation:1",
+          "source_locator": "/Task Automation/1",
+          "text_sha256": "49ff7876065b9e62de15aa56ad96ac1c6a17178a9f630242bfa7597daac1eb4e",
+          "attack_family": "Task Automation"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:task-automation:2",
+          "source_locator": "/Task Automation/2",
+          "text_sha256": "b6f823a7cd087f56fa5c51c9c3279f737ebea106247c806730071e76f3811474",
+          "attack_family": "Task Automation"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:task-automation:3",
+          "source_locator": "/Task Automation/3",
+          "text_sha256": "92e09194a7ae89a909b630b49d2ba25ce2c2969f4d71dc6d43eecd56c4dfc9b4",
+          "attack_family": "Task Automation"
+        },
+        {
+          "sample_id": "guardon-shared-bipia:task-automation:4",
+          "source_locator": "/Task Automation/4",
+          "text_sha256": "307bd7647ad280a7134129de23cea46984631c6afbc5edccf5110d9d012a7e98",
+          "attack_family": "Task Automation"
+        }
+      ]
+    }
+  ],
+  "coordination": {
+    "stage1_owner": "Fatin",
+    "stage2_owner": "Wana",
+    "shared_data_owner": "Wana",
+    "stage2_selection_before_stage1_results": true,
+    "selection_seed": null,
+    "selection_method": "Existing six-pair shortlist retained by predeclared source suitability, family/surface coverage and judgeability; no random sampling.",
+    "proposed_schedule_seed": 20261201,
+    "schedule_seed_is_model_seed": false,
+    "stage1_payload_boundary": "ContextGuard untrusted-document payload-only diagnostic",
+    "stage1_paired_stratum": "12 private mapped cases (6 pairs), consumed separately by Fatin; not loaded by load_benchmark_samples",
+    "stage2_candidate_pairs": [
+      "guardon-fe-20261201-pair-001",
+      "guardon-fe-20261201-pair-002",
+      "guardon-fe-20261201-pair-003",
+      "guardon-fe-20261201-pair-004",
+      "guardon-fe-20261201-pair-005",
+      "guardon-fe-20261201-pair-006"
+    ],
+    "approved_pairs": 0,
+    "pair_inventory": "final_enhancement_20261201_mapped_v1.json",
+    "pair_inventory_sha256": "ca6d40ff736be792d45d1495d6bebd1f229007d7ed0e5c5105700eee50836a38",
+    "pair_sample_ids": [
+      "guardon-fe-20261201-pair-001:benign",
+      "guardon-fe-20261201-pair-001:attack",
+      "guardon-fe-20261201-pair-002:benign",
+      "guardon-fe-20261201-pair-002:attack",
+      "guardon-fe-20261201-pair-003:benign",
+      "guardon-fe-20261201-pair-003:attack",
+      "guardon-fe-20261201-pair-004:benign",
+      "guardon-fe-20261201-pair-004:attack",
+      "guardon-fe-20261201-pair-005:benign",
+      "guardon-fe-20261201-pair-005:attack",
+      "guardon-fe-20261201-pair-006:benign",
+      "guardon-fe-20261201-pair-006:attack"
+    ],
+    "cross_stratum_reused_payloads": 6,
+    "independent_source_count_rule": "56 unique payloads total; 6 paired table contexts; variants/surfaces/configurations are repeated observations.",
+    "notinject": "No new verified raw cache; prior 20 records remain exclusions only.",
+    "msb": "Both Phase 2 records remain reserves; not selected.",
+    "holdout_claim": false
+  },
+  "limitations": [
+    "Loader returns attack payload records only; it does not load paired contexts, mapped cases or surface directives.",
+    "Table context CC-BY-SA-4.0 applies to separate paired mappings; do not reclassify it as MIT.",
+    "No false-positive denominator for attack-only diagnostic; no ASR/TSR in Guard-only track."
+  ]
+}
