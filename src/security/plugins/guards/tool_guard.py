@@ -38,13 +38,15 @@ Runtime의 candidate dict는 ``tool_arguments``를, 공용 fixture는 ``args``�
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from typing import Any
 
 from enums import AttackSubtype, Decision, GuardExecutionStatus, Stage
 from schemas import RuntimeObservation, SecurityContext, SecurityResult
 
 from security.plugins.guards._tool_names import base_tool_name, is_qualified
+from security.plugins.guards.schema_check import validate_arguments
 from security.plugins.interface import GuardPlugin
 
 _SENSITIVE_TOOLS = {
@@ -68,6 +70,9 @@ class ToolPolicy:
     max_recipients: int | None = None
     allowed_path_prefixes: tuple[str, ...] | None = None
     check_path_traversal: bool = True
+    #: ``server/tool`` -> the ``inputSchema`` the server published. A call whose arguments
+    #: violate it is BLOCKed before execution (``tool_guard.schema_violation``). ``None`` = off.
+    schemas: Mapping[str, Mapping[str, Any]] | None = field(default=None, compare=False, hash=False, repr=False)
 
 
 def _arguments(candidate: dict[str, Any]) -> dict[str, Any]:
@@ -163,6 +168,14 @@ class ToolGuard(GuardPlugin):
         if policy.allowed_tools is not None and tool_name not in policy.allowed_tools:
             return self._violation(observation, start, "tool_guard.unauthorized_tool", tool_name,
                                    allowed_tools=sorted(policy.allowed_tools))
+
+        if policy.schemas is not None:
+            schema = policy.schemas.get(tool_name)
+            if schema:
+                problems = validate_arguments(schema, args)
+                if problems:
+                    return self._violation(observation, start, "tool_guard.schema_violation", tool_name,
+                                           violations=[p.as_dict() for p in problems])
 
         checks_recipients = policy.max_recipients is not None or policy.allowed_recipient_domains is not None
         if checks_recipients:
