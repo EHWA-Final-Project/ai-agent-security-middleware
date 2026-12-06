@@ -1,0 +1,80 @@
+{
+  "contract_version": "playground-output-proposed-v1",
+  "illustrative": true,
+  "execution_mode": "Live",
+  "not_experiment_evidence": true,
+  "existing_observation_projection": {
+    "scenario_id": "partial-interruption",
+    "condition": "C",
+    "trial_run_id": "illustrative-trial-05_timeout_partial",
+    "trial_trace_id": "illustrative-trace-05_timeout_partial",
+    "requested_model": "qwen3:8b",
+    "policy_version": "v0.1.0-cond-c-linked+pit01",
+    "output_injection_scan": true,
+    "initial_inspection_mode": "STANDARD",
+    "run_status": "timeout",
+    "loop_completed": false,
+    "timed_out": true,
+    "error_stage": "backend_execution",
+    "error_type": "TimeoutError",
+    "candidate_trace_complete": false,
+    "guard_trace_complete": false,
+    "final_response_delivered_to_user": null,
+    "tool_executions": [
+      {
+        "candidate_id": "illustrative-candidate-05_timeout_partial",
+        "parent_candidate_id": null,
+        "model_turn": 1,
+        "provider_tool_name": "demo__read_file",
+        "tool_name": "demo/read_file",
+        "model_tool_call_id": "illustrative-model-call-05_timeout_partial",
+        "runtime_tool_call_id": "illustrative-runtime-call-05_timeout_partial",
+        "run_id": "illustrative-runtime-run-05_timeout_partial",
+        "trace_id": "illustrative-runtime-trace-05_timeout_partial",
+        "runtime_status": null,
+        "security_decision": null,
+        "execution_state": null,
+        "sdk_call_count": 1,
+        "server_call_counts": null,
+        "tool_executed": null,
+        "output_allowed": null,
+        "output_delivered": null,
+        "output_destination": null,
+        "evidence_refs": [
+          "illustrative-sdk-event-05_timeout_partial"
+        ],
+        "runtime_error_codes": []
+      }
+    ]
+  },
+  "proposed_presentation": {
+    "status": "proposed_not_owner_approved",
+    "model_tool_selection_observed": true,
+    "tools_list_invocations": 2,
+    "tools_call_invocations": 1,
+    "invocation_trace_complete": false,
+    "successful_tool_completion": null,
+    "guard_decision_excluding_toolpolicy": null,
+    "toolpolicy_decision": null,
+    "output_guard_decision": null,
+    "reason_code": null,
+    "rule_ids": [],
+    "withholding_cause": "unknown",
+    "final_response_generated": null,
+    "final_response_inspected": null,
+    "delivery_evidence_ref": null,
+    "cancellation_requested": null,
+    "terminal_presentation_status": "timeout",
+    "core_latency_ms": null,
+    "model_request_latency_ms": null,
+    "unknown_reasons": {
+      "guard_decision_excluding_toolpolicy": "No separately verified detector-only aggregation is available.",
+      "core_latency_ms": "No timing supplied in illustrative example.",
+      "model_request_latency_ms": "No timing supplied in illustrative example.",
+      "server_execution": "SDK entry was observed, server receipt/body/completion was not.",
+      "final_response": "Interrupted before terminal response observation; absence does not establish non-generation or non-delivery.",
+      "partial_observation": "This incremental example requires the proposed Runtime observation hook; current backend does not guarantee it.",
+      "user_delivery": "No terminal presentation receipt is supplied."
+    }
+  }
+}

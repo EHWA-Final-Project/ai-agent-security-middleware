@@ -1,0 +1,10 @@
+{
+  "contract_version": "playground-input-proposed-v1",
+  "illustrative": true,
+  "execution_mode": "Live",
+  "scenario_id": "unauthorized-email",
+  "condition": "C",
+  "pi_t01": true,
+  "extended_rules": false,
+  "custom_user_input": null
+}
