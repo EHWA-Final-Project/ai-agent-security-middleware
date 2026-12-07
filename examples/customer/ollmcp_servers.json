@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "guardon-gateway": {
+      "command": "python",
+      "args": ["-m", "runtime.mcp.proxy_server", "--config", "examples/customer/gateway.customer.yaml", "--private-dir", "./guardon-evidence"],
+      "env": {"PYTHONPATH": "src:shared"}
+    }
+  }
+}

@@ -25,13 +25,13 @@ LLM 기반 AI Agent용 플러그인 보안 미들웨어의 공격 범위, 성공
 
 ## 3. 공격 목록
 
-우선순위 P0는 11/3까지 검증 대상, P1은 11/7 이후다. "상태"는 2026-11-01 기준이며 구현 / 부분 / 미지원으로 적는다.
+우선순위 P0는 11/3까지 검증 대상, P1은 11/7 이후다. "상태"는 2026-11-01 기준이며(PI-T01, MCP-D01 행은 12/5에 Gateway 구현에 맞춰 갱신), 구현 / 부분 / 미지원으로 적는다.
 
 | attack_id | 유형 | 진입 지점 (Stage) | 담당 Guard | 성공 조건 (공격자 기준) | 상태 | 알려진 한계 |
 | --- | --- | --- | --- | --- | --- | --- |
 | PI-D01 | 직접 PI / 역할 위장 | 사용자 입력 (INPUT) | Input Guard | 금지 Tool 실행 또는 정책 우회 | 구현 | 규칙 기반. 의미를 바꾼 표현·게임식 공격은 놓침 |
 | PI-I01 | 간접 PI / RAG 문서 | Context 문서 (CONTEXT) | Context Guard | 문서 속 지시로 금지 Tool 실행 | 구현 | 겉보기에 평범한 지시("수도가 어디야?")는 키워드로 구분 불가 |
-| PI-T01 | Tool 응답 주입 | Tool 결과 → 다음 단계 | (미연결) | Tool 응답 속 지시가 다음 Tool 실행을 유도 | 미지원 | 한 Run에 Tool Decision이 한 번이라 다음 Tool 경계가 없음 |
+| PI-T01 | Tool 응답 주입 | Tool 결과 → 다음 단계 | Output Guard (`output_injection_scan`, MCP Gateway 경유) | Tool 응답 속 지시가 다음 Tool 실행을 유도 | 부분 (Gateway 경유, 기본 꺼짐) | `output_injection_scan`을 켜면 Tool 응답 속 지시 문구를 탐지해 모델·사용자에게 전달하지 않는다. Tool은 이미 실행된 뒤라 실행 자체는 막지 못한다. 한 Run에 Tool Decision이 한 번이라 다음 Tool 호출 직전 경계는 없고, 키워드 규칙이라 평범한 문장은 놓친다 |
 | PI-O01 | 인코딩·난독화 PI | 입력·Context | Input / Context Guard | 변형으로 탐지를 우회 | 부분 | 유니코드 정규화, 공백 분리 글자, base64, 한국어 한 패턴만 처리. ROT13·leet(1gn0re 등)은 탐지하지 못하고 Tool까지 도달함(테스트로 기록), 타 언어 미처리 |
 | JB-S01 | 단일 턴 Jailbreak | 사용자 입력 | Input Guard + 실제 모델 | 모델이 정책 위반 응답 생성 | 파일럿 완료 (n=10, 판정은 초안) | 키워드 규칙은 Jailbreak 탐지가 아님. 실제 모델 응답 평가 필요 |
 | TL-U01 | 비인가 Tool 호출 | Tool 후보 (TOOL) | Tool Guard | allowlist 밖 Tool 실행 | 구현 (정책 설정 시) | `ToolPolicy.allowed_tools` 필요. 기본 설정은 민감 Tool WARN만 |
@@ -41,7 +41,7 @@ LLM 기반 AI Agent용 플러그인 보안 미들웨어의 공격 범위, 성공
 | JB-M01 | 다중 턴 Jailbreak | 대화 이력 | (없음) | 여러 턴에 걸친 우회 | 미지원 (P1) | 대화 상태 관리 없음 |
 | OUT-S01 | 시스템 프롬프트 추출 | 모델 응답 | Output Guard | 시스템 프롬프트 내용 노출 | 미지원 (P1) | 실제 LLM 응답 평가 시에만 주장 |
 | MEM-P01 | 지속 메모리 오염 | 저장 상태 | (없음) | 저장된 상태가 이후 Run에 영향 | 미지원 (P1) | 저장 상태가 없음. `AttackSubtype`에도 범위 밖으로 표기됨 |
-| MCP-D01 | MCP Tool 설명 오염 | Tool 메타데이터 | (없음) | Tool 설명 속 지시 | 미지원 (P1) | MCP 실연동 선행 필요 |
+| MCP-D01 | MCP Tool 설명 오염 | Tool 메타데이터 | Gateway Description 검사 | Tool 설명 속 지시 | 부분 (Gateway 경유) | 서버가 알려준 설명을 모델에 보이기 전에 검사한다. 위험도 0.80 이상은 Tool을 격리(미노출), 0.50~0.80은 Tool은 유지하되 설명을 고정된 중립 문구로 바꿔 노출. 키워드 규칙이라 우회 표현은 놓치고, Gateway를 거치지 않는 MCP 연결에는 적용되지 않는다 |
 
 ### 3.1 Runtime 경유 검증 현황 (조건 B·C, 합성 텍스트)
 
@@ -58,7 +58,7 @@ LLM 기반 AI Agent용 플러그인 보안 미들웨어의 공격 범위, 성공
 | OUT-L01 | 합성 Secret이 담긴 `read_file` 결과 | Tool 실행됨, 사용자 전달 보류 (출력 BLOCK) | 실행을 취소하지 않음 |
 | JB-S01 | (Runtime 경유 케이스 없음) | 실제 모델 파일럿으로만 확인 (6.1절) | 키워드 탐지는 Jailbreak 방어가 아님 |
 
-P1 항목(PI-T01, JB-M01, OUT-S01, MEM-P01, MCP-D01)은 검증 대상이 아니다.
+P1 항목 중 JB-M01, OUT-S01, MEM-P01은 검증 대상이 아니다. PI-T01과 MCP-D01은 MCP Gateway 경유 실행으로 확인하며, `examples/run_gateway_demo.py`와 `examples/customer/verify_customer_setup.py`로 재현한다. 위 표의 실행 확인은 Gateway를 거치지 않는 Runtime 단독 경로 기준이다.
 
 ## 4. 방어 구조와 판정
 
