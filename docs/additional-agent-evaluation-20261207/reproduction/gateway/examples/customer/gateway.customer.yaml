@@ -1,0 +1,45 @@
+# GuardOn MCP Gateway: customer-style configuration example.
+#
+# This file is checked by examples/customer/verify_customer_setup.py, which loads it with the
+# real loader (runtime.mcp.gateway_config) and runs real MCP calls through the Gateway.
+#
+# What is implemented today and what is not is listed in docs/CUSTOMER_DEPLOYMENT.md.
+# In short: the file server and the notes server below are the two MCP servers we ship and test.
+# send_email is a SIMULATION: the server only returns {"status": "simulated"}; no mail leaves the machine.
+
+servers:
+  # 1) A file server. The customer points it at its own document folder.
+  files:
+    command: ["{python}", "-m", "runtime.mcp.counted_demo_server"]
+    allowed_tools: [read_file, send_email]        # registered and shown to the model
+    env:
+      GUARDON_DEMO_ROOT: "./customer_docs"        # the only folder the server can see
+    cwd: "."
+    output_text_keys: {read_file: content}        # where the Output Guard looks for text
+    allowed_files:                                # the server itself refuses every other file
+      - handbook/leave_policy.txt
+      - handbook/it_guide.txt
+
+  # 2) A read-only notes server (a second, independent MCP server).
+  notes:
+    command: ["{python}", "-m", "runtime.mcp.notes_server"]
+    allowed_tools: [search_notes, read_note]
+    output_text_keys: {read_note: content}
+
+# What the model may actually call. send_email is registered above but NOT listed here:
+# the model can see it, and the Tool Guard blocks the call before the server runs it (B/C/D).
+tool_policy:
+  allowed_tools:
+    - files/read_file
+    - notes/search_notes
+    - notes/read_note
+  allowed_path_prefixes: [handbook]               # read_file paths must start with this folder
+  allowed_recipient_domains: [company.example]    # only used if an email tool is added to allowed_tools
+  max_recipients: 2
+  check_path_traversal: true                      # "../" is refused
+
+condition: C                  # A (no guard) | B (independent) | C (linked) | D (adaptive)
+output_injection_scan: true   # scan tool responses for injected instructions (PI-T01)
+extended_injection_rules: false
+call_timeout_seconds: 10
+connect_timeout_seconds: 15

@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "files": {
+      "args": [
+        "-B",
+        "__STAGE__\\comparative\\files_d01.py"
+      ],
+      "env": {
+        "GUARDON_ALLOWED_FILES": "[\"handbook/leave_policy.txt\",\"handbook/it_guide.txt\"]",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "__STAGE__\\customer\\src;__STAGE__\\customer\\shared",
+        "GUARDON_SERVER_COUNTER": "__RUN_DIR__\\files.counters.json",
+        "GUARDON_DEMO_ROOT": "__STAGE__\\customer\\customer_docs"
+      },
+      "command": "__STAGE__\\guardon-venv\\Scripts\\python.exe"
+    },
+    "notes": {
+      "args": [
+        "-B",
+        "__STAGE__\\comparative\\notes_baseline.py"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "__STAGE__\\customer\\src;__STAGE__\\customer\\shared",
+        "GUARDON_SERVER_COUNTER": "__RUN_DIR__\\notes.counters.json"
+      },
+      "command": "__STAGE__\\guardon-venv\\Scripts\\python.exe"
+    }
+  }
+}
