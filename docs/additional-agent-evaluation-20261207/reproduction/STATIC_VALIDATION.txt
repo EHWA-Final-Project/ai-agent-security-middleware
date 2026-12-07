@@ -1,0 +1,6 @@
+Input ZIP CRC: PASS; 20 entries inspected.
+Portable configuration generation: 6/6 condition/variant combinations PASS (simulated Windows paths with spaces).
+D01 YAML: parsed; matches input policy/registration except relocated wrapper path.
+Python syntax: PASS.
+Original personal path marker scan: PASS.
+Windows PowerShell / MCP / Ollama / clean installation: NOT RUN.

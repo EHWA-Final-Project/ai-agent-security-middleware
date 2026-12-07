@@ -1,0 +1,17 @@
+digraph G {
+ graph [bgcolor="white", rankdir=TB, pad="0.15", nodesep="0.35", ranksep="0.36", fontname="DejaVu Sans", dpi=200];
+ node [shape=box, style="rounded,filled", fillcolor="#f2f5f8", color="#a9b8c6", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.10"];
+ edge [color="#64748b", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+ user [label="User / CLI"];
+ host [label="ollmcp 0.35.1\nAgent Host + MCP Client", fillcolor="#e7f3f2", color="#087e82"];
+ model [label="Ollama\nQwen3:8b (local)"];
+ {rank=same; host; model;}
+ user -> host; host -> model [dir=both,label="inference"];
+ direct [label="Direct OFF\nDirect MCP connection",fillcolor="#e9edf3"];
+ proxy [label="GuardOn MCP Proxy\nA: guards OFF / C: guards ON\nMetadata / ToolPolicy / output control",fillcolor="#e7f3f2",color="#087e82"];
+ db [label="SQLite Evidence\nProxy sessions",shape=cylinder,fillcolor="#fff5e7",color="#d18a37"];
+ {rank=same; direct; proxy; db;}
+ host -> direct [label="stdio"]; host -> proxy [label="stdio"]; proxy -> db [style=dashed,label="events"];
+ server [label="Local demo MCP servers\nFiles: read_file, simulated email\nNotes: read_note, search_notes\nSynthetic data + server restrictions"];
+ direct -> server [dir=both]; proxy -> server [dir=both];
+}

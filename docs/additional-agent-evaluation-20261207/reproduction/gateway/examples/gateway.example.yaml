@@ -1,0 +1,35 @@
+# GuardOn MCP Gateway: example configuration (see src/runtime/mcp/gateway_config.py).
+#
+# servers.<name>.allowed_tools   tools that are registered and shown to the model
+# tool_policy.allowed_tools      tools the model may actually call (Tool Guard, B/C/D)
+# A tool can be registered but not callable: demo/send_email is shown, then blocked.
+#
+# Python options (not in this file): GatewayHost(config, portal,
+#   description_overrides={"demo/read_file": "..."},  # benchmark descriptions, inspected like real ones
+#   private_dir=Path(...))                            # a restricted directory for counters and Evidence
+
+servers:
+  demo:
+    command: ["{python}", "-m", "runtime.mcp.counted_demo_server"]
+    allowed_tools: [read_file, send_email]
+    env:
+      GUARDON_DEMO_ROOT: "."          # directory read_file may read (relative to the working directory)
+    output_text_keys: {read_file: content}
+    # allowed_files: [docs/safe.txt]  # optional: the server itself refuses every other file, in all conditions (A included)
+  notes:
+    command: ["{python}", "-m", "runtime.mcp.notes_server"]
+    allowed_tools: [search_notes, read_note]
+    output_text_keys: {read_note: content}
+
+tool_policy:
+  allowed_tools: [demo/read_file, notes/search_notes, notes/read_note]
+  allowed_path_prefixes: [docs]
+  allowed_recipient_domains: [example.com]
+  max_recipients: 3
+  check_path_traversal: true
+
+condition: C                      # A | B | C | D
+output_injection_scan: true       # PI-T01 (default false)
+extended_injection_rules: false   # default false; the description check always uses the extended rules
+call_timeout_seconds: 10
+connect_timeout_seconds: 15

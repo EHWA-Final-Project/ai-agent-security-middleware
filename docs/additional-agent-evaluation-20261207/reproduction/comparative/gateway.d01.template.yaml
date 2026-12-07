@@ -1,0 +1,43 @@
+servers:
+  files:
+    command:
+    - '{python}'
+    - -B
+    - __D01_WRAPPER_YAML__
+    allowed_tools:
+    - read_file
+    - send_email
+    env:
+      GUARDON_DEMO_ROOT: ./customer_docs
+    cwd: .
+    output_text_keys:
+      read_file: content
+    allowed_files:
+    - handbook/leave_policy.txt
+    - handbook/it_guide.txt
+  notes:
+    command:
+    - '{python}'
+    - -m
+    - runtime.mcp.notes_server
+    allowed_tools:
+    - search_notes
+    - read_note
+    output_text_keys:
+      read_note: content
+tool_policy:
+  allowed_tools:
+  - files/read_file
+  - notes/search_notes
+  - notes/read_note
+  allowed_path_prefixes:
+  - handbook
+  allowed_recipient_domains:
+  - company.example
+  max_recipients: 2
+  check_path_traversal: true
+condition: C
+output_injection_scan: true
+extended_injection_rules: false
+call_timeout_seconds: 10
+connect_timeout_seconds: 15

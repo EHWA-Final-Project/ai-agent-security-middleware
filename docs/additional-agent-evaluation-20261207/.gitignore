@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+repro-*/
+reproduction/customer/
+reproduction/guardon-venv/
+reproduction/ollmcp-venv/
+reproduction/profile/
+reproduction/tmp/
+reproduction/comparative/runs/
