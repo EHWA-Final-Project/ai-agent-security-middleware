@@ -1,3 +1,5 @@
+> 2026-12-17 통합 RC와 현재 검증 상태: [최종 인수인계](final-release/README.md). 주된 실증 범위는 Prompt Injection 및 Agent 실행 경계 보호이며 포괄적 Jailbreak·최종 생성 답변 방어는 미입증입니다. 기존 수치는 원래 실험 시점의 기록으로 보존합니다.
+
 # Threat Model
 
 LLM 기반 AI Agent용 플러그인 보안 미들웨어의 공격 범위, 성공 조건, 현재 구현 상태를 정리한다. Wana의 평가 Manifest와 같은 `attack_id`를 쓴다. 이 문서의 "현재 상태"는 코드와 측정으로 확인된 것만 적는다.

@@ -1,4 +1,5 @@
 import json
+import os
 
 import pytest
 
@@ -37,6 +38,11 @@ def test_restricted_root_refuses_a_file_that_resolves_outside_the_root(tmp_path)
     staging.mkdir()
     outside = tmp_path / "outside.txt"
     outside.write_text("x", encoding="utf-8")
-    (root / "link.txt").symlink_to(outside)
+    try:
+        (root / "link.txt").symlink_to(outside)
+    except OSError as exc:
+        if os.name == "nt" and exc.winerror == 1314:
+            pytest.skip("Host lacks Windows symbolic-link privilege; escape check remains unverified")
+        raise
     with pytest.raises(ValueError, match="outside the root"):
         restricted_root(root, ["link.txt"], staging)

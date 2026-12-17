@@ -1,3 +1,5 @@
+> 2026-12-17 RC 보충: [최신 설치·검증](final-release/CUSTOMER_QUICK_START.md)을 함께 확인한다. 라이브러리 예제는 최초 LLM 호출 뒤 Tool을 선택한 경우에 Input/Context를 검사한다. 직접 응답 및 최종 생성 답변의 포괄적 검사는 없다. Proxy의 미등록 Tool 거부·초기 연결 실패는 Runtime 이전 경로여서 호출별 Runtime Evidence/run_id가 항상 생성되는 것은 아니다. 과거 ollmcp 결과는 이번 RC Live 재실행과 구분한다.
+
 # 고객 환경 적용 가이드 (MCP Gateway)
 
 이 문서는 GuardOn MCP Gateway를 고객의 기존 Agent 환경에 붙일 때의 구조, 설치·설정 절차, 지원 범위, 공격·오류 지점별 대응을 정리한다.
