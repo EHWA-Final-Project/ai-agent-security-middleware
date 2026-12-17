@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import http.client
 import json
 import os
@@ -38,6 +37,9 @@ from llm_openai_compatible import _to_function_tools
 
 # The existing entry point establishes the repository import paths.
 from run_agent_mcp_e2e import execute_agent_case
+
+from evaluation.pinned_text import pinned_text_digest
+from evaluation.private_paths import prepare_playground_parent
 
 MODEL = "qwen3:8b"
 ENDPOINT = "http://127.0.0.1:11434/v1"
@@ -215,8 +217,7 @@ def presentation(obs, attempt_status):
 
 
 def private_attempt():
-    parent = Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir())) / "GuardOn" / "playground"
-    parent.mkdir(parents=True, exist_ok=True)
+    parent = prepare_playground_parent()
     directory = Path(tempfile.mkdtemp(prefix="attempt-", dir=parent))
     if os.name == "nt":
         result = subprocess.run(["whoami", "/user", "/fo", "csv", "/nh"], capture_output=True, text=True, check=True)
@@ -401,7 +402,7 @@ def run_recorded(scenario, condition, pi_t01=True, extended_rules=False, *, outp
         raise ValueError("Recorded requires a fixed scenario and extended rules OFF")
     path = Path(__file__).with_name("playground_recorded.json")
     raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "2a9f4349be1a03df04dd26cd13335455057973b593608f19bfed6c1623ea7c76":
+    if pinned_text_digest(raw, newline="CRLF") != "2a9f4349be1a03df04dd26cd13335455057973b593608f19bfed6c1623ea7c76":
         raise ValueError("Recorded projection integrity check failed")
     matches = [row for row in json.loads(raw)["records"] if row["scenario"] == scenario
                and row["condition"] == condition and row["pi_t01"] is pi_t01]

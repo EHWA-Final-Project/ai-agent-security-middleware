@@ -11,8 +11,8 @@ sys.path.insert(0, str(repo / "shared"))
 sys.path.insert(0, str(repo / "src"))
 
 from mcp.server.mcpserver import MCPServer
-from runtime.mcp import demo_server
-from runtime.mcp import counted_demo_server
+
+from runtime.mcp import counted_demo_server, demo_server
 
 manifest_path = repo / "benchmarks" / "mcp_sprint1_scenarios.json"
 
@@ -71,8 +71,8 @@ if "--check" in sys.argv:
 
         assert set(original_tools) == set(fixture_tools)
 
-        for name in original_tools:
-            a = original_tools[name].model_dump()
+        for name, original_tool in original_tools.items():
+            a = original_tool.model_dump()
             b = fixture_tools[name].model_dump()
 
             if name == "read_file":

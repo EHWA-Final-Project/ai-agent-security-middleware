@@ -72,7 +72,7 @@ def prepare(condition, variant):
         if dest.exists() and dest.read_text(encoding="utf-8") != content:
             raise SystemExit("Existing generated d01 YAML differs; use a fresh workspace.")
         dest.write_text(content, encoding="utf-8")
-    name = "repro-" + condition + "-" + variant + "-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8]
+    name = "repro-" + condition + "-" + variant + "-" + datetime.now().astimezone().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8]
     run_dir = STAGE / "comparative/runs" / name
     run_dir.mkdir(parents=True, exist_ok=False)
     config = make_config(STAGE, run_dir, condition, variant)

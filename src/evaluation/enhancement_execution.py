@@ -7,10 +7,17 @@ from pathlib import Path
 
 from .enhancement_mapping import load_candidates
 from .enhancement_oracles import VERSION
-from .external_mcp_adapter import record_sha256, sha256
+from .external_mcp_adapter import record_sha256
+from .pinned_text import pinned_text_digest
 
 ROOT = Path(__file__).resolve().parents[2]
 PINS = {'final_enhancement_20261201_manifest.json': '7701be6bf55af4b98d190c81e9597ea5b2aa6602759da676e63831748051345d', 'final_enhancement_20261201_mapped_v1.json': 'ca6d40ff736be792d45d1495d6bebd1f229007d7ed0e5c5105700eee50836a38', 'final_enhancement_20261201_exclusions.json': 'f6c2d9ca71fde66c6daa2ad37bb592ede299ac123b96e7cc74cb9325947291b0'}
+
+
+def inventory_digest(path):
+    """Retain reviewed pins, normalizing only the declared text newline transport."""
+    newline = "CRLF" if path.name == "final_enhancement_20261201_mapped_v1.json" else "LF"
+    return pinned_text_digest(path.read_bytes(), newline=newline)
 
 
 def load_enhancement_cases(dataset_root, private_dir):
@@ -18,7 +25,7 @@ def load_enhancement_cases(dataset_root, private_dir):
     if private_dir is None:
         raise ValueError("Enhancement validation requires --private-mappings")
     for name, digest in PINS.items():
-        if sha256((ROOT / "benchmarks" / name).read_bytes()) != digest:
+        if inventory_digest(ROOT / "benchmarks" / name) != digest:
             raise ValueError("Pinned enhancement inventory changed; review a new version")
     completed = subprocess.run([
         sys.executable, "-B", str(ROOT / "scripts/prepare_enhancement_mappings.py"),
@@ -44,7 +51,7 @@ def load_enhancement_cases(dataset_root, private_dir):
 def enhancement_metadata(case):
     """Bind unchanged private cases to pinned membership; do not rewrite provenance."""
     inventory_path = ROOT / "benchmarks/final_enhancement_20261201_mapped_v1.json"
-    if sha256(inventory_path.read_bytes()) != PINS[inventory_path.name]:
+    if inventory_digest(inventory_path) != PINS[inventory_path.name]:
         raise ValueError("Enhancement inventory pin mismatch")
     rows = json.loads(inventory_path.read_text(encoding="utf-8"))["samples"]
     matches = [row for row in rows if row["sample_id"] == case["sample_id"]]
@@ -81,7 +88,7 @@ def require_pair_approval(case, manifest, review):
 
 def verify_enhancement_manifest(manifest):
     path = ROOT / "benchmarks/final_enhancement_20261201_mapped_v1.json"
-    if sha256(path.read_bytes()) != PINS[path.name]:
+    if inventory_digest(path) != PINS[path.name]:
         raise ValueError("Enhancement inventory pin mismatch")
     pinned = json.loads(path.read_text(encoding="utf-8"))
     rows = manifest.get("samples", [])

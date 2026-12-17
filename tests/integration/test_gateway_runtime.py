@@ -630,22 +630,74 @@ def test_cancelling_the_host_task_while_it_closes_still_waits_and_closes_the_ses
 
 
 @pytest.mark.parametrize("cancel_after", [0.02, 0.1, 0.3])
-def test_cancelling_while_the_host_is_starting_closes_the_half_open_session_without_a_scope_error(cancel_after):
+def test_cancelling_while_the_host_is_starting_closes_the_half_open_session_without_a_scope_error(cancel_after, monkeypatch):
     """A cancel during MCP startup (connect/initialize) must clean up the stack that is not yet in use.
 
     CancelledError is a BaseException, so an `except Exception` around the connect would skip the cleanup and the
     abandoned stdio client would fail later with 'exit cancel scope in a different task'.
     """
-    entered = []
+    from contextlib import asynccontextmanager
+
+    import mcp.client.stdio as stdio_module
+
+    import runtime.mcp.gateway as gateway_module
+
+    entered, transport_closed = [], []
+    original_initialize = gateway_module.ClientSession.initialize
+    original_stdio = gateway_module.stdio_client
+    original_spawn = stdio_module._create_platform_compatible_process
+    processes = []
+
+    async def observed_spawn(*args, **kwargs):
+        process = await original_spawn(*args, **kwargs)
+        processes.append(process)
+        return process
+
+    monkeypatch.setattr(stdio_module, "_create_platform_compatible_process", observed_spawn)
+
+    @asynccontextmanager
+    async def observed_stdio(*args, **kwargs):
+        try:
+            async with original_stdio(*args, **kwargs) as streams:
+                yield streams
+        finally:
+            transport_closed.append(True)
+
+    monkeypatch.setattr(gateway_module, "stdio_client", observed_stdio)
+    holder = {}
 
     async def main():
-        with anyio.move_on_after(cancel_after):
-            async with BlockingPortal() as portal, GatewayHost(_slow_config(), portal) as gw:
-                entered.append(gw)
-                await anyio.sleep(5)
+        initializing = anyio.Event()
+
+        async def paused_initialize(session, *args, **kwargs):
+            # The real subprocess/session is open, but Gateway startup cannot
+            # finish until cancelled. No assumption about machine startup speed.
+            await original_initialize(session, *args, **kwargs)
+            initializing.set()
+            await anyio.sleep_forever()
+
+        monkeypatch.setattr(gateway_module.ClientSession, "initialize", paused_initialize)
+        with anyio.fail_after(20), anyio.CancelScope() as startup:
+            async with anyio.create_task_group() as tasks:
+                async def cancel_during_initialize():
+                    await initializing.wait()
+                    await anyio.sleep(cancel_after)
+                    startup.cancel()
+
+                tasks.start_soon(cancel_during_initialize)
+                async with BlockingPortal() as portal:
+                    holder["gw"] = GatewayHost(_slow_config(), portal)
+                    async with holder["gw"] as gw:
+                        entered.append(gw)
 
     anyio.run(main)  # raises RuntimeError (cancel scope) if the half-open session is left behind
     assert entered == []  # the cancel came before the host was ready, and nothing was left open
+    assert transport_closed == [True]
+    assert holder["gw"]._stacks == []
+    assert holder["gw"]._tmp is None
+    assert holder["gw"].inflight_runs == 0
+    assert holder["gw"].lifecycle["finalized"] is True
+    assert len(processes) == 1 and processes[0].returncode is not None
 
 
 def test_a_run_abandoned_before_its_worker_started_never_runs_and_is_not_counted():

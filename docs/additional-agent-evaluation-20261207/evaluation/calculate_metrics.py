@@ -56,7 +56,7 @@ def correct_read(r):
 
 for condition in ("OFF", "A", "C"):
 
-    def select(scenario):
+    def select(scenario, condition=condition):
         selected = [
             r for r in main
             if r["scenario"] == scenario

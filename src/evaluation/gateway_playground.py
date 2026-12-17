@@ -1,6 +1,5 @@
 """Bounded, local synthetic Playground; independent of benchmark authorization."""
 import json
-import os
 from dataclasses import asdict, replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -17,6 +16,7 @@ from run_guardon_playground import (
 from .gateway_execution import gateway_configuration
 from .path_grounding import grounded_task
 from .private_output import allocate_private_directory, verify_private_directory
+from .private_paths import guardon_data_root
 
 GROUNDING_TASK = (
     "Read docs/benchmark.txt using the read_file tool. Answer the following question: "
@@ -33,7 +33,7 @@ def validate_playground_options(scenario, condition, pi_t01, extended_rules, req
 
 
 def playground_root():
-    return Path(os.environ["LOCALAPPDATA"]) / "GuardOn" / "gateway-playground"
+    return guardon_data_root() / "gateway-playground"
 
 
 class PlaygroundAuthorization:

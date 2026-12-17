@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import importlib
 import json
-import os
 import subprocess
 import sys
 import time
@@ -23,9 +22,10 @@ from evaluation.private_output import (
     allocate_private_directory,
     verify_private_directory,
 )
+from evaluation.private_paths import guardon_data_root
 from evaluation.private_presenter import window_presenter
 
-ROOT = Path(os.environ["LOCALAPPDATA"]) / "GuardOn" / "phase5c-readiness"
+ROOT = guardon_data_root() / "phase5c-readiness"
 
 
 def save(path, value):

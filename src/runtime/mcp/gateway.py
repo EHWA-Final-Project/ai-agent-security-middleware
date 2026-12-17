@@ -267,13 +267,22 @@ class GatewayHost:
         # and only then close the MCP sessions, so no run loses its session while it is writing.
         with anyio.CancelScope(shield=True), suppress(Exception):  # bounded by the drain limit; a cancel must not skip closing the sessions
             await self.finalize()
+        cancelled = None
         for stack in reversed(self._stacks):
             with suppress(Exception):  # closing must not hide the real error
-                await stack.aclose()
+                try:
+                    await stack.aclose()
+                except anyio.get_cancelled_exc_class() as exc:
+                    # Transport teardown may re-raise cancellation after closing
+                    # its scopes. Finish local cleanup before it propagates; do
+                    # not wrap entered MCP scopes in a new shield.
+                    cancelled = exc
         self._stacks.clear()
         if self._tmp is not None:
             self._tmp.cleanup()
             self._tmp = None
+        if cancelled is not None:
+            raise cancelled
 
     async def _connect(self, server: ServerConfig) -> None:
         stack = AsyncExitStack()

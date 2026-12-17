@@ -99,11 +99,12 @@ def _pilot_slot0_review_facts(directory, plan, position, prior):
             and plan.get("generation_v2_sha256") == "bebb1a021373df02ac6315593d3afad1cc7a9ccb179123a680bd904a18000c71"
             and plan.get("live_authorized") is True
             and len(plan.get("slots", [])) == 4)
-    import os
     from pathlib import Path
 
+    from evaluation.private_paths import guardon_data_root
+
     group = "private ledger location"
-    require(directory.resolve() == (Path(os.environ["LOCALAPPDATA"]) / "GuardOn/phase5d-preparation/ledger").resolve())
+    require(directory.resolve() == (guardon_data_root() / "phase5d-preparation/ledger").resolve())
     verify_private_directory(directory)
     group = "plan identity"
     require(load(directory / "execution-plan.json") == plan)

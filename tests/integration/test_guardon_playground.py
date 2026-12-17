@@ -252,7 +252,7 @@ def test_missing_discovery_evidence_stays_unknown():
 
 
 def test_private_attempts_are_fresh_and_outside_repo(tmp_path, monkeypatch):
-    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    monkeypatch.setattr("evaluation.private_paths.guardon_data_root", lambda: tmp_path)
     first, second = app.private_attempt(), app.private_attempt()
     assert first != second and first.is_dir() and second.is_dir()
     assert not first.is_relative_to(app.ROOT)
