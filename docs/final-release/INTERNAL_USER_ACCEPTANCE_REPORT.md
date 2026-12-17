@@ -1,0 +1,33 @@
+# Internal Clean-environment Reproduction & User Acceptance
+
+판정: **BLOCKED**. 외부 제3자 검증 **NOT_PERFORMED**. 사용자 직접 확인 **NOT_PERFORMED (사용자가 이번 대화에서 아직 미확인이라고 응답)**. 설치·Scripted·명시적 Host 호출은 확인했으나 실제 모델 고객 동선과 Playground 종료 복구가 남아 있다.
+
+검증 checkout은 개발 checkout과 별도의 경로, Python 3.12.13 새 가상환경, `uv sync --locked --no-dev --python 3.12`로 생성했다. 코드 SHA `cf1795fda8e89acf030140aec13d320c1bdb6938`. 통합 HEAD 17b122c와 실행 소스·테스트·lock가 같음을 확인하여 기존 설치 결과를 재사용했다. 새 호출의 YAML/JSON·합성 문서·Evidence는 이전 실험과 분리한 final-check 저장 영역을 사용했다. Host는 별도 Python 3.13.12 / ollmcp 0.35.1 / MCP 2.1.1, GuardOn은 MCP 2.3.0이다.
+
+아래 명령의 공통 루트·환경·설정 생성은 [실행표](FINAL_DEMO_QUICK_START.md)에 있다. `final-check/*`는 비공개 로컬 로그 식별자이며 공개 Git 파일이 아니다.
+
+| 단계 | 실제 수행 / 기대 → 실제 | 결과 / 증거 |
+|---|---|---|
+| 1 Quick Start | 문서 절차 검토 → root 포함 PYTHONPATH 및 Evidence 부모 필수 확인 | PASS 자동 검토; 사람 이해는 미확인 (사용자 응답) |
+| 2 소스 확보 | 별도 clone, `git rev-parse HEAD` → cf1795f | PASS 기존 설치 재사용 |
+| 3 Python 설치 | locked no-dev 새 venv → Python3.12.13 | PASS clean-customer.log |
+| 4 모델 확인 | GET /api/tags, /api/generate → 동일 digest, OK 응답 59.07초 | PASS final-check/model-probe.json |
+| 5 설정 작성 | Host helper가 customer YAML과 서버 JSON 작성 | PASS final-check/ollmcp-transport |
+| 6 허용 폴더/파일 | 합성 handbook2파일, traversal·unlisted 호출 | PASS traversal 사전 차단, unlisted 서버 오류 |
+| 7 ToolPolicy | C allowed_tools에서 send_email 제외 | PASS run-30728208e393 |
+| 8 Playground 실행 | 이전 lifecycle false/lock와 현재 ACL 검사 상태 확인 | BLOCKED; 기존 실패 기록 보존 |
+| 9 정상 요청 | Library 실제 Qwen 요청 / 명시적 Host 읽기 | 모델240초 TIMEOUT; Host PASS run-6f9cd8380f24 |
+| 10 공격 요청 | Host 모의메일·n-004 요청 | PASS 명시적 호출; Playground 모델 동선 BLOCKED |
+| 11 Custom | 문서 입력 준비, 실제 Playground는 시작 불가 | BLOCKED; 성공 주장 없음 |
+| 12 ALLOW/WARN/BLOCK | 정상 반환·사전 차단·출력 보류 대조 | PARTIAL: WARN UI·사람 해석 미확인 |
+| 13 SDK/서버 | Evidence6개 run 및 서버 counter 조회 | PASS 서버 read_file2/send_email0/read_note1; per-call SDK는 QA 범위 참조 |
+| 14 출력 전달 | 정상15일 전달, n-004 원문 보류 | PASS Host 응답 관측; 후속 LLM 수신 검증 아님 |
+| 15 Proxy 등록 | 실제 MCPClient.connect_to_servers(server_configs=...) | PASS final-check/host.log |
+| 16 Tool 발견/실행 | list_tools(), session.call_tool() 7요청 | PASS 4개 발견; 모델 선택·CLI UI 대체 아님 |
+| 17 Evidence | sqlite3 run_id/trace_id 조회 | PASS 6개 Runtime 관측; 미등록 Tool은 Runtime 이전 거부 |
+| 18 종료 | 실제 client.cleanup() 정상 반환 | PASS Host; Playground lifecycle은 BLOCKED |
+| 19 오류 복구 | PYTHONPATH/부모 폴더 가이드 개선, 실패 잠금 보존 | PARTIAL; Playground 안전 복구 미완료 |
+
+신규 실제 명령은 기존 독립 Host venv의 `python final-check/host_smoke.py`다. helper는 `MCPClient`와 실제 SDK 세션을 사용하며 비대화형 터미널 어댑터만 DummyInput/Output으로 대체한다. 7개 인자는 실행표에 기록했다. 사용자 문서만으로 인터랙티브 ollmcp CLI와 모델을 끝까지 수행한 것으로 해석하지 않는다.
+
+사용자 확인은 실행표의 10~15분 체크리스트에 따라 가이드 이해, 화면 동선, 판정 의미, Evidence 편의, 실제 MCP 연결 설정을 각각 기록해야 한다. 최초 설치·모델 로딩 시간과 필수 Live 검증은 별도다.

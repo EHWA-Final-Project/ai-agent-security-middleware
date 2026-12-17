@@ -70,3 +70,8 @@ npm run dev
 ```
 
 기존 Workbench/Streamlit 진입점은 `docs/FINAL_PRESENTATION_HANDOFF.md`를 따른다. Recorded는 새 입력을 모델에 보내지 않는다. Live 오류는 자동 Replay 성공으로 바꾸지 않는다. Ctrl+C 후 lifecycle의 정리 상태를 확인하고 미완료 실행은 timeout/cancelled/unknown 그대로 보존한다.
+
+
+## 최종 검수 보완
+
+이미 설치된 Ollama/Qwen은 재다운로드하지 않는다. 설치 절차는 최초 설치자에게만 적용한다. 이번 PC의 모델 단독 요청은2048 context/16 output/think=false 조건에서59.07초(로딩52.31초)였다. 실제 고객 동선 통과 여부는 QA를 따른다. 복사 가능한 설정 생성·WorkBench·영상 장면은 FINAL_DEMO_QUICK_START.md에 통합했다. Playground는 미완료 lifecycle/lock가 있으면 중단하고 복구 검토가 필요하다.

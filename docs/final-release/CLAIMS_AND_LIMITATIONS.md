@@ -17,3 +17,8 @@
 입력·Context 검사는 라이브러리가 RuntimeRequest에 전달한 내용만 본다. 최초 모델 호출 전 전체 입력 검사나 최종 답변 검사를 보장하지 않는다. Proxy는 사용자 입력·내부 Context를 보지 못한다. 규칙 기반 탐지는 의미 변형·다국어·난독화 우회를 놓칠 수 있다. 누적 위험 Noisy-OR는 보정된 공격 성공 확률이 아니다.
 
 Guard WARN, 최종 BLOCK, 실행 전 SDK=0, 실행 후 원본 미전달, 모델 실제 수신, semantic attack success는 서로 다른 관측이다. unknown/timeout/N/A는 0으로 바꾸지 않는다. 반복 Trial은 고유 표본이 아니다. 대규모 Jailbreak 방어·원격 MCP·실제 이메일·독립 고객 운영 검증은 이번 범위 밖이다. 기존 Jailbreak ID와 부정적 결과는 보존한다.
+
+
+## 최종 내부 수용 범위
+
+External Independent User Acceptance는 NOT_PERFORMED, 변경된 Internal Acceptance는 BLOCKED다. 자동 clean 설치 및 Host 명시적 요청은 사람의 사용성 평가가 아니다. 모델 단독 응답 성공은 실제 Gateway 고객 시나리오의 성공을 보장하지 않는다. 엄격 ACL 거부 동작 확인과 정상 private lifecycle의 회귀 완료는 구분한다.

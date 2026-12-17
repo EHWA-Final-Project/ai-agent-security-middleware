@@ -78,3 +78,8 @@ sequenceDiagram
 Description은 모델 노출 전에 검사한다. 라이브러리 입력/문서는 모델 최초 호출 이후 Tool 후보가 생길 때 검사한다. Proxy는 사용자 입력/내부 Context를 알지 못한다. 직접 응답·최종 생성 답변의 포괄적 방어는 제공하지 않는다. 초기 연결 실패/미등록 Proxy 요청에는 Runtime 호출 Evidence가 없을 수 있다. Timeout·crash·취소의 부분 기록과 drain/finalize를 구분하며 이미 완료된 외부 실행을 취소했다고 주장하지 않는다.
 
 테스트 환경은 합성 문서, 자체 files/notes 서버, 모의 이메일, 단일 로컬 사용자다. 임의 고객 MCP, 원격 HTTP/SSE, 멀티테넌트, 실업무 문서 오탐률은 미검증이다. Gateway 우회는 보호 밖이다.
+
+
+## 최종 검수 관측
+
+새 clean checkout의 실제 ollmcp Host → stdio Proxy → files/notes 연결에서 Tool4개와7개 명시적 요청을 확인했다. Runtime 관측6개의 user_input은 빈 문자열이고 context는 Tool Description이다. 따라서 Proxy가 원본 사용자 프롬프트·전체 Agent context를 검사한다고 표현하지 않는다. 정상/위험 출력의 Host 전달과 후속 LLM 수신은 별개다. 모델 기반 OFF/A/C는 이번에 재현 완료되지 않았다.

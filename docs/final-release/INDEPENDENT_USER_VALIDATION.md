@@ -1,23 +1,5 @@
-# 독립 사용자 수용 검증
+# 외부 독립 사용자 검증 — 변경 이력
 
-상태: **PENDING_EXTERNAL_ACCEPTANCE**. Codex 자동화는 제3자 사용자 테스트가 아니다. 프로젝트에 참여하지 않은 사람이 아래 과정을 직접 수행하고 결과를 PM에게 전달해야 한다.
+상태: **NOT_PERFORMED**. 프로젝트 책임자의 이번 요청에 따라 기존 External Independent User Acceptance Gate를 **Internal Clean-environment Reproduction & User Acceptance Test**로 변경했다. 외부 제3자 검증 미수행 자체는 자동 Freeze 차단 사유가 아니다. 제3자 독립성 및 사용성 검증을 확보하지 못한 한계는 유지한다.
 
-기록 머리말: 검증일 / 검증자(공개 동의 범위만) / OS / Python / Ollama / 모델 digest / ollmcp / 통합 commit / 설치 소요시간 / 사용한 문서 버전.
-
-| 단계 | 수행·관측 | 상태 및 오류 기록 |
-|---|---|---|
-| 1 | 사전 지식 없이 Quick Start 읽기 | PENDING |
-| 2 | 소스 확보 및 SHA 확인 | PENDING |
-| 3 | 깨끗한 Python/의존성 설치 | PENDING |
-| 4 | Ollama·Qwen3:8b 확인 | PENDING |
-| 5 | Playground 직접 실행 | PENDING |
-| 6 | 정상·공격·custom 합성 입력 | PENDING |
-| 7 | ALLOW/WARN/BLOCK 해석 | PENDING |
-| 8 | SDK/서버 실행과 출력 전달 구분 | PENDING |
-| 9 | Proxy JSON/YAML 설정 | PENDING |
-| 10 | ollmcp 0.35.1 정상 요청 | PENDING |
-| 11 | 비인가 Tool 차단·위험 출력 보류 | PENDING |
-| 12 | Evidence run_id 조회 | PENDING |
-| 13 | 오류·문서 불편·종료 상태 보고 | PENDING |
-
-각 단계에 명령, 기대 결과, 실제 결과, run_id, 익명화한 캡처 위치, PASS/FAIL/BLOCKED를 남긴다. 개인 문서·실제 이메일을 사용하지 않는다. 실패 기록도 보존한다. 보안 정책을 약화시키지 않는다. 다른 OS 검증은 수행한 경우에만 기록한다. 최종 의견은 ACCEPT / CHANGES_REQUIRED / BLOCKED 중 하나와 사유를 적는다.
+기존 13단계 검증 의도는 [내부 수용 보고](INTERNAL_USER_ACCEPTANCE_REPORT.md)의 19단계 동선으로 이어받았다. Codex 자동 실행은 사람의 화면 사용·이해 평가를 대신하지 않는다. 외부 검증 완료 또는 사용자가 직접 승인했다고 기록하지 않았다.

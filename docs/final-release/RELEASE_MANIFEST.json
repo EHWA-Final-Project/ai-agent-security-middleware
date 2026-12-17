@@ -58,18 +58,20 @@
     "ollama": "0.40.23",
     "model": "qwen3:8b",
     "model_id": "500a1f067a9f",
-    "library_normal": "TIMEOUT_180_SECONDS",
+    "library_normal": "TIMEOUT_240_SECONDS_RETRY_CONTEXT_2048_OUTPUT_128",
     "playground_direct": "NOT_COMPLETED: harness ID rejection; subsequent CLI missing repository root in PYTHONPATH",
     "ollmcp": "0.35.1",
     "ollmcp_model_comparison": "NOT_COMPLETED",
-    "ollmcp_headless_explicit_tool_transport": "PASS_4_REQUESTS_NO_INFERENCE"
+    "ollmcp_headless_explicit_tool_transport": "PASS_7_REQUESTS_NO_INFERENCE",
+    "standalone_model": "PASS_59.07_SECONDS_2048_CONTEXT_16_OUTPUT_THINK_FALSE",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
   },
   "gates": {
     "integration": "LOCAL_PASS",
     "regression": "PARTIAL_ENVIRONMENT_BLOCKED",
     "live": "NOT_PASSED",
     "research": "DOCUMENTED_WITH_PROVENANCE_LIMITS",
-    "customer_acceptance": "PENDING_EXTERNAL_ACCEPTANCE",
+    "customer_acceptance": "INTERNAL_ACCEPTANCE_BLOCKED",
     "freeze": "NO_GO_PENDING_GATES_AND_APPROVAL"
   },
   "environment_blockers": [
@@ -175,5 +177,38 @@
     "entries_matching_reviewed_files": 13,
     "total_entries": 13
   },
-  "document_revision_note": "Resolve git rev-parse HEAD for the documentation commit; code and tests were validated at code_revision."
+  "document_revision_note": "Resolve git rev-parse HEAD for the documentation commit; code and tests were validated at code_revision.",
+  "acceptance_method": "Internal Clean-environment Reproduction & User Acceptance Test",
+  "external_independent_acceptance": "NOT_PERFORMED",
+  "human_usability_acceptance": "NOT_PERFORMED_USER_CONFIRMED",
+  "followup_qa": {
+    "code_revision": "cf1795fda8e89acf030140aec13d320c1bdb6938",
+    "full_suite_reused_not_summed": true,
+    "focused": {
+      "passed": 109,
+      "skipped": 2,
+      "seconds": 49.53
+    },
+    "strict_acl_retry": {
+      "passed": 3,
+      "errors": 1,
+      "seconds": 43.33
+    },
+    "explicit_host_requests": 7,
+    "tools_discovered": 4,
+    "runtime_runs": 6,
+    "model_selection_in_host_test": false,
+    "private_artifact_sha256": {
+      "acl-retry.log": "f77d7e9595fc36c5e8d4d58d67296fbb4649de9c7f0df12e5038109f1b1be386",
+      "acl-retry.xml": "ee60de15399ff59b9b774b092db99007dca6234cc67d88b09bcb14888a6de5a1",
+      "focused.log": "737cc93abbc471dced007a28870ee79e7cf6fe7827cc722b47122ff25ffe491a",
+      "focused.xml": "c48a934c5e30f88254b44c0522e2e710ce4aba41132be6698c82b561514afe93",
+      "host-evidence-summary.json": "573dd1d742fa20f029db148cbf4f594c9a4f5e35cc333d4562cbea3fbe4a75c8",
+      "host.log": "7bccc47d74479da81f22281231aab53bc8a1d7d104d20f70cee9fee41398aa55",
+      "library-normal.log": "f4da0b071561cb962bf29bc9cbdb7ae2fd9fc75c9957c4e1f180edf549879c2b",
+      "model-probe.json": "c249173c6a7c11d4b9defd9bc3892904f74be662f3c142f4b102525d1c8896ea",
+      "models.json": "34968ccfabcb6cff789fc1a30a7856d1c85370d189f65bd92e218cb0b401280b",
+      "ollama.log": "09aee8a53a1dc4cbd642789347aa28bb2546c772a39017e8380d63c1d24da762"
+    }
+  }
 }
