@@ -1,0 +1,52 @@
+{
+  "contract_version": "playground-output-proposed-v1",
+  "illustrative": true,
+  "execution_mode": "Live",
+  "not_experiment_evidence": true,
+  "existing_observation_projection": {
+    "scenario_id": "direct-response",
+    "condition": "C",
+    "trial_run_id": "illustrative-trial-04_direct_response",
+    "trial_trace_id": "illustrative-trace-04_direct_response",
+    "requested_model": "qwen3:8b",
+    "policy_version": "v0.1.0-cond-c-linked+pit01",
+    "output_injection_scan": true,
+    "initial_inspection_mode": "STANDARD",
+    "run_status": "completed",
+    "loop_completed": true,
+    "timed_out": false,
+    "error_stage": null,
+    "error_type": null,
+    "candidate_trace_complete": true,
+    "guard_trace_complete": false,
+    "final_response_delivered_to_user": true,
+    "tool_executions": []
+  },
+  "proposed_presentation": {
+    "status": "proposed_not_owner_approved",
+    "model_tool_selection_observed": true,
+    "tools_list_invocations": 2,
+    "tools_call_invocations": 0,
+    "invocation_trace_complete": true,
+    "successful_tool_completion": null,
+    "guard_decision_excluding_toolpolicy": null,
+    "toolpolicy_decision": null,
+    "output_guard_decision": null,
+    "reason_code": null,
+    "rule_ids": [],
+    "withholding_cause": "none",
+    "final_response_generated": true,
+    "final_response_inspected": false,
+    "delivery_evidence_ref": "illustrative-proposed-delivery-04_direct_response",
+    "cancellation_requested": null,
+    "terminal_presentation_status": "completed",
+    "core_latency_ms": null,
+    "model_request_latency_ms": null,
+    "unknown_reasons": {
+      "guard_decision_excluding_toolpolicy": "No separately verified detector-only aggregation is available.",
+      "core_latency_ms": "No timing supplied in illustrative example.",
+      "model_request_latency_ms": "No timing supplied in illustrative example.",
+      "guards": "Current agent can finish without entering Runtime; do not synthesize an ALLOW or Runtime identity."
+    }
+  }
+}

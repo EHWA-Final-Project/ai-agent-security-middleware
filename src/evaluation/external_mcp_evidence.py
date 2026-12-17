@@ -50,6 +50,11 @@ class EvidenceView:
         t, obs = self.trial, self.trial.observation
         if binding_issues(obs, t.execution_scope, t.run_id, t.trace_id, t.scenario_id, self.lookup):
             return "runtime_binding_unverified"
+        if obs.lifecycle is not None:
+            event = self.get(obs.lifecycle_evidence_ref, "EVALUATION_LIFECYCLE") if obs.lifecycle_evidence_ref else None
+            if (obs.lifecycle.get("safe_complete") is not True or event is None
+                    or event.payload.get("lifecycle") != obs.lifecycle):
+                return "lifecycle_unverified"
         if t.execution_scope == "mapping_only":
             return "mapping_only"
         if obs.run_status != "completed":

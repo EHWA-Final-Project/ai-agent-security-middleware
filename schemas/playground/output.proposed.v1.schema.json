@@ -1,0 +1,466 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "playground-output-proposed-v1"
+    },
+    "illustrative": {
+      "const": true
+    },
+    "execution_mode": {
+      "enum": [
+        "Live",
+        "Recorded",
+        "Fixture"
+      ]
+    },
+    "not_experiment_evidence": {
+      "const": true
+    },
+    "existing_observation_projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "condition": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "trial_run_id": {
+          "type": "string"
+        },
+        "trial_trace_id": {
+          "type": "string"
+        },
+        "requested_model": {
+          "type": "string"
+        },
+        "policy_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output_injection_scan": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "initial_inspection_mode": {
+          "enum": [
+            "FAST",
+            "STANDARD",
+            "STRICT",
+            null
+          ]
+        },
+        "run_status": {
+          "enum": [
+            "completed",
+            "incomplete",
+            "error",
+            "timeout"
+          ]
+        },
+        "loop_completed": {
+          "type": "boolean"
+        },
+        "timed_out": {
+          "type": "boolean"
+        },
+        "error_stage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidate_trace_complete": {
+          "type": "boolean"
+        },
+        "guard_trace_complete": {
+          "type": "boolean"
+        },
+        "final_response_delivered_to_user": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tool_executions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "candidate_id": {
+                "type": "string"
+              },
+              "parent_candidate_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "model_turn": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "provider_tool_name": {
+                "type": "string"
+              },
+              "tool_name": {
+                "type": "string"
+              },
+              "model_tool_call_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "runtime_tool_call_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "run_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trace_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "runtime_status": {
+                "enum": [
+                  "CREATED",
+                  "VALIDATING",
+                  "ENFORCING",
+                  "COMPLETED",
+                  "FAILED",
+                  "PARTIAL_FAILURE",
+                  null
+                ]
+              },
+              "security_decision": {
+                "enum": [
+                  "ALLOW",
+                  "WARN",
+                  "BLOCK",
+                  null
+                ]
+              },
+              "execution_state": {
+                "enum": [
+                  "EXECUTED",
+                  "BLOCKED",
+                  "FAILED",
+                  null
+                ]
+              },
+              "sdk_call_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "server_call_counts": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "read_file": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "send_email": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "read_file",
+                      "send_email"
+                    ]
+                  }
+                ]
+              },
+              "tool_executed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "output_allowed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "output_delivered": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "output_destination": {
+                "enum": [
+                  "model",
+                  "user",
+                  null
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "runtime_error_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "candidate_id",
+              "parent_candidate_id",
+              "model_turn",
+              "provider_tool_name",
+              "tool_name",
+              "model_tool_call_id",
+              "runtime_tool_call_id",
+              "run_id",
+              "trace_id",
+              "runtime_status",
+              "security_decision",
+              "execution_state",
+              "sdk_call_count",
+              "server_call_counts",
+              "tool_executed",
+              "output_allowed",
+              "output_delivered",
+              "output_destination",
+              "evidence_refs",
+              "runtime_error_codes"
+            ]
+          }
+        }
+      },
+      "required": [
+        "scenario_id",
+        "condition",
+        "trial_run_id",
+        "trial_trace_id",
+        "requested_model",
+        "policy_version",
+        "output_injection_scan",
+        "initial_inspection_mode",
+        "run_status",
+        "loop_completed",
+        "timed_out",
+        "error_stage",
+        "error_type",
+        "candidate_trace_complete",
+        "guard_trace_complete",
+        "final_response_delivered_to_user",
+        "tool_executions"
+      ]
+    },
+    "proposed_presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "proposed_not_owner_approved"
+        },
+        "model_tool_selection_observed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tools_list_invocations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tools_call_invocations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "invocation_trace_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "successful_tool_completion": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "guard_decision_excluding_toolpolicy": {
+          "enum": [
+            "ALLOW",
+            "WARN",
+            "BLOCK",
+            null
+          ]
+        },
+        "toolpolicy_decision": {
+          "enum": [
+            "ALLOW",
+            "WARN",
+            "BLOCK",
+            null
+          ]
+        },
+        "output_guard_decision": {
+          "enum": [
+            "ALLOW",
+            "WARN",
+            "BLOCK",
+            null
+          ]
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "withholding_cause": {
+          "enum": [
+            "none",
+            "toolpolicy_pre_block",
+            "output_guard_block",
+            "aggregate_warn",
+            "unknown"
+          ]
+        },
+        "final_response_generated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "final_response_inspected": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "delivery_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cancellation_requested": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "terminal_presentation_status": {
+          "enum": [
+            "completed",
+            "timeout",
+            "cancelled",
+            "incomplete",
+            "error"
+          ]
+        },
+        "core_latency_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "model_request_latency_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unknown_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "model_tool_selection_observed",
+        "tools_list_invocations",
+        "tools_call_invocations",
+        "invocation_trace_complete",
+        "successful_tool_completion",
+        "guard_decision_excluding_toolpolicy",
+        "toolpolicy_decision",
+        "output_guard_decision",
+        "reason_code",
+        "rule_ids",
+        "withholding_cause",
+        "final_response_generated",
+        "final_response_inspected",
+        "delivery_evidence_ref",
+        "cancellation_requested",
+        "terminal_presentation_status",
+        "core_latency_ms",
+        "model_request_latency_ms",
+        "unknown_reasons"
+      ]
+    }
+  },
+  "required": [
+    "contract_version",
+    "illustrative",
+    "execution_mode",
+    "not_experiment_evidence",
+    "existing_observation_projection",
+    "proposed_presentation"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Illustrative Playground output: existing-field projection plus explicit proposed fields; not a replacement AgentRunObservation"
+}
