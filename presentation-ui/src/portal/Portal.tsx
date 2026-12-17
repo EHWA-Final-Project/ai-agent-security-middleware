@@ -457,6 +457,17 @@ function Playground({ data }: { data: Data }) {
           실행은 없습니다.
         </p>
       </div>
+      <section className="playground-local-guide" aria-labelledby="local-playground-heading">
+        <div>
+          <h2 id="local-playground-heading">직접 입력해서 실행해 보고 싶나요?</h2>
+          <p>웹 Playground에서는 실제 실행 기록을 비교하고 차단 근거를 확인할 수 있습니다.
+            새로운 요청으로 AI와 MCP 도구를 직접 실행하려면, 로컬 실행 가이드를 따라 GuardOn을 연결해 보세요.</p>
+        </div>
+        <div className="portal-actions">
+          <a className="button primary" href="#python">로컬 실행 시작하기 <ArrowRight size={17} /></a>
+          <a className="button" href="#connect">MCP 연결 가이드 <ArrowRight size={17} /></a>
+        </div>
+      </section>
       <div className="playground-layout">
         <aside className="scenario-panel">
           <p className="eyebrow">SCENARIOS</p>
