@@ -1305,3 +1305,15 @@
 }
 
 @media(max-width:720px){.portal-header nav{display:grid;grid-template-columns:repeat(3,1fr);height:auto;overflow:visible;gap:0 15px}.portal-header nav a{height:42px}.portal-header nav a[aria-current=page]:after{height:2px}.scenario-unavailable summary{cursor:pointer}}
+.resource-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.resource-film { min-width: 0; }
+.resource-film-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.resource-film-heading span { font-size: 12px; white-space: nowrap; color: var(--muted); }
+.resource-film video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 20px; border-radius: 8px; background: #0e191e; }
+@media (max-width: 900px) {
+  .resource-videos { grid-template-columns: 1fr; }
+}
