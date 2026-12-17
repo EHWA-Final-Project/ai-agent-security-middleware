@@ -1,3 +1,5 @@
+> **과거 단계 기록** — 아래 내용과 결과는 작성 당시 기준입니다. 현재 안내는 [문서 목차](README.md)와 [프로젝트 README](../README.md)를 확인하세요.
+
 # 10/29 발표 실행 가이드
 
 최종 발표 기준 branch는 **`dev`**다. Freeze candidate HEAD는 `6f2de1f3385d66d68ae9fa64047cd91c6b09a3e3`이며 PR #20–#23은 dev merge 완료다. `main` release merge는 발표 후 별도 판단한다.
