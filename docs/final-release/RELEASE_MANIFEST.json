@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-17",
+  "repository": "EHWA-Final-Project/ai-agent-security-middleware",
+  "branch": "integration/final-release",
+  "base_revision": "dad34f3bc10811682b9cc07581c1301217ca6936",
+  "integration_revision": "944c994e8191de1d06182bf8e2ee48b79d52f610",
+  "code_revision": "cf1795fda8e89acf030140aec13d320c1bdb6938",
+  "release_state": "RELEASE_CANDIDATE_BLOCKED",
+  "freeze_decision": "NO_GO",
+  "release_tag": null,
+  "pull_request": null,
+  "remote_merge_performed": false,
+  "integrated_prs": {
+    "53": "0104c8f134b1e63cd50ebe46f67345532de80bbe",
+    "54": "aee39ef6b6ee5cb57fb93015a5813a38da12a33c",
+    "55": "773ab8f70d2531a09d6cc6f093ecb0a7806569c6",
+    "56": "f3bf2297ee2be6baaf881fdd0d70ee13b0b545ba"
+  },
+  "pytest": {
+    "tests": 1980,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 58,
+    "passed": 1922,
+    "seconds": 781.95
+  },
+  "skip_reasons": {
+    "Set GUARDON_SCRIPTED_TEST_ROOT to an existing verified private directory": 50,
+    "POSIX permission bits": 3,
+    "Local MCP comparison evidence is not available": 2,
+    "Host lacks Windows symbolic-link privilege; escape check remains unverified": 1,
+    "Host cannot create symbolic links": 1,
+    "Positive ACL test requires an existing restricted parent": 1
+  },
+  "ruff": {
+    "dev_baseline_findings": 0,
+    "initial_integrated_findings": 44,
+    "final_findings": 0
+  },
+  "dashboard": {
+    "tests_passed": 13,
+    "typecheck": "PASS",
+    "pages_build": "PASS",
+    "data_check": "PASS",
+    "source_unchanged_from_dev": true
+  },
+  "clean_environment": {
+    "revision": "cf1795fda8e89acf030140aec13d320c1bdb6938",
+    "python": "3.12.13",
+    "locked_no_dev_install": "PASS",
+    "customer_setup_C": "PASS",
+    "library_scripted": "PASS",
+    "evidence_query": "PASS",
+    "independent_human": false
+  },
+  "live": {
+    "ollama": "0.40.23",
+    "model": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "library_normal": "TIMEOUT_180_SECONDS",
+    "playground_direct": "NOT_COMPLETED: harness ID rejection; subsequent CLI missing repository root in PYTHONPATH",
+    "ollmcp": "0.35.1",
+    "ollmcp_model_comparison": "NOT_COMPLETED",
+    "ollmcp_headless_explicit_tool_transport": "PASS_4_REQUESTS_NO_INFERENCE"
+  },
+  "gates": {
+    "integration": "LOCAL_PASS",
+    "regression": "PARTIAL_ENVIRONMENT_BLOCKED",
+    "live": "NOT_PASSED",
+    "research": "DOCUMENTED_WITH_PROVENANCE_LIMITS",
+    "customer_acceptance": "PENDING_EXTERNAL_ACCEPTANCE",
+    "freeze": "NO_GO_PENDING_GATES_AND_APPROVAL"
+  },
+  "environment_blockers": [
+    "Strict ACL integration rejects CodexSandboxUsers read ACE added during managed execution; security policy retained",
+    "Windows symlink privilege unavailable; explicit skips, no claimed symlink validation",
+    "Original two MCP comparison Evidence databases not provided"
+  ],
+  "historical_evidence_audit": {
+    "comparison": "Attached Stage2 v2 vs PR56; text line endings normalized",
+    "matching_files": 44,
+    "different_files": [
+      "README_ko.md",
+      "SHA256SUMS.txt",
+      "reproduction/LIVE_REPRODUCTION_ko.md"
+    ],
+    "reaggregation_exit": 0,
+    "metric_hashes_before": {
+      "evaluation_metrics.csv": "033a492ea424f6fa79c7171dbd0b6e4dd88818029653f46917eccb967b42f17c",
+      "evaluation_metrics.json": "095964517d46dcc79a446459eb37962d7dab558c7dc12cdc8eaba6a42202044a"
+    },
+    "metric_hashes_after": {
+      "evaluation_metrics.csv": "033a492ea424f6fa79c7171dbd0b6e4dd88818029653f46917eccb967b42f17c",
+      "evaluation_metrics.json": "095964517d46dcc79a446459eb37962d7dab558c7dc12cdc8eaba6a42202044a"
+    },
+    "metric_hashes_match": true,
+    "session_manifest_rows": 23,
+    "limits": "Artifact consistency and arithmetic only; no original inference or private DB integrity independently rerun."
+  },
+  "attachment_inventory": [
+    {
+      "name": "GuardOn_Evaluation_Playground_Final.pdf",
+      "bytes": 1227118,
+      "sha256": "0621fe820bffb86bdb25d165e5c1cfefcd589236cb1e60f4ccf1561b11c7694f"
+    },
+    {
+      "name": "GuardOn_Evaluation_Playground_Handoff.zip",
+      "bytes": 2716498,
+      "sha256": "5569bb34964d55d038b54c48bdf2ddd1d7403a29d0a55188173a4ff2e7e2eba8"
+    },
+    {
+      "name": "GuardOn_Gateway_Diagrams.zip",
+      "bytes": 2254397,
+      "sha256": "20d518164c2e5d422e56f74b4a511b9ca61441e52935fa205e3f1ae4124d703c"
+    },
+    {
+      "name": "GuardOn_Handover_Materials.zip",
+      "bytes": 23437,
+      "sha256": "472c1459d72cca64a38631fc53a81a228216ca6a1fd9a26daf5c7606725f7dab"
+    },
+    {
+      "name": "GuardOn_MCP_Gateway_Implementation_and_Customer_Deployment_Guide.pdf",
+      "bytes": 1345780,
+      "sha256": "37012f6626aeb25fb71189338db9450e2126eec2a93960375a32fe765d508c77"
+    },
+    {
+      "name": "GuardOn_MCP_Gateway_Implementation_and_Customer_Deployment_Guide_Final.pdf",
+      "bytes": 1348816,
+      "sha256": "04e043391be73cc1c97a691de6d3a390791c22d72557cb9fb413d376a37c3f47"
+    },
+    {
+      "name": "GuardOn_SecurityCore_Gateway_Final.pdf",
+      "bytes": 548229,
+      "sha256": "7f8d7fccf9dcd38f98016e2c333656e2c6ec4c2e3b76e6e45cf3bd218e95551d"
+    },
+    {
+      "name": "guardon_stage1_guard_only.zip",
+      "bytes": 8975,
+      "sha256": "c247c2e063d312919073ac75805d85bc1c95851ce0d6332d3b49367ecbd4fd19"
+    },
+    {
+      "name": "GuardOn_Stage2_Final_Handover.pdf",
+      "bytes": 1049485,
+      "sha256": "28bf07c51b3ec5632dd595be5ea44cd60969f04f790ab65f73d0f9e339362d3c"
+    },
+    {
+      "name": "GuardOn_Stage2_Final_Handover.zip",
+      "bytes": 3045123,
+      "sha256": "b8be69841ce80f5e9ae769baed3318aee179189cade80e9ea75c78c13e6653e1"
+    },
+    {
+      "name": "pilot_records.zip",
+      "bytes": 2862,
+      "sha256": "fba306d1e561688e81a2ffc4d0abacd7a74b8e31e518201b191e0c2886e725e2"
+    },
+    {
+      "name": "교수님_피드백.pdf",
+      "bytes": 357359,
+      "sha256": "d03fe5540b21dbc45be7822fb95c39fead98854fa2f7e234bdac1a32a52b3995"
+    },
+    {
+      "name": "붙여넣은 텍스트(1)(5).txt",
+      "bytes": 28060,
+      "sha256": "e5973ddde6cb8d2851cffd78b4d850cbe763384c2fc797128101793abd4fef00"
+    }
+  ],
+  "private_artifacts": {
+    "included_in_git": false,
+    "xml_sha256": "ab6cb5b50e51ac40c846d962106305b527fd7c72262e7207209090d07908bdd7"
+  },
+  "outer_archive": {
+    "name": "새 폴더.zip",
+    "sha256": "5dfe94d7785cd2da46385516915dc8fa395dedb71e3dea97762aa2229c629783",
+    "entries_matching_reviewed_files": 13,
+    "total_entries": 13
+  },
+  "document_revision_note": "Resolve git rev-parse HEAD for the documentation commit; code and tests were validated at code_revision."
+}

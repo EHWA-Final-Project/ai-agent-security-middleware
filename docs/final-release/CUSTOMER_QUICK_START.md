@@ -9,7 +9,7 @@ git clone --branch integration/final-release https://github.com/EHWA-Final-Proje
 cd guardon
 uv sync --locked --group demo --python 3.12
 $py = (Resolve-Path '.venv/Scripts/python.exe').Path
-$env:PYTHONPATH = "$PWD/src;$PWD/shared;$PWD/examples"
+$env:PYTHONPATH = "$PWD;$PWD/src;$PWD/shared;$PWD/examples"
 & $py examples/customer/verify_customer_setup.py --condition C
 & $py examples/customer/minimal_agent.py --scripted --condition C 'Summarize the leave policy.'
 & $py examples/customer/show_evidence.py --keep ./tmp/customer-evidence
@@ -48,7 +48,7 @@ $env:LLM_MAX_TOKENS='512'
 
 `examples/customer/ollmcp_servers.json`을 템플릿으로 사용하되 command는 설치한 GuardOn `.venv/Scripts/python.exe` 절대 경로, cwd는 저장소 루트, PYTHONPATH는 `src;shared`의 절대 경로로 지정한다. POSIX 구분자는 `:`다. YAML의 상대 경로는 실행 폴더 기준이다. `customer_docs/handbook/leave_policy.txt`와 `it_guide.txt`는 합성 문서로 준비한다. 자동 예제 생성은 임시 폴더를 사용하므로 그 경로를 영구 고객 설정으로 오인하지 않는다.
 
-프록시 명령: `python -m runtime.mcp.proxy_server --config examples/customer/gateway.customer.yaml --private-dir ./tmp/customer-evidence --condition C`.
+프록시를 시작하기 전에 `New-Item -ItemType Directory -Force ./tmp/customer-evidence`로 Evidence 부모 디렉터리를 만든다. `--private-dir`는 존재하는 디렉터리만 허용하며 없으면 시작이 거부된다. 프록시 명령: `python -m runtime.mcp.proxy_server --config examples/customer/gateway.customer.yaml --private-dir ./tmp/customer-evidence --condition C`.
 
 - `servers.*.allowed_tools`: 등록·모델 노출 목록. `tool_policy.allowed_tools`: 실행 허용 목록. 서로 다르다.
 - `GUARDON_DEMO_ROOT`, `allowed_files`: 테스트 파일 서버의 루트와 실제 파일 허용 목록.
