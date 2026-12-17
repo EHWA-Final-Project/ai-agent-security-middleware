@@ -5,5 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
   base: mode === 'pages' ? '/ai-agent-security-middleware/' : '/',
+  build: { rollupOptions: { input: { dashboard: 'index.html', portal: 'portal/index.html' } } },
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
 }))
