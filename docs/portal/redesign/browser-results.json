@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "homepage actual condition C: pre-block, allow and post-block boundaries",
+    "desktop portal rendered with shared branding",
+    "record/replay/pause/reset without inference",
+    "all five scenarios / available A-B-C-D conditions agree with raw records",
+    "existing Dashboard five screens and exact record links",
+    "MCP guide: eight relevant sections, YAML/Host JSON and clipboard",
+    "separate Architecture, Python and Resources routes",
+    "Pages base paths, local links and unchanged served JSON",
+    "320px / 390px mobile / 768px tablet: all seven routes without document overflow",
+    "mobile menu opens, navigates and closes; local execution guide reachable"
+  ],
+  "consoleErrors": [],
+  "failedLocalRequests": [],
+  "viewport": [
+    1440,
+    320,
+    390,
+    768
+  ]
+}

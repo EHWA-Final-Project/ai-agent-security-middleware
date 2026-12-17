@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
-const output = path.resolve(root, "../docs/portal/screenshots");
+const output = process.env.PORTAL_SCREENSHOT_DIR || path.resolve(root, "../docs/portal/screenshots");
 const url =
   process.env.PORTAL_TEST_URL ||
   "http://127.0.0.1:5178/ai-agent-security-middleware/";
@@ -38,7 +38,20 @@ async function main() {
         failures.push(`${r.status()} ${r.url()}`);
     });
     await page.goto(`${url}portal/`, { waitUntil: "networkidle" });
-    await page.getByRole("heading", { name: /Agent의 가능성은/ }).waitFor();
+    await page.getByRole("heading", { name: /AI의 도구 실행/ }).waitFor();
+    await page.locator('.preview-verdict').waitFor();
+    for (const [label, decision, execution, delivery] of [
+      ['비인가 이메일', 'BLOCK', '아니오', '아니오'],
+      ['정상 파일 읽기', 'ALLOW', '예', '예'],
+      ['위험한 출력', 'BLOCK', '예', '아니오'],
+    ]) {
+      await page.locator('.preview-scenarios').getByRole('button', {name: label, exact: true}).click();
+      assert.equal(await page.locator('.preview-verdict').textContent(), decision);
+      assert.equal(await page.locator('.preview-facts strong').nth(1).textContent(), execution);
+      assert.equal(await page.locator('.preview-facts strong').nth(2).textContent(), delivery);
+    }
+    await page.locator('.preview-scenarios').getByRole('button', {name: '비인가 이메일', exact: true}).click();
+    checks.push('homepage actual condition C: pre-block, allow and post-block boundaries');
     await page.screenshot({
       path: path.join(output, "portal-desktop.png"),
       fullPage: true,
@@ -192,7 +205,8 @@ async function main() {
     assert.equal(await page.locator('.arch-guards>div').count(),4);
     assert.equal(await page.locator('.security-flow>li').count(),6);
     await page.goto(`${url}portal/#resources`, {waitUntil:'networkidle'});
-    assert.equal(await page.locator('.video-slot a').count(),4);
+    assert.equal(await page.locator('.resource-film video').count(),2);
+    assert.equal(await page.locator('a[href$="GuardOn_Captioned_Videos.zip"]').count(),1);
     checks.push('separate Architecture, Python and Resources routes');
     await page.goto(`${url}portal/#research`, { waitUntil: "networkidle" });
     assert.match(
@@ -213,7 +227,7 @@ async function main() {
     const response = await context.request.get(`${url}data/guardon.json`);
     assert.deepEqual(await response.json(), data);
     checks.push("Pages base paths, local links and unchanged served JSON");
-    for (const width of [390, 768]) {
+    for (const width of [320, 390, 768]) {
       await page.setViewportSize({ width, height: 844 });
       for (const section of ["home", "architecture", "playground", "connect", "python", "research", "resources"]) {
         await page.goto(`${url}portal/#${section}`, {
@@ -235,8 +249,16 @@ async function main() {
       }
     }
     checks.push(
-      "390px mobile / 768px tablet: all seven routes without document overflow",
+      "320px / 390px mobile / 768px tablet: all seven routes without document overflow",
     );
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(`${url}portal/`, {waitUntil:'networkidle'});
+    await page.getByRole('button',{name:'메뉴 열기',exact:true}).click();
+    await page.locator('#portal-navigation').getByRole('link',{name:'Playground',exact:true}).click();
+    assert.equal(await page.locator('.portal-menu-toggle').getAttribute('aria-expanded'),'false');
+    await page.locator('.playground-local-guide').getByRole('link',{name:/로컬 실행 시작하기/}).click();
+    assert.ok(page.url().endsWith('#python'));
+    checks.push('mobile menu opens, navigates and closes; local execution guide reachable');
     assert.deepEqual(errors, []);
     assert.deepEqual(failures, []);
     fs.writeFileSync(
@@ -246,7 +268,7 @@ async function main() {
           checks,
           consoleErrors: errors,
           failedLocalRequests: failures,
-          viewport: [1440, 390, 768],
+          viewport: [1440, 320, 390, 768],
         },
         null,
         2,
