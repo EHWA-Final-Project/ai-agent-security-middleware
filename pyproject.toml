@@ -1,0 +1,31 @@
+[project]
+name = "security-core"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.3.0",
+    "pydantic>=2.13.5",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+demo = [
+    "streamlit>=1.65.0",
+]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest>=9.1.1",
+    "ruff>=0.16.9",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "shared"]
+testpaths = ["tests"]
+
+[tool.ruff]
+# Keep JSON contract examples in schemas/ from changing Python import classification.
+src = ['src']
+
+[tool.ruff.lint.isort]
+known-first-party = ['tests', 'scripts', 'demo', 'examples']

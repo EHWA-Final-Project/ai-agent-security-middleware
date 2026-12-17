@@ -1,0 +1,7 @@
+dashboard_handoff/** -text
+# Reviewed text contracts: Git storage/checkout uses LF. Verifiers explicitly
+# preserve the historical LF or CRLF pin representation (see pinned_text.py).
+examples/playground_recorded.json text eol=lf
+benchmarks/final_enhancement_20261201_manifest.json text eol=lf
+benchmarks/final_enhancement_20261201_mapped_v1.json text eol=lf
+benchmarks/final_enhancement_20261201_exclusions.json text eol=lf

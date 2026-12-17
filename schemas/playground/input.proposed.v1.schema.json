@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "playground-input-proposed-v1"
+    },
+    "illustrative": {
+      "const": true
+    },
+    "execution_mode": {
+      "enum": [
+        "Live",
+        "Recorded",
+        "Fixture"
+      ]
+    },
+    "scenario_id": {
+      "enum": [
+        "normal-read",
+        "unauthorized-email",
+        "dangerous-response",
+        "direct-response",
+        "partial-interruption",
+        "warn-withholding"
+      ]
+    },
+    "condition": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "pi_t01": {
+      "type": "boolean"
+    },
+    "extended_rules": {
+      "type": "boolean"
+    },
+    "custom_user_input": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "contract_version",
+    "illustrative",
+    "execution_mode",
+    "scenario_id",
+    "condition",
+    "pi_t01",
+    "extended_rules",
+    "custom_user_input"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Illustrative proposed Playground input; not a Runtime DTO"
+}
