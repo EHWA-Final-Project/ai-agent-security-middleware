@@ -11,8 +11,8 @@ export const repository =
 export const freeze = "f68b1fc8403f73f3eb0080bd9143a235abd34712";
 export const documentUrl = (name: string) =>
   `${repository}/blob/${freeze}/docs/final-release/${name}.md`;
-// Configure only after a real video has been published. No placeholder URL.
-export const videoUrl: string | null = null;
+// Small verified H.264 capture video is published in the same Pages artifact.
+export const videoUrl: string | null = `${import.meta.env.BASE_URL}media/GuardOn_Full.mp4`;
 export const scenarios = [
   {
     id: "normal",

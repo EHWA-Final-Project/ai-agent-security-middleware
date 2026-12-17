@@ -266,17 +266,17 @@ function Home() {
       <section className="portal-section video-slot">
         <div>
           <p className="eyebrow">DEMO FILM</p>
-          <h2>시연 영상 준비 중</h2>
+          <h2>시연 영상 · 사용 설명서</h2>
           <p>
-            현재는 Recorded Playground와 연결 가이드로 프로젝트를 살펴볼 수
-            있습니다.
+            실제 MCP 실행 결과와 과거 Recorded를 구분한 자막 영상과 고객용 안내입니다.
           </p>
         </div>
-        {videoUrl ? (
-          <External href={videoUrl}>시연 영상 보기</External>
-        ) : (
-          <span className="portal-tag">영상 미등록</span>
-        )}
+        <div className="portal-source-links">
+          {videoUrl && <External href={videoUrl}>전체 시연 · 3분 36초</External>}
+          <External href={`${base}media/GuardOn_Short.mp4`}>핵심 시연 · 70초</External>
+          <External href={`${base}guides/GuardOn_Visitor_Quick_Start.pdf`}>방문객 Quick Start PDF</External>
+          <External href={`${base}guides/GuardOn_Integration_Guide.pdf`}>개발자 Integration Guide PDF</External>
+        </div>
       </section>
     </>
   );
