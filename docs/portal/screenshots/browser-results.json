@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "desktop portal rendered with shared branding",
+    "record/replay/pause/reset without inference",
+    "all five scenarios / available A-B-C-D conditions agree with raw records",
+    "existing Dashboard five screens and exact record links",
+    "ten guide sections and clipboard command",
+    "Pages base paths, local links and unchanged served JSON",
+    "390px mobile / 768px tablet: all four pages without document overflow"
+  ],
+  "consoleErrors": [],
+  "failedLocalRequests": [],
+  "viewport": [
+    1440,
+    390,
+    768
+  ]
+}

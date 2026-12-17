@@ -53,10 +53,12 @@ jobs:
         working-directory: presentation-ui
         run: |
           test -s dist/index.html
+          test -s dist/portal/index.html
           test -s dist/data/guardon.json
           test -s dist/data/trial_observations.csv
           test -s dist/graphs/execution_status.png
           grep -q '/ai-agent-security-middleware/assets/' dist/index.html
+          grep -q '/ai-agent-security-middleware/assets/' dist/portal/index.html
           if grep -RIlE '(sk-[A-Za-z0-9]{24,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})' dist; then
             echo "Potential token-like text in published assets; inspect before deploying"
             exit 1
