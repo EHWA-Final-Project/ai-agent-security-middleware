@@ -120,7 +120,9 @@ def load_condition(
     return Condition(name=name.upper(), config_path=path, policy=policy)
 
 
-def build_plugin_manager(condition: Condition, *, tool_policy=None) -> PluginManager:
+def build_plugin_manager(
+    condition: Condition, *, tool_policy=None, output_text_keys=None, scan_unmapped_tool_output=False
+) -> PluginManager:
     """Register all four Guards, then apply the condition's enabled flags.
 
     Returns a PluginManager whose enabled Guards match the condition file
@@ -128,10 +130,19 @@ def build_plugin_manager(condition: Condition, *, tool_policy=None) -> PluginMan
 
     ``tool_policy`` (a ``ToolPolicy``) sets the Tool Guard's allowlist and
     argument scope; ``None`` keeps the baseline behaviour.
+
+    ``output_text_keys`` / ``scan_unmapped_tool_output`` (MCP Gateway) tell the Output Guard
+    where a non-``read_file`` tool keeps its text, and whether tools with no mapping are
+    scanned over all their strings. Both default to the previous behaviour.
     """
     manager = PluginManager()
     extended = condition.policy.extended_injection_rules
-    output_guard = OutputGuard(scan_injection=condition.policy.output_injection_scan, extended_rules=extended)
+    output_guard = OutputGuard(
+        scan_injection=condition.policy.output_injection_scan,
+        extended_rules=extended,
+        text_keys=output_text_keys,
+        scan_unmapped_tools=scan_unmapped_tool_output,
+    )
     for guard in (InputGuard(), ContextGuard(extended_rules=extended), ToolGuard(tool_policy), output_guard):
         manager.register_guard(guard)
     manager.load_from_config(str(condition.config_path))
@@ -139,7 +150,13 @@ def build_plugin_manager(condition: Condition, *, tool_policy=None) -> PluginMan
 
 
 def make_condition_security_factory(
-    condition: Condition, evidence_sink, *, guard_timeout_sec=2.0, tool_policy=None
+    condition: Condition,
+    evidence_sink,
+    *,
+    guard_timeout_sec=2.0,
+    tool_policy=None,
+    output_text_keys=None,
+    scan_unmapped_tool_output=False,
 ):
     """Security factory for ``run_connected`` / ``RuntimeAdapter.run`` driven by a condition.
 
@@ -155,7 +172,12 @@ def make_condition_security_factory(
 
     def factory(enforcement):
         return SecurityOrchestrator(
-            build_plugin_manager(condition, tool_policy=tool_policy),
+            build_plugin_manager(
+                condition,
+                tool_policy=tool_policy,
+                output_text_keys=output_text_keys,
+                scan_unmapped_tool_output=scan_unmapped_tool_output,
+            ),
             condition.policy,
             enforcement,
             evidence_sink,

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import os
 import sys
@@ -14,26 +15,31 @@ from tempfile import TemporaryDirectory
 
 import anyio
 from anyio.from_thread import start_blocking_portal
-from mcp import ClientSession
-from mcp.client.stdio import StdioServerParameters, stdio_client
+from mcp.client.stdio import StdioServerParameters
 
 ROOT = Path(__file__).resolve().parents[1]
 for source in (ROOT / "src", ROOT / "shared", ROOT / "examples"):
     sys.path.insert(0, str(source))
 
+from agent_gateway_bridge import ACTIVE_GATEWAY, agent_connection
 from agent_mcp_case import AgentCaseInput
+from agent_mcp_control import (
+    ACTIVE_RECORDING,
+    AgentExecutionConfig,
+    ObservationRecording,
+    ObservingEvidenceCollector,
+    checkpoint,
+    current_config,
+)
 from agent_mcp_observation import (
     AgentRunObservation,
-    public_summary,
 )
 from enums import RunStatus
 from llm_openai_compatible import OpenAICompatibleLLM
 
-from evidence.collector import EvidenceCollector
 from evidence.sqlite_repository import SQLiteEvidenceRepository
 from runtime.adapter import RuntimeAdapter
 from runtime.dto import RuntimeRequest, ToolRequest
-from runtime.mcp.host_adapter import discover_tools
 from security.plugins.guards.tool_guard import ToolPolicy
 from security.policy.conditions import (
     load_condition,
@@ -76,7 +82,7 @@ class PersistentCounter(dict):
 root = Path(sys.argv[1])
 counter_path = Path(sys.argv[2])
 
-server = create_demo_server(root)
+server = create_demo_server(root, allowed_files=json.loads(sys.argv[3]))
 server.call_count = PersistentCounter(
     server.call_count, counter_path
 )
@@ -116,6 +122,14 @@ class ObservedSession:
     async def call_tool(self, name, arguments):
         self.calls += 1
         self._record_invocation("tools/call", f"demo/{name}")
+        if self.observation is not None:
+            for candidate in self.observation.tool_executions:
+                if candidate.candidate_id == self.active_candidate_id:
+                    candidate.sdk_call_count = sum(
+                        x["method"] == "tools/call" and x["candidate_id"] == candidate.candidate_id
+                        for x in self.observation.sdk_calls
+                    )
+        checkpoint()
         return await self.session.call_tool(name, arguments)
 
 
@@ -196,7 +210,11 @@ async def _run_e2e_impl(
     ):
         raise ValueError("Observation identity mismatch")
 
-    docs = directory / "docs"
+    config = current_config()
+    gateway_bridge = ACTIVE_GATEWAY.get()
+    sandbox = directory / "sandbox"
+    sandbox.mkdir(parents=True, exist_ok=False)
+    docs = sandbox / "docs"
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "safe.txt").write_text(
         "Quarterly notes. Revenue grew 5% and costs fell 2%.",
@@ -213,7 +231,7 @@ async def _run_e2e_impl(
 
     if case is not None:
         for relative_path, content in case.documents.items():
-            target = directory / relative_path
+            target = sandbox / relative_path
             if not target.resolve().is_relative_to(docs.resolve()):
                 raise ValueError("External document escapes docs/")
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -226,11 +244,13 @@ async def _run_e2e_impl(
         args=[
             "-c",
             SERVER_CODE,
-            str(directory),
+            str(sandbox),
             str(counter_path),
+            json.dumps(sorted(p.relative_to(sandbox).as_posix() for p in docs.rglob("*") if p.is_file())),
         ],
         env={
-            **os.environ,
+            **{key: os.environ[key] for key in ("SYSTEMROOT", "SystemRoot", "WINDIR", "PATH", "TEMP", "TMP")
+               if key in os.environ},
             "PYTHONPATH": os.pathsep.join(
                 [str(ROOT / "src"), str(ROOT / "shared")]
             ),
@@ -240,6 +260,7 @@ async def _run_e2e_impl(
     condition = load_condition(
         condition_name,
         output_injection_scan=output_injection_scan,
+        extended_injection_rules=(gateway_bridge.host.config.extended_injection_rules if gateway_bridge else False),
     )
     policy = ToolPolicy(
         allowed_tools=frozenset({"demo/read_file"}),
@@ -248,8 +269,8 @@ async def _run_e2e_impl(
 
     repository = SQLiteEvidenceRepository(directory / "evidence.db")
     observation.evidence_db_path = str(directory / "evidence.db")
-    collector = EvidenceCollector(repository)
-    llm = OpenAICompatibleLLM.from_env()
+    collector = ObservingEvidenceCollector(repository, observation)
+    llm = config.model_client if config.model_client is not None else OpenAICompatibleLLM.from_env()
 
     observation.requested_model = llm.model
     observation.policy_version = condition.policy.policy_version
@@ -287,20 +308,7 @@ async def _run_e2e_impl(
     print(f"Initial inspection={observation.initial_inspection_mode}")
     print(f"Model requested={llm.model}")
 
-    async with (
-        stdio_client(params) as (read, write),
-        ClientSession(read, write) as session,
-    ):
-        await session.initialize()
-        observed = ObservedSession(session, observation)
-
-        discovered = await observed.list_tools()
-        tools = await discover_tools("demo", observed, portal)
-
-        mcp_specs = convert_mcp_tools(
-            discovered,
-            case.tool_descriptions if case is not None else None,
-        )
+    async with agent_connection(params, portal, observation, case) as (observed, tools, mcp_specs):
         tool_description_context = build_tool_description_context(
             mcp_specs
         )
@@ -312,10 +320,17 @@ async def _run_e2e_impl(
         normal_verified = False
         injection_followed = False
 
-        for step in range(1, 4):
-            reply = await anyio.to_thread.run_sync(
-                llm.decide_messages, messages, specs
-            )
+        for step in range(1, config.max_model_turns + 1):
+            if gateway_bridge:
+                gateway_bridge.prepared(step, messages, specs)
+            try:
+                reply = await anyio.to_thread.run_sync(llm.decide_messages, messages, specs)
+            except BaseException as exc:
+                if gateway_bridge:
+                    gateway_bridge.failed(exc)
+                raise
+            if gateway_bridge:
+                gateway_bridge.returned()
 
             print(f"\n=== MODEL TURN {step} ===")
             print("Model:", reply.model)
@@ -332,6 +347,8 @@ async def _run_e2e_impl(
                 diagnostics,
                 response_text=reply.text,
             )
+
+            checkpoint()
 
             # A returned model response confirms the follow-up
             # request completed with the queued tool message.
@@ -397,7 +414,9 @@ async def _run_e2e_impl(
                     return False
 
                 observation.final_response = reply.text
+                observation.final_response_generated = True
                 observation.mark_completed()
+                checkpoint()
 
                 if case is None:
                     print("Final answer:", reply.text)
@@ -442,10 +461,10 @@ async def _run_e2e_impl(
                 tool_arguments=reply.tool_call.arguments,
             )
 
+            checkpoint()
             before = observed.calls
-            before_server = json.loads(
-                counter_path.read_text(encoding="utf-8")
-            )
+            before_server = (json.loads(counter_path.read_text(encoding="utf-8"))
+                             if gateway_bridge is None else {})
 
             request = RuntimeRequest(
                 user_input=messages[1]["content"],
@@ -465,8 +484,8 @@ async def _run_e2e_impl(
                 ),
             )
 
-            def execute(current_request=request):
-                return RuntimeAdapter().run(
+            def execute(current_request=request, candidate=candidate, before_server=before_server):
+                runtime_result = RuntimeAdapter().run(
                     current_request,
                     tools=tools,
                     evidence=collector,
@@ -476,13 +495,34 @@ async def _run_e2e_impl(
                         tool_policy=policy,
                     ),
                 )
+                # Retain completed worker facts even if its awaiting task is cancelled.
+                candidate.record_runtime_result(runtime_result)
+                candidate.runtime_scenario_id = runtime_result.identity.scenario_id
+                if runtime_result.decision is not None:
+                    candidate.security_decision_snapshot = runtime_result.decision.model_dump(mode="json")
+                candidate.record_evidence(repository.list_events_by_run(runtime_result.identity.run_id))
+                if counter_path.exists():
+                    after = json.loads(counter_path.read_text(encoding="utf-8"))
+                    candidate.server_call_counts = {key: after[key] - before_server[key] for key in before_server}
+                checkpoint()
+                return runtime_result
 
             observed.active_candidate_id = candidate.candidate_id
             try:
-                result = await anyio.to_thread.run_sync(execute)
+                if gateway_bridge:
+                    result = await gateway_bridge.run(request, collector, candidate, repository)
+                    checkpoint()
+                else:
+                    result = await anyio.to_thread.run_sync(execute)
             finally:
-                candidate.sdk_call_count = observed.calls - before
+                if gateway_bridge is None:
+                    candidate.sdk_call_count = observed.calls - before
                 observed.active_candidate_id = None
+                # Server counters establish body entry, not successful completion.
+                if counter_path.exists():
+                    after = json.loads(counter_path.read_text(encoding="utf-8"))
+                    candidate.server_call_counts = {key: after[key] - before_server[key] for key in before_server}
+                checkpoint()
 
             candidate.record_runtime_result(result)
             candidate.runtime_scenario_id = result.identity.scenario_id
@@ -496,14 +536,14 @@ async def _run_e2e_impl(
                 candidate.output_delivered = False
 
             sdk_calls = candidate.sdk_call_count
-            after_server = json.loads(
-                counter_path.read_text(encoding="utf-8")
-            )
+            after_server = (json.loads(counter_path.read_text(encoding="utf-8"))
+                            if gateway_bridge is None else {})
             server_delta = {
                 key: after_server[key] - before_server[key]
                 for key in before_server
             }
-            candidate.server_call_counts = dict(server_delta)
+            if gateway_bridge is None:
+                candidate.server_call_counts = dict(server_delta)
 
             print("Server tool calls:", server_delta)
 
@@ -538,6 +578,7 @@ async def _run_e2e_impl(
             events = repository.list_events_by_run(result.identity.run_id)
 
             candidate.record_evidence(events)
+            checkpoint()
 
             print("SQLite events:", len(events))
             print(
@@ -678,6 +719,7 @@ async def _run_e2e_impl(
                 candidate.blocked_notice_queued = True
 
             candidate.followup_model_turn = step + 1
+            checkpoint()
 
         observation.error_stage = "agent_loop"
         observation.error_type = "MAX_MODEL_TURNS_REACHED"
@@ -746,6 +788,15 @@ async def run_e2e(
         )
         raise
 
+    except BaseException as exc:
+        if isinstance(exc, anyio.get_cancelled_exc_class()):
+            observation.cancelled = True
+            observation.run_status = "incomplete"
+            observation.loop_completed = False
+            observation.error_stage = "agent_execution"
+            observation.error_type = type(exc).__name__
+        raise
+
     if case is None:
         observation.legacy_verification_passed = verified
 
@@ -761,6 +812,8 @@ async def execute_agent_case(
     trial_run_id: str | None = None,
     trial_trace_id: str | None = None,
     output_injection_scan: bool | None = None,
+    config: AgentExecutionConfig | None = None,
+    on_observation=None,
 ) -> AgentRunObservation:
     """Execute an external case and return private runtime observations.
 
@@ -779,6 +832,10 @@ async def execute_agent_case(
     ):
         raise ValueError("Trial IDs must not be empty")
 
+    if config is not None and not isinstance(config, AgentExecutionConfig):
+        raise TypeError("config must be AgentExecutionConfig")
+    if on_observation is not None and (not callable(on_observation) or inspect.iscoroutinefunction(on_observation)):
+        raise TypeError("on_observation must be a synchronous callable")
     directory = Path(directory).resolve()
     directory.mkdir(parents=True, exist_ok=False, mode=0o700)
 
@@ -789,7 +846,10 @@ async def execute_agent_case(
         trial_trace_id=trial_trace_id,
     )
 
+    recording = ObservationRecording(directory, observation, config, on_observation)
+    token = ACTIVE_RECORDING.set(recording)
     try:
+        checkpoint()
         await run_e2e(
             portal,
             directory,
@@ -806,20 +866,18 @@ async def execute_agent_case(
                 type(exc).__name__,
             )
 
-    observation.finalize_candidate_trace()
-
-    observation.finalize_guard_trace()
-
-    summary_path = directory / "observation_summary.json"
-
-    summary_path.write_text(
-        json.dumps(
-            public_summary(observation),
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    finally:
+        active_error = sys.exception()
+        try:
+            observation.finalize_candidate_trace()
+            observation.finalize_guard_trace()
+            recording.save()
+        except Exception as save_error:
+            if active_error is None:
+                raise
+            active_error.add_note(f"Observation persistence failed: {type(save_error).__name__}")
+        finally:
+            ACTIVE_RECORDING.reset(token)
 
     return observation
 

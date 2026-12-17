@@ -1,3 +1,5 @@
+> 2026-12-17 통합 RC와 현재 검증 상태: [최종 인수인계](docs/final-release/README.md). 주된 실증 범위는 Prompt Injection 및 Agent 실행 경계 보호이며 포괄적 Jailbreak·최종 생성 답변 방어는 미입증입니다. 기존 수치는 원래 실험 시점의 기록으로 보존합니다.
+
 # AI Agent Security Middleware
 
 2026 이화여자대학교 졸업 프로젝트

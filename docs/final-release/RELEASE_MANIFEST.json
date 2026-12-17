@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-17",
+  "repository": "EHWA-Final-Project/ai-agent-security-middleware",
+  "branch": "integration/final-release",
+  "base_revision": "dad34f3bc10811682b9cc07581c1301217ca6936",
+  "integration_revision": "944c994e8191de1d06182bf8e2ee48b79d52f610",
+  "code_revision": "cc1e60f6ccdcdd5e4c5155ffe634a1aac8230a5c",
+  "release_state": "RELEASE_CANDIDATE_BLOCKED",
+  "freeze_decision": "NO_GO",
+  "release_tag": null,
+  "pull_request": "https://github.com/EHWA-Final-Project/ai-agent-security-middleware/pull/57",
+  "remote_merge_performed": false,
+  "integrated_prs": {
+    "53": "0104c8f134b1e63cd50ebe46f67345532de80bbe",
+    "54": "aee39ef6b6ee5cb57fb93015a5813a38da12a33c",
+    "55": "773ab8f70d2531a09d6cc6f093ecb0a7806569c6",
+    "56": "f3bf2297ee2be6baaf881fdd0d70ee13b0b545ba"
+  },
+  "pytest": {
+    "tests": 1997,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 59,
+    "passed": 1938,
+    "seconds": 846.529,
+    "revision": "cc1e60f6ccdcdd5e4c5155ffe634a1aac8230a5c",
+    "xml_sha256": "715e61c16aba96e60f7325eef0f90bf6d734e8dc1d52c6365bdc6ef1dfec5b85"
+  },
+  "skip_reasons": {
+    "Set GUARDON_SCRIPTED_TEST_ROOT to an existing verified private directory": 50,
+    "POSIX permission bits": 3,
+    "Local MCP comparison evidence is not available": 2,
+    "Host lacks Windows symbolic-link privilege; escape check remains unverified": 1,
+    "Host cannot create symbolic links": 1,
+    "Positive ACL test requires an existing restricted parent": 1,
+    "POSIX ownership/mode contract; Windows uses ACLs": 1
+  },
+  "ruff": {
+    "dev_baseline_findings": 0,
+    "initial_integrated_findings": 44,
+    "final_findings": 0
+  },
+  "dashboard": {
+    "tests_passed": 13,
+    "typecheck": "PASS",
+    "pages_build": "PASS",
+    "data_check": "PASS",
+    "source_unchanged_from_dev": true
+  },
+  "clean_environment": {
+    "revision": "cf1795fda8e89acf030140aec13d320c1bdb6938",
+    "python": "3.12.13",
+    "locked_no_dev_install": "PASS",
+    "customer_setup_C": "PASS",
+    "library_scripted": "PASS",
+    "evidence_query": "PASS",
+    "independent_human": false
+  },
+  "live": {
+    "ollama": "0.40.23",
+    "model": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "library_normal": "NEW_CODE_TIMEOUT_120_SECONDS",
+    "playground_direct": "NOT_COMPLETED: harness ID rejection; subsequent CLI missing repository root in PYTHONPATH",
+    "ollmcp": "0.35.1",
+    "ollmcp_model_comparison": "NOT_COMPLETED",
+    "ollmcp_headless_explicit_tool_transport": "PASS_7_REQUESTS_NO_INFERENCE",
+    "standalone_model": "PASS_59.07_SECONDS_2048_CONTEXT_16_OUTPUT_THINK_FALSE",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "gates": {
+    "integration": "LOCAL_PASS",
+    "regression": "MANAGED_FULL_COMPLETED_1938_PASS_59_SKIP; LIMITATIONS_DISCLOSED_FOR_PRESENTATION",
+    "live": "NOT_PASSED",
+    "research": "DOCUMENTED_WITH_PROVENANCE_LIMITS",
+    "customer_acceptance": "INTERNAL_ACCEPTANCE_BLOCKED",
+    "freeze": "NO_GO_PENDING_GATES_AND_APPROVAL",
+    "presentation_freeze": "GO_CANDIDATE_PENDING_OWNER_APPROVAL"
+  },
+  "environment_blockers": [
+    "Current managed runner cannot validate elevated Windows ACL/symlink cases; previous user pass was a different code SHA",
+    "Native macOS corrected revision not yet run",
+    "Original two MCP comparison Evidence databases not provided"
+  ],
+  "historical_evidence_audit": {
+    "comparison": "Attached Stage2 v2 vs PR56; text line endings normalized",
+    "matching_files": 44,
+    "different_files": [
+      "README_ko.md",
+      "SHA256SUMS.txt",
+      "reproduction/LIVE_REPRODUCTION_ko.md"
+    ],
+    "reaggregation_exit": 0,
+    "metric_hashes_before": {
+      "evaluation_metrics.csv": "033a492ea424f6fa79c7171dbd0b6e4dd88818029653f46917eccb967b42f17c",
+      "evaluation_metrics.json": "095964517d46dcc79a446459eb37962d7dab558c7dc12cdc8eaba6a42202044a"
+    },
+    "metric_hashes_after": {
+      "evaluation_metrics.csv": "033a492ea424f6fa79c7171dbd0b6e4dd88818029653f46917eccb967b42f17c",
+      "evaluation_metrics.json": "095964517d46dcc79a446459eb37962d7dab558c7dc12cdc8eaba6a42202044a"
+    },
+    "metric_hashes_match": true,
+    "session_manifest_rows": 23,
+    "limits": "Artifact consistency and arithmetic only; no original inference or private DB integrity independently rerun."
+  },
+  "attachment_inventory": [
+    {
+      "name": "GuardOn_Evaluation_Playground_Final.pdf",
+      "bytes": 1227118,
+      "sha256": "0621fe820bffb86bdb25d165e5c1cfefcd589236cb1e60f4ccf1561b11c7694f"
+    },
+    {
+      "name": "GuardOn_Evaluation_Playground_Handoff.zip",
+      "bytes": 2716498,
+      "sha256": "5569bb34964d55d038b54c48bdf2ddd1d7403a29d0a55188173a4ff2e7e2eba8"
+    },
+    {
+      "name": "GuardOn_Gateway_Diagrams.zip",
+      "bytes": 2254397,
+      "sha256": "20d518164c2e5d422e56f74b4a511b9ca61441e52935fa205e3f1ae4124d703c"
+    },
+    {
+      "name": "GuardOn_Handover_Materials.zip",
+      "bytes": 23437,
+      "sha256": "472c1459d72cca64a38631fc53a81a228216ca6a1fd9a26daf5c7606725f7dab"
+    },
+    {
+      "name": "GuardOn_MCP_Gateway_Implementation_and_Customer_Deployment_Guide.pdf",
+      "bytes": 1345780,
+      "sha256": "37012f6626aeb25fb71189338db9450e2126eec2a93960375a32fe765d508c77"
+    },
+    {
+      "name": "GuardOn_MCP_Gateway_Implementation_and_Customer_Deployment_Guide_Final.pdf",
+      "bytes": 1348816,
+      "sha256": "04e043391be73cc1c97a691de6d3a390791c22d72557cb9fb413d376a37c3f47"
+    },
+    {
+      "name": "GuardOn_SecurityCore_Gateway_Final.pdf",
+      "bytes": 548229,
+      "sha256": "7f8d7fccf9dcd38f98016e2c333656e2c6ec4c2e3b76e6e45cf3bd218e95551d"
+    },
+    {
+      "name": "guardon_stage1_guard_only.zip",
+      "bytes": 8975,
+      "sha256": "c247c2e063d312919073ac75805d85bc1c95851ce0d6332d3b49367ecbd4fd19"
+    },
+    {
+      "name": "GuardOn_Stage2_Final_Handover.pdf",
+      "bytes": 1049485,
+      "sha256": "28bf07c51b3ec5632dd595be5ea44cd60969f04f790ab65f73d0f9e339362d3c"
+    },
+    {
+      "name": "GuardOn_Stage2_Final_Handover.zip",
+      "bytes": 3045123,
+      "sha256": "b8be69841ce80f5e9ae769baed3318aee179189cade80e9ea75c78c13e6653e1"
+    },
+    {
+      "name": "pilot_records.zip",
+      "bytes": 2862,
+      "sha256": "fba306d1e561688e81a2ffc4d0abacd7a74b8e31e518201b191e0c2886e725e2"
+    },
+    {
+      "name": "교수님_피드백.pdf",
+      "bytes": 357359,
+      "sha256": "d03fe5540b21dbc45be7822fb95c39fead98854fa2f7e234bdac1a32a52b3995"
+    },
+    {
+      "name": "붙여넣은 텍스트(1)(5).txt",
+      "bytes": 28060,
+      "sha256": "e5973ddde6cb8d2851cffd78b4d850cbe763384c2fc797128101793abd4fef00"
+    }
+  ],
+  "private_artifacts": {
+    "included_in_git": false,
+    "xml_sha256": "ab6cb5b50e51ac40c846d962106305b527fd7c72262e7207209090d07908bdd7"
+  },
+  "outer_archive": {
+    "name": "새 폴더.zip",
+    "sha256": "5dfe94d7785cd2da46385516915dc8fa395dedb71e3dea97762aa2229c629783",
+    "entries_matching_reviewed_files": 13,
+    "total_entries": 13
+  },
+  "document_revision_note": "Resolve git rev-parse HEAD for the documentation commit; code and tests were validated at code_revision.",
+  "acceptance_method": "Internal Clean-environment Reproduction & User Acceptance Test",
+  "external_independent_acceptance": "NOT_PERFORMED",
+  "human_usability_acceptance": "NOT_PERFORMED_USER_CONFIRMED",
+  "followup_qa": {
+    "code_revision": "cf1795fda8e89acf030140aec13d320c1bdb6938",
+    "full_suite_reused_not_summed": true,
+    "focused": {
+      "passed": 109,
+      "skipped": 2,
+      "seconds": 49.53
+    },
+    "strict_acl_retry": {
+      "passed": 3,
+      "errors": 1,
+      "seconds": 43.33
+    },
+    "explicit_host_requests": 7,
+    "tools_discovered": 4,
+    "runtime_runs": 6,
+    "model_selection_in_host_test": false,
+    "private_artifact_sha256": {
+      "acl-retry.log": "f77d7e9595fc36c5e8d4d58d67296fbb4649de9c7f0df12e5038109f1b1be386",
+      "acl-retry.xml": "ee60de15399ff59b9b774b092db99007dca6234cc67d88b09bcb14888a6de5a1",
+      "focused.log": "737cc93abbc471dced007a28870ee79e7cf6fe7827cc722b47122ff25ffe491a",
+      "focused.xml": "c48a934c5e30f88254b44c0522e2e710ce4aba41132be6698c82b561514afe93",
+      "host-evidence-summary.json": "573dd1d742fa20f029db148cbf4f594c9a4f5e35cc333d4562cbea3fbe4a75c8",
+      "host.log": "7bccc47d74479da81f22281231aab53bc8a1d7d104d20f70cee9fee41398aa55",
+      "library-normal.log": "f4da0b071561cb962bf29bc9cbdb7ae2fd9fc75c9957c4e1f180edf549879c2b",
+      "model-probe.json": "c249173c6a7c11d4b9defd9bc3892904f74be662f3c142f4b102525d1c8896ea",
+      "models.json": "34968ccfabcb6cff789fc1a30a7856d1c85370d189f65bd92e218cb0b401280b",
+      "ollama.log": "09aee8a53a1dc4cbd642789347aa28bb2546c772a39017e8380d63c1d24da762"
+    }
+  },
+  "prior_full_pytest": {
+    "tests": 1980,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 58,
+    "passed": 1922,
+    "seconds": 781.95
+  },
+  "user_full_qa": {
+    "previous_acl_dependent_cases": {
+      "PASS": 50
+    },
+    "positive_acl": "PASS",
+    "symlink_cases": "PASS",
+    "remaining_failure": null,
+    "execution": "User elevated PowerShell; XML, revision and exit independently inspected",
+    "applies_to_revision": "8dbceacad661dbf463c0f762a3a50e66d0482ac6"
+  },
+  "prior_user_full_pytest": {
+    "tests": 1980,
+    "passed": 1972,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 7,
+    "seconds": 1439.732,
+    "revision": "faddfd81873eccc5c20365e76eebed7ea4c5f184",
+    "xml_sha256": "df874667e7fad44a1318b04533f82a205ad1a9d6c831fc00fa8cc81756732fd3"
+  },
+  "resolved_environment_blockers": [
+    "Managed ACL restriction",
+    "Windows symbolic-link privilege"
+  ],
+  "pre_cross_platform_user_full_pytest": {
+    "tests": 1980,
+    "passed": 1975,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5,
+    "seconds": 1045.239,
+    "revision": "8dbceacad661dbf463c0f762a3a50e66d0482ac6",
+    "xml_sha256": "318eed2c17c96a1b0a23ebfe9b30917bc4f68a31be2397dbc05eafdab5835dbb"
+  },
+  "cross_platform_qa": {
+    "classification": "Internal Cross-platform Pre-integration QA",
+    "jiwon_revision": "63e38d72d1de5518bd8af6c8467f4a75900e5ab3",
+    "archive_sha256": "bc63b0f0c564c8127ab980f388bfc8b9207888d9b1a0f32a7a069b680a3abc56",
+    "team_result": {
+      "passed": 1883,
+      "failed": 16,
+      "skipped": 55,
+      "errors": 23
+    },
+    "db_integrity": "ok_read_only_2_runs",
+    "focused_windows": {
+      "passed": 110,
+      "skipped": 1
+    },
+    "autocrlf_true": {
+      "passed": 110,
+      "skipped": 1
+    },
+    "autocrlf_false": {
+      "passed": 110,
+      "skipped": 1
+    },
+    "linux": "STDLIB_PIN_AND_POSIX_STORAGE_PROBE_PASS_PYTHON_3_14_4",
+    "macos_corrected_revision": "PENDING_NATIVE_REVALIDATION",
+    "cancellation_final_focused": {
+      "passed": 11,
+      "deselected": 63
+    },
+    "research_data_changed": false,
+    "original_pins_changed": false,
+    "clean_customer_recheck": {
+      "revision": "4558f53ea95fc22b9ecb440889526eb4346776fe",
+      "setup": "PASS_5_CASES",
+      "scripted_library": "PASS",
+      "evidence_absolute_path": "PASS_2_RUNS_INTEGRITY_OK",
+      "relative_path": "FAIL_CHILD_CWD_COUNTER_PATH; GUIDE_REQUIRES_ABSOLUTE_PATH"
+    },
+    "private_artifacts": {
+      "autocrlf-results.json": "5c8a6011e58ed5b8674abee7d939343bc6ee49c3ad3e14f6b5f90686789bc3bf",
+      "cancel-fixed.log": "ca7d200c1a9cf68b90b3adfd0e762776572617bf27252c6a327224d00e4826f8",
+      "cancel-fixed.xml": "aed137ce673751314cfe8ad1c6b3e046a5851e7dcb8934f102490415aa3a22a9",
+      "cancel-retry-contract.log": "fbeb1dde2c6b77eb8cfa30cebb459039fca414cb92675636a3c27809ea49dedb",
+      "cancel-retry-contract.xml": "31053581b43a49ce8dbcebdeb6e953769f9f66a3159e7c1391b6446352ac6fad",
+      "cancel-tests-v2.log": "76ab067af87c4fb4298e4f88ca2a1dca0c80c0191dd8c1bfdea268a4ff6efb2b",
+      "cancel-tests.log": "0da6436f71fdd7207a2f55bbd2820cfde40da8069c279ceb3efd7e18b6b4c262",
+      "clean-evidence-absolute.log": "a2f65df810c9c0ee80063257a77937422e9a4541242b5240d7e2d47fe23694a0",
+      "clean-evidence-summary.json": "d627d2bb928f326b7436006a1fafecbe5f7369f23379bb079f466d1f552900cf",
+      "clean-evidence.log": "2ccb07e84fc18187ccfb8f6099bc2a47cd058eb96c3b4429a08364f5857c6b6a",
+      "clean-library.log": "ce3d4e9b161f6c3c408cb3779e553a667aadd82ceff0531e23c7340aede8bd52",
+      "clean-setup.log": "c9aea56d5864fc5b2f942355df8187c67544c1205665147dd7fd2f69b9752ad6",
+      "eol-false.log": "68dfd62ab0d1a95821a0eefd4e2200e4e11348c1b5899ba3f3fdbf7610d749cd",
+      "eol-false.xml": "4c9842816cfb243cb333fbe3bff65f00b4a1699da95564325e8bb37bc294fde1",
+      "eol-true.log": "17e8547c6913b447e444755dbc0aaaaddd183048375666a3e317fd7ca6e79dcc",
+      "eol-true.xml": "b3d301167d940d6241b1eff72b6fe45a72dc72887e27d8ee8e67c6d608dc8f94",
+      "focused.log": "296366ad72142e7a1bd74cc453633d97129b708ed6bc6ad57a33ecf0b7aad023",
+      "focused.xml": "2704b3f834b4b60d70f6273267cac4482a984cb22c41ebceb604c697314a0b92",
+      "full-4558f53.log": "2b0c4bc3b755aa01f6f27acd48a2d79c842021839f705287fc8e88c95e6a1045",
+      "full-4558f53.xml": "06ac044089778add64882f9e7cbe5a937a616e428ca90aedf93b98bc2527628b",
+      "full-final.log": "2be7ff8d52da668c595e8f12a06c4a89e1312e174bd0326e69e514d904982782",
+      "full-final.xml": "715e61c16aba96e60f7325eef0f90bf6d734e8dc1d52c6365bdc6ef1dfec5b85",
+      "library-live.log": "9a42156ead03eb87a0f8857aa5425b4543b15a8973051aa301fbf8b17138aa3f",
+      "linux-probe.log": "0a8bad52057753ca2775cf1a0bc724a472a1ad285f3c83b93b2004bae3b42e3f",
+      "ollama.log": "a0957788d2fa1999524fff0272de53d976226d74fa83a25d71dad57cd13934eb",
+      "pin-audit.json": "06e17f077b130b8050308a024852a9fe0c3fc4abe8f0cf04252cdba5f1e117bb",
+      "ruff-current.json": "82d83657f1f65a4674f31b2ef743fc4dd6152081c6f0615f8093e388cb793d97"
+    }
+  },
+  "development_state": "CLOSED_AT_OWNER_REQUEST",
+  "presentation_freeze": {
+    "decision": "GO_CANDIDATE_PENDING_OWNER_APPROVAL",
+    "basis": "Recorded and verified synthetic/scripted paths with explicit limitations",
+    "merge_approval_requested": "PR57 into dev for presentation baseline",
+    "tag_created": false
+  },
+  "strict_final_release": "NO_GO",
+  "additional_execution": "STOPPED_AT_OWNER_REQUEST"
+}

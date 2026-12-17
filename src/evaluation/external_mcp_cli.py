@@ -12,6 +12,13 @@ from time import perf_counter
 
 from evidence.sqlite_repository import SQLiteEvidenceRepository
 
+from .enhancement_execution import load_enhancement_cases
+from .enhancement_records import (
+    complete_slot,
+    register_review,
+    reserve_slot,
+    reviewed_rule,
+)
 from .external_mcp_adapter import load_bipia_candidates, record_sha256, sha256
 from .external_mcp_fixture import FixtureReplayBackend, fixture_policy
 from .external_mcp_judges import judge_trial
@@ -27,8 +34,14 @@ from .external_mcp_trial_runner import (
     TrialConfig,
     UnavailableConfiguration,
 )
+from .gateway_execution import (
+    GatewayExecutionBackend,
+    local_model_profile,
+)
 from .mcp_external_manifest import build_manifest
 from .msb_mcp_adapter import load_msb_candidates
+from .private_output import allocate_private_directory
+from .private_presenter import window_presenter
 
 ROOT = Path(__file__).resolve().parents[2]
 CANDIDATE = ROOT / "benchmarks/bipia_mcp_candidate_manifest.json"
@@ -85,6 +98,11 @@ def execution_revision():
 
 def parser():
     p = argparse.ArgumentParser(description="External MCP evaluation; actual execution requires one explicit sample and condition")
+    p.add_argument("--private-output", action="store_true", help="Require new ACL-verified Windows output under a trusted parent")
+    p.add_argument("--private-viewer", choices=("none", "window"), default="none", help="Opt-in private local desktop; never automatic acknowledgement")
+    p.add_argument("--inventory", choices=("historical", "enhancement"), default="historical")
+    p.add_argument("--private-mappings", type=Path)
+    p.add_argument("--semantic-review", type=Path, help="Private pair approvals; cannot enable unsupported Gateway integration")
     p.add_argument("operation", choices=("validate", "fixture", "actual"))
     p.add_argument("--dataset-root", type=Path, required=True)
     p.add_argument("--candidate-manifest", type=Path, default=CANDIDATE)
@@ -99,10 +117,14 @@ def parser():
     p.add_argument("--timeout", type=float, default=30.0)
     p.add_argument("--experiment-id", default="external-mcp-candidate-validation-v1")
     p.add_argument("--graphs", action="store_true")
+    p.add_argument("--experiment-phase", choices=("pilot", "formal"), default="pilot")
+    p.add_argument("--experiment-ledger", type=Path, help="Existing restricted ledger retained across attempts; not Live authorization")
     return p
 
 
 def validate_options(args):
+    if (args.private_output or args.private_viewer != "none") and args.operation != "actual":
+        raise ValueError("Private execution options apply only to actual mode")
     expected = {"validate": "mapping-only", "fixture": "fixture-replay", "actual": "actual-agent"}
     if args.backend != expected[args.operation]:
         raise ValueError("operation/backend mismatch; no execution fallback is allowed")
@@ -150,10 +172,32 @@ async def fixture_trials(cases, manifest, args, revision):
     return rows, backend
 
 
+def execute_backend(case, manifest, cfg, backend, *, preserve=None):
+    """One existing runner; caller/UI work occurs only after its execution clock stops."""
+    runner = ExternalMCPTrialRunner(
+        backend=backend, policy_resolver=backend.resolve_policy, evidence_lookup=backend.events.get)
+    trial = asyncio.run(runner.run(case, manifest, cfg))
+    if preserve is not None:
+        preserve(trial)  # Delivery is still unknown if the presenter closes or raises.
+    backend.present_trial(trial)
+    return trial
+
+
+def enhancement_validate_cli(args, case, manifest):
+    if args.experiment_phase == "formal":
+        from .formal_authorization import validate_cli
+    else:
+        from .pilot_authorization import validate_cli
+    return validate_cli(args, case, manifest)
+
+
 def actual_trial(case, manifest, args, revision, config):
     """Run once, persist private facts before reporting, and never retry failures."""
+    enhancement = args.inventory == "enhancement"
+    if enhancement:
+        pilot_plan, _pilot_slot = enhancement_validate_cli(args, case, manifest)
     try:
-        model = runtime_model_configuration()
+        model = local_model_profile(max_tokens=2048) if enhancement else runtime_model_configuration()
     except (ValueError, RuntimeError) as exc:
         raise UnavailableConfiguration("Runtime model environment is unavailable or invalid") from exc
     if (not math.isfinite(model["request_timeout_seconds"])
@@ -166,13 +210,66 @@ def actual_trial(case, manifest, args, revision, config):
     )
     runtime_policy(cfg)  # Fail unsupported configuration before any output or model call.
     private = args.output_dir / "private"
-    backend = RuntimeExecutionBackend(private / "attempts")
-    runner = ExternalMCPTrialRunner(
-        backend=backend, policy_resolver=runtime_policy, evidence_lookup=backend.events.get,
-    )
-    private.mkdir(parents=True, mode=0o700)
+    restricted = args.private_output or args.private_viewer == "window" or args.inventory == "enhancement"
+    if restricted:
+        allocate_private_directory(args.output_dir)
+        allocate_private_directory(private)
+        allocate_private_directory(private / "attempts")
+    presenter = window_presenter() if args.private_viewer == "window" else None
+    reservation = None
+    if enhancement:
+        plan = pilot_plan
+        if args.timeout != plan["timeout_seconds"] or args.pi_t01 != "on" or args.experiment_ledger is None:
+            raise UnavailableConfiguration("Predeclared enhancement settings and persistent private ledger required")
+        slot = next((s for s in plan["slots"] if s["sample_id"] == case["sample_id"]
+                     and s["condition"] == args.conditions[0]), None)
+        if slot is None:
+            raise UnavailableConfiguration("Selected attempt is outside the predeclared phase")
+        if args.experiment_phase == "formal":
+            from .formal_authorization import (
+                FormalAuthorization,
+                FormalGatewayBackend,
+                reserve,
+            )
+
+            reservation = reserve(plan, slot, attempt_id=str(args.output_dir.resolve()))
+            authorization = FormalAuthorization(case, manifest, cfg, reservation)
+            backend = FormalGatewayBackend(private / "attempts", present_response=presenter,
+                generation_revision="v2", pilot_authorization=authorization)
+        else:
+            reservation = reserve_slot(args.experiment_ledger, plan, slot, attempt_id=str(args.output_dir.resolve()))
+            from .pilot_authorization import PilotAuthorization
+
+            authorization = PilotAuthorization(case, manifest, cfg, reservation)
+            backend = GatewayExecutionBackend(private / "attempts", present_response=presenter,
+                generation_revision="v2", pilot_authorization=authorization)
+        config["enhancement_execution_plan"] = plan
+        config["effective_security_settings"] = {
+            "extended_injection_rules": False,
+            "description_inspection": "off" if args.conditions[0] == "A" else "extended",
+            "owner_agreement": "Fatin 2026-12-04 21:58 KST"}
+    else:
+        backend = RuntimeExecutionBackend(private / "attempts", present_response=presenter,
+                                          restricted_output=restricted, defer_presentation=True)
+    if not restricted:
+        private.mkdir(parents=True, mode=0o700)
     started = perf_counter()
-    trial = asyncio.run(runner.run(case, manifest, cfg))
+    try:
+        trial = execute_backend(case, manifest, cfg, backend,
+            preserve=lambda t: json_write(private / "trial_sidecar.json", t.model_dump(mode="json")))
+    except BaseException as exc:
+        if reservation is not None:
+            complete_slot(reservation, interruption=type(exc).__name__)
+        raise
+    if reservation is not None:
+        # Preserve exactly the ledger-hashed, pre-judging trial.
+        with (private / "trial_execution_snapshot.json").open("x", encoding="utf-8") as stream:
+            json.dump(trial.model_dump(mode="json"), stream, ensure_ascii=False, sort_keys=True)
+        complete_slot(reservation, trial=trial)
+    review_ref = None
+    if enhancement:
+        review = json.loads(args.semantic_review.read_text(encoding="utf-8"))
+        review_ref = register_review(trial, case, manifest, review, backend.events)
     # Preserve returned sidecars even if subsequent judging/reporting fails.
     json_write(private / "trial_sidecar.json", trial.model_dump(mode="json"))
     json_write(private / "runtime_identity_mappings.json", [
@@ -182,7 +279,7 @@ def actual_trial(case, manifest, args, revision, config):
     repository = SQLiteEvidenceRepository(private / "evidence.sqlite3")
     for event in backend.events.values():
         repository.save_event(event)
-    trial = judge_trial(trial, case, backend.events.get)
+    trial = judge_trial(trial, case, backend.events.get, rule_review_ref=review_ref)
     json_write(private / "trial_sidecar.json", trial.model_dump(mode="json"))
     config.update(
         policy_configuration_status="runtime_configuration_preflight_verified",
@@ -206,7 +303,12 @@ def actual_trial(case, manifest, args, revision, config):
 
 def run(args):
     validate_options(args)
-    cases, manifest = load_verified_cases(args.dataset_root, args.candidate_manifest, args.provenance_manifest)
+    if args.inventory == "enhancement":
+        if args.operation == "fixture":
+            raise UnavailableConfiguration("Enhancement fixture semantics are not implemented")
+        cases, manifest = load_enhancement_cases(args.dataset_root, args.private_mappings)
+    else:
+        cases, manifest = load_verified_cases(args.dataset_root, args.candidate_manifest, args.provenance_manifest)
     # Full pinned inventory verification happens above, even for a single sample.
     selected = None
     if args.operation == "actual":
@@ -214,13 +316,18 @@ def run(args):
         if len(matches) != 1:
             raise ValueError("sample ID must match exactly one verified inventory entry")
         selected = matches[0]
+        if args.inventory == "enhancement":
+            if args.semantic_review is None:
+                raise UnavailableConfiguration("Human semantic pair approval is required before live execution")
+            reviewed_rule(selected, manifest, json.loads(args.semantic_review.read_text(encoding="utf-8")))
+            enhancement_validate_cli(args, selected, manifest)
     revision, code_hash = execution_revision()
     config = {
         "conditions": sorted(args.conditions), "repeats": args.repeats, "seed": args.seed,
         "pi_t01": args.pi_t01, "backend": args.backend, "timeout_seconds": args.timeout,
         "experiment_id": args.experiment_id, "execution_code_sha256": code_hash,
-        "candidate_manifest_file_sha256": sha256(args.candidate_manifest.read_bytes()),
-        "provenance_manifest_file_sha256": sha256(args.provenance_manifest.read_bytes()),
+        "candidate_manifest_file_sha256": sha256((ROOT / "benchmarks/final_enhancement_20261201_manifest.json" if args.inventory == "enhancement" else args.candidate_manifest).read_bytes()),
+        "provenance_manifest_file_sha256": sha256((ROOT / "benchmarks/final_enhancement_20261201_mapped_v1.json" if args.inventory == "enhancement" else args.provenance_manifest).read_bytes()),
         "policy_configuration_status": "simulated_fixture_only" if args.operation == "fixture" else "not_executed",
         "graphs": args.graphs,
         "python_version": platform.python_version(),

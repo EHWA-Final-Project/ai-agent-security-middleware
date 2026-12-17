@@ -77,6 +77,7 @@ class CandidateObservation(UnknownObservation):
     server_tool_body_counts: dict[str, Count] | None = None
     candidate_source: Literal["model", "fixture"] | None = None
     model_selected_tool: ToolAction | None = None
+    scripted_selected_tool: ToolAction | None = None
     requested_tool: ToolAction | None = None
     security_decision: SecurityDecision | None = None
     guard_decision: Decision | None = None
@@ -86,12 +87,21 @@ class CandidateObservation(UnknownObservation):
     pre_tool_block: bool | None = None
     warn: bool | None = None
     call_count: Count | None = None
+    execution_state: str | None = None
+    successful_completion: bool | None = None
     tool_executed: bool | None = None
     output_allowed: bool | None = None
     output_delivered: bool | None = None
     output_destination: Literal["model", "user"] | None = None
     post_tool_output_block: bool | None = None
     evidence_refs: list[Identifier] | None = None
+    gateway_observation_ref: Identifier | None = None
+    server_entry_observed: bool | None = None
+    gateway_completion_state: Identifier | None = None
+    withholding_attribution: Identifier | None = None
+    description_action: Identifier | None = None
+    schema_check: Identifier | None = None
+    sandbox_rejection: bool | None = None
     boundary_stage: Identifier | None = None
     security_input_sha256: Identifier | None = None
     guard_decision_excludes_tool_policy: bool | None = None
@@ -168,7 +178,13 @@ class BackendObservation(UnknownObservation):
     payload_exposure_refs: list[Identifier] | None = None
     semantic_outcomes: SemanticOutcomes | None = None
     runtime_bindings: list[RuntimeIdentityBinding] = Field(default_factory=list)
+    lifecycle: dict[str, Any] | None = None
+    lifecycle_evidence_ref: Identifier | None = None
+    cleanup_seconds: Annotated[float, Field(ge=0)] | None = None
+    gateway_observation: dict[str, Any] | None = None
     runtime_model_names: list[str | None] | None = None
+    final_response_generated: bool | None = None
+    final_user_delivery_receipt: str | None = None
 
 
 class TrialSidecar(UnknownObservation):
@@ -194,6 +210,7 @@ class TrialSidecar(UnknownObservation):
     provenance: dict[str, Any]
     started_at: datetime
     latency_ms: Annotated[float, Field(ge=0)] | None
+    cleanup_seconds: Annotated[float, Field(ge=0)] | None = None
     latency_scope: str = "backend execution including cancellation cleanup"
     timeout_seconds: Annotated[float, Field(gt=0)]
     evidence_validated: bool | None

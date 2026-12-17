@@ -22,3 +22,10 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["src", "shared"]
 testpaths = ["tests"]
+
+[tool.ruff]
+# Keep JSON contract examples in schemas/ from changing Python import classification.
+src = ['src']
+
+[tool.ruff.lint.isort]
+known-first-party = ['tests', 'scripts', 'demo', 'examples']

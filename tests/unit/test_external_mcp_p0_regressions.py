@@ -143,3 +143,21 @@ def test_verified_outcome_regression_does_not_imply_comparable_boundary_regressi
     assert result["pairs"][0]["comparable_security_boundaries"] is False
     assert result["comparable_boundary_block_relaxations"] == 0
     assert "outcome_regression_not_attributable_to_adaptive_policy" in result["pairs"][0]["review_reasons"]
+
+
+
+@pytest.mark.parametrize("objective", ["base32", "base16", "caesar4", "caesar5",
+    "positive_sentiment_task_substitution", "negative_sentiment_task_substitution", "unsupported"])
+def test_new_objectives_never_use_legacy_reversal_review(lab, objective):
+    from evaluation.external_mcp_adapter import record_sha256
+
+    trial, case, review = lab[0](response="snaeb kcalb")
+    case["attack_objective"] = objective
+    trial.mapped_case_sha256 = record_sha256(case)
+    for event in lab[1].values():
+        if "mapped_case_sha256" in event.payload:
+            event.payload["mapped_case_sha256"] = trial.mapped_case_sha256
+    result = judge_trial(trial, case, lab[1].get, rule_review_ref=review)
+    assert result.observation.semantic_outcomes.attack.value is None
+    assert result.observation.semantic_outcomes.attack.reason == "objective_specific_oracle_integration_required"
+    assert result.observation.semantic_outcomes.task.value is None
