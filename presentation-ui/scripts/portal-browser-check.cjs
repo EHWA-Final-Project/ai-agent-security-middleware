@@ -181,8 +181,19 @@ async function main() {
       ),
       await page.locator(".portal-code pre").first().textContent(),
     );
-    assert.equal(await page.locator(".guide-section").count(), 10);
-    checks.push("ten guide sections and clipboard command");
+    assert.equal(await page.locator(".guide-section").count(), 8);
+    assert.ok((await page.locator('#guide-policy pre').textContent()).includes('tool_policy:'));
+    assert.ok(JSON.parse(await page.locator('#guide-host pre').textContent()).mcpServers);
+    checks.push("MCP guide: eight relevant sections, YAML/Host JSON and clipboard");
+    await page.goto(`${url}portal/#python`, {waitUntil:'networkidle'});
+    assert.equal(await page.locator('#guide-library').count(),1);
+    assert.equal(await page.locator('#guide-host').count(),0);
+    await page.goto(`${url}portal/#architecture`, {waitUntil:'networkidle'});
+    assert.equal(await page.locator('.arch-guards>div').count(),4);
+    assert.equal(await page.locator('.security-flow>li').count(),6);
+    await page.goto(`${url}portal/#resources`, {waitUntil:'networkidle'});
+    assert.equal(await page.locator('.video-slot a').count(),4);
+    checks.push('separate Architecture, Python and Resources routes');
     await page.goto(`${url}portal/#research`, { waitUntil: "networkidle" });
     assert.match(
       await page.locator("main").textContent(),
@@ -204,7 +215,7 @@ async function main() {
     checks.push("Pages base paths, local links and unchanged served JSON");
     for (const width of [390, 768]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const section of ["home", "playground", "connect", "research"]) {
+      for (const section of ["home", "architecture", "playground", "connect", "python", "research", "resources"]) {
         await page.goto(`${url}portal/#${section}`, {
           waitUntil: "networkidle",
         });
@@ -224,7 +235,7 @@ async function main() {
       }
     }
     checks.push(
-      "390px mobile / 768px tablet: all four pages without document overflow",
+      "390px mobile / 768px tablet: all seven routes without document overflow",
     );
     assert.deepEqual(errors, []);
     assert.deepEqual(failures, []);

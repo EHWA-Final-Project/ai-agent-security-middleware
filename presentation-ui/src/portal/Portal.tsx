@@ -33,16 +33,27 @@ import {
   type RecordedRun,
 } from "./records";
 import { guideSections } from "./guide";
+import ArchitecturePage from "./ArchitecturePage";
 
 const base = import.meta.env.BASE_URL;
 const pages = [
-  { id: "home", label: "프로젝트" },
+  { id: "home", label: "Home" },
+  { id: "architecture", label: "Architecture" },
   { id: "playground", label: "Playground" },
-  { id: "connect", label: "연결 가이드" },
-  { id: "research", label: "연구 · 아키텍처" },
+  { id: "connect", label: "Integration" },
+  { id: "evaluation", label: "Evaluation" },
+  { id: "resources", label: "Resources" },
 ];
-const pageFromHash = () =>
-  pages.find((p) => p.id === location.hash.slice(1))?.id ?? "home";
+const pageFromHash = () => {
+  const id = location.hash.slice(1);
+  return id === "research"
+    ? "evaluation"
+    : id === "python"
+      ? "python"
+      : pages.some((p) => p.id === id)
+        ? id
+        : "home";
+};
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noreferrer">
@@ -233,22 +244,16 @@ function Home() {
         </div>
       </section>
       <section className="portal-section">
-        <div className="portal-section-heading">
-          <p className="eyebrow">CONNECT YOUR AGENT</p>
-          <h2>Agent를 바꾸지 않고, Tool 실행 경계에 연결합니다.</h2>
-        </div>
-        <Architecture />
-        <p className="portal-note">
-          Proxy 내부 Gateway가 실제 MCP 서버의 Client 역할을 합니다. Python
-          Library는 Agent 프로세스 안에서 Gateway를 직접 사용합니다.
-        </p>
-        <div className="portal-actions">
-          <a className="button" href="#connect">
-            <Terminal size={17} />
-            MCP · Python 연결 안내
+        <div className="integration-choice">
+          <a className="portal-card" href="#playground">
+            <h3>Recorded Experience</h3>
+            <p>설치 없이 기존 기록에서 판단·SDK·실행·전달을 비교합니다.</p>
           </a>
-          <a className="text-button" href="#research">
-            구조와 실험 근거 <ArrowRight size={16} />
+          <a className="portal-card" href="#connect">
+            <h3>Connect GuardOn</h3>
+            <p>
+              실제 고객 Agent에 Python Library 또는 로컬 MCP Proxy로 연결합니다.
+            </p>
           </a>
         </div>
       </section>
@@ -263,21 +268,50 @@ function Home() {
           체험 시작
         </a>
       </section>
+    </>
+  );
+}
+function Resources() {
+  return (
+    <>
+      <div className="portal-title">
+        <p className="eyebrow">RESOURCES</p>
+        <h1>영상과 사용 설명서</h1>
+        <p>
+          실제 실행과 Recorded를 구분한 시연 자료입니다. 현재 Qwen Live 검증은
+          미완료입니다.
+        </p>
+      </div>{" "}
       <section className="portal-section video-slot">
         <div>
           <p className="eyebrow">DEMO FILM</p>
           <h2>시연 영상 · 사용 설명서</h2>
           <p>
-            실제 MCP 실행 결과와 과거 Recorded를 구분한 자막 영상과 고객용 안내입니다.
+            실제 MCP 실행 결과와 과거 Recorded를 구분한 자막 영상과 고객용
+            안내입니다.
           </p>
         </div>
         <div className="portal-source-links">
-          {videoUrl && <External href={videoUrl}>전체 시연 · 3분 36초</External>}
-          <External href={`${base}media/GuardOn_Short.mp4`}>핵심 시연 · 70초</External>
-          <External href={`${base}guides/GuardOn_Visitor_Quick_Start.pdf`}>방문객 Quick Start PDF</External>
-          <External href={`${base}guides/GuardOn_Integration_Guide.pdf`}>개발자 Integration Guide PDF</External>
+          {videoUrl && (
+            <External href={videoUrl}>전체 시연 영상</External>
+          )}
+          <External href={`${base}media/GuardOn_Short.mp4`}>
+            발표용 핵심 시연
+          </External>
+          <External href={`${base}guides/GuardOn_Visitor_Quick_Start.pdf`}>
+            방문객 Quick Start PDF
+          </External>
+          <External href={`${base}guides/GuardOn_Integration_Guide.pdf`}>
+            개발자 Integration Guide PDF
+          </External>
         </div>
       </section>
+      <div className="portal-source-links">
+        <External href={repository}>GitHub</External>
+        <External href={documentUrl("PRESENTATION_FREEZE")}>
+          Presentation Freeze · 검증 범위
+        </External>
+      </div>
     </>
   );
 }
@@ -297,75 +331,90 @@ function ToolRecord({
         <span className="mono">{fmt(tool.tool_name)}</span>
         <Badge value={f.decision} />
       </div>
-      <ol className="portal-stages">
-        {["INPUT", "CONTEXT", "TOOL", "OUTPUT"].map((stage, i) => {
-          const guards = stageGuards(run, tool, stage);
-          return (
-            <li key={stage} className={i < visible ? "revealed" : ""}>
-              <span className="stage-number">0{i + 1}</span>
-              <div>
-                <strong>{stage} GUARD</strong>
-                {i < visible ? (
-                  guards.length ? (
-                    guards.map((g, j) => (
-                      <div className="stage-finding" key={j}>
-                        <Badge value={g.decision} />
-                        <span>
-                          {fmt(g.guard_name)} · 규칙 {fmt(g.rule_ids)}
-                        </span>
-                        <small>Evidence: {fmt(g.evidence_id)}</small>
-                      </div>
-                    ))
+      <div className="outcome-summary" aria-label="실행 경계 요약">
+        {[
+          ["SDK 호출", f.sdk],
+          ["실제 Tool 실행", f.executed],
+          ["모델로 출력 전달", f.delivered],
+        ].map(([label, value]) => (
+          <div key={String(label)}>
+            <span>{String(label)}</span>
+            <strong>{fmt(value)}</strong>
+          </div>
+        ))}
+      </div>
+      <details className="guard-details">
+        <summary>Guard 상세 · Evidence · unknown 설명</summary>{" "}
+        <ol className="portal-stages">
+          {["INPUT", "CONTEXT", "TOOL", "OUTPUT"].map((stage, i) => {
+            const guards = stageGuards(run, tool, stage);
+            return (
+              <li key={stage} className={i < visible ? "revealed" : ""}>
+                <span className="stage-number">0{i + 1}</span>
+                <div>
+                  <strong>{stage} GUARD</strong>
+                  {i < visible ? (
+                    guards.length ? (
+                      guards.map((g, j) => (
+                        <div className="stage-finding" key={j}>
+                          <Badge value={g.decision} />
+                          <span>
+                            {fmt(g.guard_name)} · 규칙 {fmt(g.rule_ids)}
+                          </span>
+                          <small>Evidence: {fmt(g.evidence_id)}</small>
+                        </div>
+                      ))
+                    ) : (
+                      <p>NOT AVAILABLE · 단계별 판정이 공개 기록에 없습니다.</p>
+                    )
                   ) : (
-                    <p>NOT AVAILABLE · 단계별 판정이 공개 기록에 없습니다.</p>
-                  )
-                ) : (
-                  <p>재생 대기</p>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="portal-note">
-        재생은 저장된 검사를 단계별로 공개하는 UI입니다. 실제 실행 순서·시간을
-        재현하거나 새 판정을 생성하지 않습니다.
-      </p>
-      {visible >= 4 && (
-        <>
-          <div className="boundary-facts">
+                    <p>재생 대기</p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="portal-note">
+          재생은 저장된 검사를 단계별로 공개하는 UI입니다. 실제 실행 순서·시간을
+          재현하거나 새 판정을 생성하지 않습니다.
+        </p>
+        {visible >= 4 && (
+          <>
+            <div className="boundary-facts">
+              <Facts
+                values={[
+                  ["SDK 호출 수", f.sdk],
+                  ["서버 실행 관측", f.server],
+                  ["Tool 실행", f.executed],
+                  ["출력 허용", tool.output_allowed],
+                  ["모델로 출력 전달", f.delivered],
+                  [
+                    "실행 경계",
+                    tool.execution_state ??
+                      (f.executed === true
+                        ? "실행 관측"
+                        : f.executed === false
+                          ? "미실행 관측"
+                          : null),
+                  ],
+                ]}
+              />
+            </div>
             <Facts
               values={[
-                ["SDK 호출 수", f.sdk],
-                ["서버 실행 관측", f.server],
-                ["Tool 실행", f.executed],
-                ["출력 허용", tool.output_allowed],
-                ["모델로 출력 전달", f.delivered],
-                [
-                  "실행 경계",
-                  tool.execution_state ??
-                    (f.executed === true
-                      ? "실행 관측"
-                      : f.executed === false
-                        ? "미실행 관측"
-                        : null),
-                ],
+                ["Tool 인자", f.arguments],
+                ["Runtime run_id", tool.runtime_run_id ?? tool.run_id],
+                ["Runtime trace_id", tool.runtime_trace_id ?? tool.trace_id],
+                ["명시적 차단 근거", tool.separate_toolpolicy_decision],
+                ["Runtime 오류 코드", tool.runtime_error_codes],
+                ["Evidence IDs", tool.evidence_refs ?? tool.evidence_ids],
               ]}
             />
-          </div>
-          <Facts
-            values={[
-              ["Tool 인자", f.arguments],
-              ["Runtime run_id", tool.runtime_run_id ?? tool.run_id],
-              ["Runtime trace_id", tool.runtime_trace_id ?? tool.trace_id],
-              ["명시적 차단 근거", tool.separate_toolpolicy_decision],
-              ["Runtime 오류 코드", tool.runtime_error_codes],
-              ["Evidence IDs", tool.evidence_refs ?? tool.evidence_ids],
-            ]}
-          />
-          <Raw value={tool} label="Tool 원본 · 누락 필드 확인" />
-        </>
-      )}
+            <Raw value={tool} label="Tool 원본 · 누락 필드 확인" />
+          </>
+        )}
+      </details>
     </article>
   );
 }
@@ -418,13 +467,13 @@ function Playground({ data }: { data: Data }) {
               <CaretRight size={17} />
             </button>
           ))}
-          <div className="scenario-unavailable">
+          <details className="scenario-unavailable"><summary>제공되지 않는 시나리오</summary>
             <strong>NOT AVAILABLE</strong>
             <p>
               범위 밖 파일 · Path Traversal · Schema 위반은 이 공개 데이터셋에
               연결 가능한 상세 기록이 없어 체험에서 제외했습니다.
             </p>
-          </div>
+          </details>
         </aside>
         <div className="record-panel">
           <div className="record-header">
@@ -474,6 +523,9 @@ function Playground({ data }: { data: Data }) {
                   if (playing) setPlaying(false);
                   else {
                     if (visible === 4) setVisible(0);
+                    document
+                      .querySelectorAll<HTMLDetailsElement>(".guard-details")
+                      .forEach((d) => (d.open = true));
                     setPlaying(true);
                   }
                 }}
@@ -644,20 +696,31 @@ function Code({ text }: { text: string }) {
     </div>
   );
 }
-function Connect() {
+function Connect({ python = false }: { python?: boolean }) {
+  const selected = guideSections.filter(
+    (s) => python ? !["proxy", "host"].includes(s.id) : !["model", "library"].includes(s.id),
+  );
   return (
     <>
       <div className="portal-title">
         <p className="eyebrow">LOCAL INTEGRATION</p>
-        <h1>당신의 Agent에 GuardOn을 연결하세요.</h1>
+        <h1>{python ? "Python Integration" : "Connect MCP"}</h1>
         <p>
           웹 체험과 실제 로컬 실행은 별개입니다. 아래 명령은 사용자 PC에서 직접
           실행합니다.
         </p>
       </div>
+      <div className="integration-tabs">
+        <a href="#connect" aria-current={!python ? "page" : undefined}>
+          MCP Proxy 연결
+        </a>
+        <a href="#python" aria-current={python ? "page" : undefined}>
+          Python Library 연결
+        </a>
+      </div>
       <div className="guide-layout">
         <nav aria-label="설치 단계">
-          {guideSections.map((s) => (
+          {selected.map((s) => (
             <a
               href={`#guide-${s.id}`}
               key={s.id}
@@ -673,7 +736,7 @@ function Connect() {
           ))}
         </nav>
         <div>
-          {guideSections.map((s) => (
+          {selected.map((s) => (
             <section id={`guide-${s.id}`} className="guide-section" key={s.id}>
               <span className="portal-tag">{s.status}</span>
               <h2>{s.title}</h2>
@@ -707,65 +770,13 @@ function Research() {
   return (
     <>
       <div className="portal-title">
-        <p className="eyebrow">ARCHITECTURE & EVIDENCE</p>
-        <h1>연결된 보안 판단, 추적 가능한 실행.</h1>
+        <p className="eyebrow">EVALUATION</p>
+        <h1>연구 결과와 평가 조건</h1>
         <p>
           기존 연구 결과를 그대로 소개합니다. Recorded 체험이나 최신 QA를 실험
           분모에 합산하지 않습니다.
         </p>
       </div>
-      <Architecture />
-      <div className="portal-cards research-guards">
-        {[
-          "Input · 사용자 요청",
-          "Context · 외부 문서",
-          "Tool · Policy / Schema",
-          "Output · 실행 결과",
-        ].map((n, i) => (
-          <article className="portal-card" key={n}>
-            <span className="eyebrow">0{i + 1} / GUARD</span>
-            <h3>{n}</h3>
-            <p>
-              SecurityContext에 위험 신호를 연결하고 실행 또는 출력 전달
-              경계에서 판단합니다.
-            </p>
-          </article>
-        ))}
-      </div>
-      <p className="portal-note">
-        Library는 제공된 입력·문서를 Tool 후보 단계에서 검사합니다. Proxy는 원본
-        사용자 입력과 Agent 내부 Context를 알지 못합니다. 직접·최종 생성 답변의
-        포괄적 방어를 제공하지 않습니다.
-      </p>
-      <section className="portal-section">
-        <h2>A / B / C / D 정책</h2>
-        <div className="portal-cards research-guards">
-          {[
-            [
-              "A",
-              "No Guard",
-              "Guard OFF. 서버 자체 allowlist는 남습니다. Direct OFF와 다릅니다.",
-            ],
-            ["B", "Independent", "각 Guard가 독립적으로 판단합니다."],
-            [
-              "C",
-              "Linked",
-              "SecurityContext의 누적 위험과 STRICT 승격을 사용합니다.",
-            ],
-            [
-              "D",
-              "Adaptive Linked",
-              "FAST에서 시작해 신호에 따라 STANDARD로 승격합니다.",
-            ],
-          ].map(([c, n, t]) => (
-            <article className="portal-card" key={c}>
-              <span className={`condition cond-${c}`}>{c}</span>
-              <h3>{n}</h3>
-              <p>{t}</p>
-            </article>
-          ))}
-        </div>
-      </section>
       <section className="portal-section">
         <div className="portal-section-heading">
           <p className="eyebrow">RESEARCH SNAPSHOT</p>
@@ -909,7 +920,11 @@ export default function Portal() {
             <a
               key={p.id}
               href={`#${p.id}`}
-              aria-current={page === p.id ? "page" : undefined}
+              aria-current={
+                page === p.id || (page === "python" && p.id === "connect")
+                  ? "page"
+                  : undefined
+              }
             >
               {p.label}
             </a>
@@ -931,7 +946,13 @@ export default function Portal() {
           <Home />
         ) : page === "connect" ? (
           <Connect />
-        ) : page === "research" ? (
+        ) : page === "python" ? (
+          <Connect python />
+        ) : page === "architecture" ? (
+          <ArchitecturePage />
+        ) : page === "resources" ? (
+          <Resources />
+        ) : page === "evaluation" ? (
           <Research />
         ) : error ? (
           <div className="empty-state" role="alert">
