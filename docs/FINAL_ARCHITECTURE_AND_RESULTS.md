@@ -1,3 +1,5 @@
+> **과거 단계 기록** — 아래 내용과 결과는 작성 당시 기준입니다. 현재 안내는 [문서 목차](README.md)와 [프로젝트 README](../README.md)를 확인하세요.
+
 > 2026-12-17 통합 RC와 현재 검증 상태: [최종 인수인계](final-release/README.md). 주된 실증 범위는 Prompt Injection 및 Agent 실행 경계 보호이며 포괄적 Jailbreak·최종 생성 답변 방어는 미입증입니다. 기존 수치는 원래 실험 시점의 기록으로 보존합니다.
 
 # GuardOn 최종 구조와 결과

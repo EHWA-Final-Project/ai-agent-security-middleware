@@ -1,3 +1,5 @@
+> **과거 단계 기록** — 아래 내용과 결과는 작성 당시 기준입니다. 현재 안내는 [문서 목차](README.md)와 [프로젝트 README](../README.md)를 확인하세요.
+
 # GuardOn React Security Research Platform
 
 ## Skill audit와 적용 원칙 (구현 전)

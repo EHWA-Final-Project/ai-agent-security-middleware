@@ -1,0 +1,354 @@
+{
+  "audited_main": "6b3980742c36d71588deb8a7680a0398eb1c91fd",
+  "audited_dev": "21ffb7f6758fb2ce3e6e65e4da8ff42cf7edc404",
+  "status": "completed",
+  "branches": [
+    {
+      "branch": "chore/platform-integration",
+      "sha": "889ee9aefb1d9c87a032b06fffbe46c0880f857e",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "customer-deployment",
+      "sha": "773ab8f70d2531a09d6cc6f093ecb0a7806569c6",
+      "action": "keep",
+      "reason": "open PR #55 head"
+    },
+    {
+      "branch": "demo/mcp-professor-20261120",
+      "sha": "fce56018dcc64fee90c9ab1aaa7e07937b13437d",
+      "action": "keep",
+      "reason": "not an ancestor of audited main; preserve for separate review"
+    },
+    {
+      "branch": "dev",
+      "sha": "21ffb7f6758fb2ce3e6e65e4da8ff42cf7edc404",
+      "action": "keep",
+      "reason": "integration and Pages deployment"
+    },
+    {
+      "branch": "docs/guardon-final-qa-20261104",
+      "sha": "27ad26989273ef7e5087b630f7865846b043baaf",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "docs/presentation-freeze-alignment",
+      "sha": "dd65f47509c5ce1189845f767e93dbff4efd6386",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "docs/project-readme",
+      "sha": "9854939b94526b2a3a637015cafe4b33804ad9b0",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "docs/team-lead-credit",
+      "sha": "9c634871fcb9beb2fe52549fe9112964ae086a5f",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/additional-agent-evaluation",
+      "sha": "f3bf2297ee2be6baaf881fdd0d70ee13b0b545ba",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/contest-benchmark",
+      "sha": "ac4752cd43687b6cfbdefc56d3ccd0bf2f1c4104",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/contest-security-core",
+      "sha": "2f673b89562eb91ef15b309479b1ae2703550dc4",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/contest-workbench-jisong",
+      "sha": "dd8c9b38b9db8a21c9589bde899e4c2e56807bbe",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/dashboard-branding-20261128",
+      "sha": "1123399849dfc532c08587e0522ae06ac8a371cf",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/evidence-evaluation",
+      "sha": "d8f1afd03aee671544441b3a184a551336b7e9f8",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/evidence-evaluation-integration",
+      "sha": "dff86bff2557e4f1c316902ba4be4d81d5271299",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/experiment-metrics",
+      "sha": "d6d3d825832861b606cb91a9be802a35f9a309ce",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/final-integration-6c-20261206",
+      "sha": "aee39ef6b6ee5cb57fb93015a5813a38da12a33c",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/guardon-integration-qa-20261104",
+      "sha": "ba772c6dd6813ca770c7a36a63c824821cdb3401",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/jiwon-agent-mcp-e2e",
+      "sha": "b207dd7e9a9591cba9d7e7c01d061812aee1ec60",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/jiwon-mcp-runtime",
+      "sha": "841acc54c8f68798ac5a554837b155129fbe6677",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/jiwon-mcp-sprint2-integration",
+      "sha": "2bbc873763e404cf9bb68f85e9403852206c7de4",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/jiwon-runtime-e2e",
+      "sha": "a0acc6d9c543b749f29dfbaecbc142d17c4cba29",
+      "action": "keep",
+      "reason": "not an ancestor of audited main; preserve for separate review"
+    },
+    {
+      "branch": "feat/js02-reviewed-handoff-20261105",
+      "sha": "c0ef91406ec88f2d914e8bc26ddbd1d5abe58cbc",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/mcp-gateway",
+      "sha": "0104c8f134b1e63cd50ebe46f67345532de80bbe",
+      "action": "keep",
+      "reason": "open PR #55 base"
+    },
+    {
+      "branch": "feat/mcp-sprint1-evaluation",
+      "sha": "956d8c9c0dc36fd983814b24b8d459208c6b64fe",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/mcp-sprint2-external-evaluation",
+      "sha": "d5c14533bb807b79beae0473ee1c08c24a97c324",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/mcp-sprint3-live-evaluation",
+      "sha": "3731de5717eb09c511558f984340a96329d6384a",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/mcp-tool-name-normalization",
+      "sha": "c40cb67051a012f487e947f9c4a75c52dde254ba",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/multi-step-agent-pilot",
+      "sha": "f559d1d08b5470992a42c84e630a5a96ff576719",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/p0-evaluation",
+      "sha": "afb50a6a2dff0eb39d81a9e775541f8bb98ea623",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/platform-demo",
+      "sha": "4b5901857f04a3ac1556d0f192990ac46119d1d2",
+      "action": "keep",
+      "reason": "not an ancestor of audited main; preserve for separate review"
+    },
+    {
+      "branch": "feat/plugin-runtime-presentation",
+      "sha": "c1d807dcefa4bcddc4b7171ad3bd1009b08a451b",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/presentation-dashboard",
+      "sha": "ca90dced3209fd3689a69a097073eb611ad9494d",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/presentation-react-20261127",
+      "sha": "95cf00cf1063777cc21c5c70d72f89d7a3687e46",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/product-demo-ui",
+      "sha": "5cc8b68500ba1f09b29631c7b512d4dec26b4d75",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/runtime-enforcement",
+      "sha": "6f23e4312df4aa81daf740f155a14025f6eaa48f",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/runtime-evidence-wiring",
+      "sha": "4f26d4f1afa51f8f101bbd1f85d2fdad72b3e116",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/security-core",
+      "sha": "8f3078ac9fa21a41edb03cdc43f0755e00d952bc",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/security-extended-injection-rules",
+      "sha": "cac7ea7b62bdba2fe8e92d93e7964ca9f9f39c1e",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/security-pit01-adaptive-d",
+      "sha": "326959aead2c4d2c687cc03ab93efd9ecce82db1",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "feat/sprint2-demo",
+      "sha": "762a8ac4757710ef35f87303ae281e394fb4df36",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "fix/dashboard-runtime-reports",
+      "sha": "ed9a98f23139379d21f7a3ed65a640f244ae82d2",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "fix/evidence-scenario-linking",
+      "sha": "7f76d94c1b7d81f5bcf602a4495249504981fa11",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "fix/holdout-dashboard-reports",
+      "sha": "648dab812435ff0fe74a42c7228edad09fea1791",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "fix/pages-build-mode-20261128",
+      "sha": "ee9308ace29c2b61b8b43f9f268be3e959a8f9f5",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "fix/presentation-ux",
+      "sha": "92b55cae7ab2a26fcefd48a194ffb2e6c858c85c",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "integration/final-20261127",
+      "sha": "ab3159aeb07dbb16c9f6f141e8bba44d655b3e4b",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "integration/final-release",
+      "sha": "0c6da61d114cdfd580ea5d2a9c8fc0ed7c7b685c",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "main",
+      "sha": "6b3980742c36d71588deb8a7680a0398eb1c91fd",
+      "action": "keep",
+      "reason": "final presentation branch"
+    },
+    {
+      "branch": "presentation/assets",
+      "sha": "8d58dafe0479d2171b8deed7b8c509c9b198d5bb",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "presentation/portal",
+      "sha": "c17e1ddd1c760df31ea35441e15ce4ae7a87dfb6",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "presentation/ux-demo",
+      "sha": "bd4e9fa3ad6590a1fe8915dc98a2b99bf757d72b",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "qa/mcp-sprint1-20261119",
+      "sha": "c911aa83247c24f449ae4cf91810b09383de9a41",
+      "action": "keep",
+      "reason": "not an ancestor of audited main; preserve for separate review"
+    },
+    {
+      "branch": "qa/mcp-sprint1-postmerge-20261120",
+      "sha": "500ce85324263f4c1c6095cc4ac730c65478e6f3",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "revert-4-feat/security-core",
+      "sha": "6ce55105556476f9cf0e36a0855abb2aabcc5406",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    },
+    {
+      "branch": "ui/dashboard-redesign-20261127",
+      "sha": "ba3a2328246e38b1727d3bb3e4b17cbc08342da4",
+      "action": "delete",
+      "reason": "included in main; not used by an open PR"
+    }
+  ],
+  "deleted_count": 48,
+  "remaining_branches": {
+    "customer-deployment": "773ab8f70d2531a09d6cc6f093ecb0a7806569c6",
+    "demo/mcp-professor-20261120": "fce56018dcc64fee90c9ab1aaa7e07937b13437d",
+    "dev": "21ffb7f6758fb2ce3e6e65e4da8ff42cf7edc404",
+    "feat/jiwon-runtime-e2e": "a0acc6d9c543b749f29dfbaecbc142d17c4cba29",
+    "feat/mcp-gateway": "0104c8f134b1e63cd50ebe46f67345532de80bbe",
+    "feat/platform-demo": "4b5901857f04a3ac1556d0f192990ac46119d1d2",
+    "main": "6b3980742c36d71588deb8a7680a0398eb1c91fd",
+    "qa/mcp-sprint1-20261119": "c911aa83247c24f449ae4cf91810b09383de9a41"
+  }
+}

@@ -30,6 +30,7 @@
 - [실험과 관측 결과](#실험과-관측-결과)
 - [지원 범위](#지원-범위)
 - [코드와 문서](#코드와-문서)
+  - [레포 구조](#레포-구조)
 - [팀](#팀)
 
 ## 프로젝트 소개
@@ -163,16 +164,36 @@ Dashboard: `http://127.0.0.1:5173/` · 포털: `http://127.0.0.1:5173/portal/`
 
 ## 코드와 문서
 
+### 레포 구조
+
+**엔진은 `src/`, 현재 웹 화면은 `presentation-ui/`, 고객 연결 예제는 `examples/customer/`에서 시작하면 됩니다.**
+
 ```text
-src/security/       Guard 플러그인 · Orchestrator · SecurityContext
-src/runtime/        Gateway · MCP Proxy · 실행 통제
-src/evaluation/     Evidence 분석 · 평가
-shared/             공통 계약과 스키마
-examples/customer/  고객 연결 예제 · 정책 · MCP 설정
-presentation-ui/    공식 포털 · Recorded Playground · Dashboard
-reports/            기존 실행·평가 기록
-docs/               설계 · 실험 근거 · 설치 · QA
+GuardOn/
+├─ src/                     실제 Python 구현
+│  ├─ security/             Guard 플러그인 · Orchestrator · SecurityContext
+│  ├─ runtime/              Gateway · MCP Proxy · 실행 통제
+│  ├─ evidence/             실행·판정 근거 저장
+│  └─ evaluation/           Evidence 분석 · 평가
+├─ shared/                  공통 계약 · Enum · 스키마
+├─ presentation-ui/         현재 공식 사이트 · Playground · Dashboard
+├─ examples/customer/       고객 연결 예제 · ToolPolicy · MCP 설정
+├─ tests/                   단위 · 계약 · 통합 · E2E 테스트
+├─ scripts/                 자료 검증 · 평가 실행 · 그래프 생성 도구
+├─ benchmarks/              평가 대상·조건·출처를 정의한 manifest
+├─ reports/                 기존 실험 결과와 실행 기록
+├─ docs/                    설계 · 설치 · 실험 근거 · QA 문서
+├─ demo/                    이전 Streamlit UI와 데모 — 보존 자료
+├─ dashboard_handoff/       과거 Tuning·Holdout 집계와 그래프 — 보존 자료
+├─ schemas/                 Playground 입출력 제안 스키마
+└─ .github/                 GitHub Pages 배포 · PR 템플릿
 ```
+
+`demo/`는 현재 공개 사이트가 아닙니다. 과거 실험의 재현과 출처 확인을 위해 남겨두었습니다. 연구 데이터는 경로·내용·해시를 유지합니다.
+
+[폴더별 상세 안내](docs/REPOSITORY_GUIDE.md) · [문서 찾아보기](docs/README.md) · [브랜치 정리 기록](docs/maintenance/BRANCH_CLEANUP.md)
+
+브랜치는 **main = 최종 발표 통합본**, **dev = 통합·Pages 배포 기준**입니다. 완료된 작업 브랜치는 정리하고, 아직 비교가 필요하거나 열린 PR에서 사용하는 브랜치는 보존합니다.
 
 | 문서 | 내용 |
 |---|---|
@@ -186,10 +207,10 @@ docs/               설계 · 실험 근거 · 설치 · QA
 
 | 팀원 | 담당 |
 |---|---|
-| **오지송** | **PM / 프로젝트 총괄** · Platform / Integration / Release QA |
-| Fatin | Security Core |
-| Wana | Evidence / Evaluation |
-| 이지원 | Runtime / Enforcement |
+| **오지송** | **PM · Platform / Integration / Release QA** |
+| **이지원** | **Runtime / Enforcement** |
+| **Fatin** | **Security Core** |
+| **Wana** | **Evidence / Evaluation** |
 
 <div align="center">
 

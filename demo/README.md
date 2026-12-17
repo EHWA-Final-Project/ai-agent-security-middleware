@@ -1,3 +1,5 @@
+> **이전 Streamlit 데모** — 현재 공개 사이트·Playground·Dashboard는 [presentation-ui](../presentation-ui/README.md)입니다. 아래는 과거 데모의 실행 기록이며, 현재 설치는 [프로젝트 README](../README.md)를 따르세요.
+
 # Runtime Security Demo
 
 준비된 시나리오를 실제 Runtime → Security Core → Enforcement → SQLite Evidence 흐름으로 실행하고, Streamlit에서 결과를 조회합니다.
