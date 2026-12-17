@@ -28,3 +28,5 @@
 모든 항목을 완료로 일괄 처리하지 않는다. 구현·문서·집계 검수·새 실행·독립 사용자 검증은 별도 상태다. 정확한 최종 회귀 수치는 QA 보고서의 한 실행을 사용하며 팀원 과거 수치와 합산하지 않는다.
 
 후속 근거: FINAL_QA_REPORT의 final-check 기록, INTERNAL_USER_ACCEPTANCE_REPORT의19단계, FINAL_DEMO_QUICK_START의장면 표. COMPLETE는 해당 문서·집계·구현 범위만 뜻한다. 12/4-4·8·12는 새 Host7호출과6개 run/trace 및 서버 counter로 보강했다. 12/4-9는 Host 전송 확인, 실제 모델 OFF/A/C는 NOT VERIFIED다. 12/4-6의 강화 ACL/lifecycle 역시 NOT VERIFIED이며 기존 PARTIAL을 유지한다.
+
+최신 전체 회귀 업데이트: `8dbceacad661dbf463c0f762a3a50e66d0482ac6`에서1975 passed/5 skipped/실패0. 기존 ACL·symlink 차단 및 강화 Gateway lifecycle 회귀 미검증은 해소됐다. 피드백12/4-6·12의 해당 자동 회귀 근거는 확인 완료이며 실제 모델 Live·사용자 수용은 계속 PARTIAL이다. FINAL_QA_REPORT 최신 결과 참조.

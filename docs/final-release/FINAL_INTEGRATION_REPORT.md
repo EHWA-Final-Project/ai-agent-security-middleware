@@ -27,3 +27,5 @@ Repository: https://github.com/EHWA-Final-Project/ai-agent-security-middleware
 ## 후속 최종 검수
 
 시작 시 로컬17b122c 및 원격 동일 SHA, 깨끗한 작업 트리, PR57 open/draft/unmerged/mergeable=true를 확인했다. origin/dev는 dad34f3 그대로다. 기존 통합·모델 설치·UI 빌드를 반복하지 않았다. 후속 변경은 final-release 문서와 일반 사용자 QA 스크립트이며 보안 정책·제품 코드·DTO·실험 원본은 변경하지 않았다. clean checkout cf1795f의 실행 코드가 시작 HEAD와 일치한다. 문서 커밋 SHA와 code_revision을 분리해 기록한다.
+
+최신 전체 회귀 업데이트: `8dbceacad661dbf463c0f762a3a50e66d0482ac6`에서1975 passed/5 skipped/실패0. 기존 ACL·symlink 차단 및 강화 Gateway lifecycle 회귀 미검증은 해소됐다. 피드백12/4-6·12의 해당 자동 회귀 근거는 확인 완료이며 실제 모델 Live·사용자 수용은 계속 PARTIAL이다. FINAL_QA_REPORT 최신 결과 참조.
