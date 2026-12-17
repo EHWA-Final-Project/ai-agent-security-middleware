@@ -1,3 +1,5 @@
+> **엔진 통합·QA 종료 당시 기록** — 아래 승인 대기 표현과 테스트 결과는 당시 기준입니다. 이후 Presentation Freeze 승인, 포털 공개와 main 통합이 완료됐습니다. 현재 안내는 [프로젝트 README](../../README.md), 문서 구분은 [문서 목차](../README.md)를 확인하세요. Strict Final Release NO-GO는 유지합니다.
+
 # GuardOn 최종 개발·QA 인수인계
 
 **개발·QA 종료. Presentation Freeze: 승인 가능한 후보. Strict Final Release: NO-GO.** 최종 코드 `cc1e60f6ccdcdd5e4c5155ffe634a1aac8230a5c`의 단일 전체 실행은 **1938 passed/59 skipped/실패·오류0**다. 이전 SHA 결과와 합산하지 않는다.

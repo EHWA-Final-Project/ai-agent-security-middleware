@@ -5,7 +5,7 @@ GuardOn은 로컬 stdio MCP 실행 경계 보안 미들웨어다. 저장소 기�
 ## 설치와 환경
 
 ```powershell
-git clone --branch integration/final-release https://github.com/EHWA-Final-Project/ai-agent-security-middleware.git guardon
+git clone --branch main https://github.com/EHWA-Final-Project/ai-agent-security-middleware.git guardon
 cd guardon
 uv sync --locked --group demo --python 3.12
 $py = (Resolve-Path '.venv/Scripts/python.exe').Path

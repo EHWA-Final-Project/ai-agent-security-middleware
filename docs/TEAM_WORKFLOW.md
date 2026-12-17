@@ -1,3 +1,5 @@
+> **현재 브랜치 운영** — main은 최종 발표 통합본, dev는 통합·Pages 배포 기준입니다. 아래 담당자별 추천 브랜치와 이관 순서는 초기 개발 기록입니다. 새 작업은 필요한 경우에만 짧게 브랜치를 만들며, 완료된 과거 브랜치를 재사용하지 않습니다. [정리 기록](maintenance/BRANCH_CLEANUP.md)
+
 # Team Development Workflow
 
 ## Branches
