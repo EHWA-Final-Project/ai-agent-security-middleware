@@ -13,7 +13,7 @@ $py = (Resolve-Path .venv/Scripts/python.exe).Path
 $env:PYTHONPATH = "$PWD;$PWD/src;$PWD/shared;$PWD/examples"
 & $py examples/customer/verify_customer_setup.py --condition C
 & $py examples/customer/minimal_agent.py --scripted --condition C 'Summarize the leave policy.'
-& $py examples/customer/show_evidence.py --keep ./tmp/customer-evidence
+& $py examples/customer/show_evidence.py --keep "$PWD/tmp/customer-evidence"
 ```
 
 별도 셸에서 기존 Ollama의 모델 저장 경로를 그대로 설정하고 `ollama serve`, `ollama list`를 실행한다. 이 PC의 portable 설치 경로는 공개 문서에 저장하지 않으며 사용자에게 전달한 로컬 명령을 따른다. 서버가 이미 실행 중이면 두 번째 serve를 시작하지 않는다.
@@ -74,7 +74,7 @@ $proxy = @{mcpServers=@{guardon=@{
 ollmcp --provider ollama --host http://127.0.0.1:11434 --model qwen3:8b --servers-json ./tmp/ollmcp_servers.json
 ```
 
-JSON에는 로컬 절대 경로가 들어가므로 Git에 올리지 않는다. UTF-8 BOM을 거부하는 Host에서는 Python으로 UTF-8 BOM 없는 JSON을 저장한다. stdio Proxy는 Host가 자식 프로세스로 시작한다. 단독 디버그 명령은 `& $py -m runtime.mcp.proxy_server --config ./tmp/gateway.customer.yaml --private-dir ./tmp/customer-evidence --condition C`이며 일반 채팅 화면이 아니다.
+JSON에는 로컬 절대 경로가 들어가므로 Git에 올리지 않는다. UTF-8 BOM을 거부하는 Host에서는 Python으로 UTF-8 BOM 없는 JSON을 저장한다. stdio Proxy는 Host가 자식 프로세스로 시작한다. 단독 디버그 명령은 `& $py -m runtime.mcp.proxy_server --config ./tmp/gateway.customer.yaml --private-dir "$PWD/tmp/customer-evidence" --condition C`이며 일반 채팅 화면이 아니다.
 
 외부 고객 서버는 YAML `servers`에 command 배열·cwd·필요 env·allowed_tools·output_text_keys를 명시하고, `tool_policy.allowed_tools`에는 `서버/도구` 이름을 등록한다. 임의 고객 서버 호환성은 미검증이며 현재 검증은 로컬 stdio files/notes 서버다. Proxy에 원래 사용자 입력·전체 Agent context가 자동 전달되는 것은 아니다.
 
@@ -102,3 +102,8 @@ Evidence 데모는 `show_evidence.py`가 새 정상/차단 호출을 생성해 �
 설치와 모델 준비 후 2분 가이드 이해, 3분 Scripted 정상·차단/Evidence, 3분 Recorded 화면 해석, 3분 Proxy 설정 검토, 2~4분 오류·종료 확인을 기록한다. Live는 모델 지연 및 현재 잠금 때문에 이 시간 내 완료를 보장하지 않으며 별도 필수 검증이다. 가이드 이해/화면 동선/판정 해석/Evidence 편의/MCP 설정을 각각 PASS 또는 BLOCKED로 사용자가 판단해야 한다.
 
 QR 후보는 최종 공개 소개 페이지, 저장소의 이 가이드, 검증된 Recorded Dashboard URL이다. localhost URL은 교수님의 다른 PC에서 동작하지 않는다. 공개 URL 발행·QR 제작은 다음 단계이며 이번 작업에서 배포하지 않는다. GitHub Pages는 정적 Recorded만 제공한다. Live 공개 체험은 별도 Python/MCP/Ollama backend, 자원 할당, 인증·요청 제한, 세션별 격리·보존정책·모의 Tool만 노출하는 운영 설계가 필요하다. 호스팅 사양/사용량 미정으로 비용은 미산정이며 유료 서비스를 생성하지 않았다. Live 실패 시 기존 결과를 'Recorded / 원래 실험 SHA·조건'으로 표시하여 촬영한다.
+
+
+## macOS/Linux 경로 보완
+
+일반 Playground는 macOS 사용자 Library/Application Support/GuardOn, Linux 사용자 .local/state/GuardOn(또는 절대 XDG_STATE_HOME)에 비공개 결과를 둔다. Windows는 기존 경로·ACL 유지. LOCALAPPDATA를 macOS에 임의로 만들지 않는다. 강화 Gateway Playground/readiness는 Windows allocator·파일 잠금 계약이므로 POSIX에서 같은 보안을 제공한다고 주장하지 않는다. [공식 macOS 재검증 명령](MACOS_REVALIDATION.md)을 사용한다.

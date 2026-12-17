@@ -12,7 +12,7 @@ $py = (Resolve-Path '.venv/Scripts/python.exe').Path
 $env:PYTHONPATH = "$PWD;$PWD/src;$PWD/shared;$PWD/examples"
 & $py examples/customer/verify_customer_setup.py --condition C
 & $py examples/customer/minimal_agent.py --scripted --condition C 'Summarize the leave policy.'
-& $py examples/customer/show_evidence.py --keep ./tmp/customer-evidence
+& $py examples/customer/show_evidence.py --keep "$PWD/tmp/customer-evidence"
 ```
 
 원격 브랜치 게시 여부는 manifest와 통합 PR을 먼저 확인한다. checkout 후 manifest의 code_revision과 소스 일치 여부를 확인한다. 가상환경은 기존 팀원의 것을 복사하지 않는다. lockfile을 갱신하지 않는다. MCP 2.3.0을 사용하는 GuardOn 환경과 MCP 2.1.1을 사용하는 ollmcp 0.35.1 환경은 분리한다.
@@ -48,7 +48,7 @@ $env:LLM_MAX_TOKENS='512'
 
 `examples/customer/ollmcp_servers.json`을 템플릿으로 사용하되 command는 설치한 GuardOn `.venv/Scripts/python.exe` 절대 경로, cwd는 저장소 루트, PYTHONPATH는 `src;shared`의 절대 경로로 지정한다. POSIX 구분자는 `:`다. YAML의 상대 경로는 실행 폴더 기준이다. `customer_docs/handbook/leave_policy.txt`와 `it_guide.txt`는 합성 문서로 준비한다. 자동 예제 생성은 임시 폴더를 사용하므로 그 경로를 영구 고객 설정으로 오인하지 않는다.
 
-프록시를 시작하기 전에 `New-Item -ItemType Directory -Force ./tmp/customer-evidence`로 Evidence 부모 디렉터리를 만든다. `--private-dir`는 존재하는 디렉터리만 허용하며 없으면 시작이 거부된다. 프록시 명령: `python -m runtime.mcp.proxy_server --config examples/customer/gateway.customer.yaml --private-dir ./tmp/customer-evidence --condition C`.
+프록시를 시작하기 전에 `New-Item -ItemType Directory -Force ./tmp/customer-evidence`로 Evidence 부모 디렉터리를 만든다. `--private-dir`는 존재하는 디렉터리만 허용하며 없으면 시작이 거부된다. 프록시 명령: `python -m runtime.mcp.proxy_server --config examples/customer/gateway.customer.yaml --private-dir "$PWD/tmp/customer-evidence" --condition C`.
 
 - `servers.*.allowed_tools`: 등록·모델 노출 목록. `tool_policy.allowed_tools`: 실행 허용 목록. 서로 다르다.
 - `GUARDON_DEMO_ROOT`, `allowed_files`: 테스트 파일 서버의 루트와 실제 파일 허용 목록.
@@ -75,3 +75,8 @@ npm run dev
 ## 최종 검수 보완
 
 이미 설치된 Ollama/Qwen은 재다운로드하지 않는다. 설치 절차는 최초 설치자에게만 적용한다. 이번 PC의 모델 단독 요청은2048 context/16 output/think=false 조건에서59.07초(로딩52.31초)였다. 실제 고객 동선 통과 여부는 QA를 따른다. 복사 가능한 설정 생성·WorkBench·영상 장면은 FINAL_DEMO_QUICK_START.md에 통합했다. Playground는 미완료 lifecycle/lock가 있으면 중단하고 복구 검토가 필요하다.
+
+
+## macOS/Linux 경로 보완
+
+일반 Playground는 macOS 사용자 Library/Application Support/GuardOn, Linux 사용자 .local/state/GuardOn(또는 절대 XDG_STATE_HOME)에 비공개 결과를 둔다. Windows는 기존 경로·ACL 유지. LOCALAPPDATA를 macOS에 임의로 만들지 않는다. 강화 Gateway Playground/readiness는 Windows allocator·파일 잠금 계약이므로 POSIX에서 같은 보안을 제공한다고 주장하지 않는다. [공식 macOS 재검증 명령](MACOS_REVALIDATION.md)을 사용한다.

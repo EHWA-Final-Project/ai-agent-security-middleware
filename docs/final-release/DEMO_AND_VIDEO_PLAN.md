@@ -16,3 +16,6 @@ Live 실행이 실패하면 실패 화면을 남기고 'Recorded: 과거 지정 
 ## 촬영 실행표 연결
 
 각 장면의 입력·명령·화면·관측은 FINAL_DEMO_QUICK_START.md의 표를 따른다. 이번 실제 Host 결과는 명시적 Tool 호출이며 모델 비교 영상으로 표시하지 않는다. 현재 Playground Live는 안전 cleanup 미검증으로 촬영 보류한다. 기존 Recorded의 원래 SHA·조건을 보이고 대체 촬영한다. 외부 제3자 Gate는 내부 수용 Gate로 변경되었다.
+
+
+후속 cross-platform 근거: [Internal Cross-platform Pre-integration QA](CROSS_PLATFORM_QA.md). 지원의 별도 macOS SHA 결과와 공식 수정 SHA의 QA는 연구 실험/사용자 수용 완료와 구분한다. Recorded LF/CRLF 검증 및 취소 cleanup을 수정했으나 macOS 공식 수정본 Live는 NOT VERIFIED다. 기존 연구 수치·분모·그래프는 유지한다.

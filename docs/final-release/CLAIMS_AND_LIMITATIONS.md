@@ -22,3 +22,6 @@ Guard WARN, 최종 BLOCK, 실행 전 SDK=0, 실행 후 원본 미전달, 모델 
 ## 최종 내부 수용 범위
 
 External Independent User Acceptance는 NOT_PERFORMED, 변경된 Internal Acceptance는 BLOCKED다. 자동 clean 설치 및 Host 명시적 요청은 사람의 사용성 평가가 아니다. 모델 단독 응답 성공은 실제 Gateway 고객 시나리오의 성공을 보장하지 않는다. 엄격 ACL 거부 동작 확인과 정상 private lifecycle의 회귀 완료는 구분한다.
+
+
+후속 cross-platform 근거: [Internal Cross-platform Pre-integration QA](CROSS_PLATFORM_QA.md). 지원의 별도 macOS SHA 결과와 공식 수정 SHA의 QA는 연구 실험/사용자 수용 완료와 구분한다. Recorded LF/CRLF 검증 및 취소 cleanup을 수정했으나 macOS 공식 수정본 Live는 NOT VERIFIED다. 기존 연구 수치·분모·그래프는 유지한다.

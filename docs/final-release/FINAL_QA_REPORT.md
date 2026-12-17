@@ -1,5 +1,20 @@
 # 최종 QA 보고
 
+> 최종 종료 지시: 이 문서의 추가 실행·재검증 명령은 향후 재개용이다. 이번 개발/QA에서는 반복하지 않는다. Presentation Freeze는 한계를 공개하는 조건의 승인 후보이며 Strict Final Release NO-GO와 구분한다. 최신 판단은 FINAL_RELEASE_DECISION.md를 따른다.
+
+## 최종 수정 코드의 단일 전체 실행
+
+검증 코드 `cc1e60f6ccdcdd5e4c5155ffe634a1aac8230a5c`: **1938 passed / 0 failed / 0 errors / 59 skipped**, 총1997개, XML846.529초. 관리형 실행 환경의 결과이며 이전 사용자 관리자1975/5 결과와 합산하지 않는다. ACL/심볼릭 링크 전제조건을 충족하는 관리자 PowerShell에서 이 수정 SHA를 다시 확인해야 한다. 현재 추가된 POSIX-only1개까지 포함해 관리자 Windows 예상은1991 passed/6 skipped지만 실제 결과 전에는 확정하지 않는다.
+
+중간 SHA4558f53의 전체 실행은1937 passed/1 failed/59 skipped였다. raw close 재시도 계약 실패를 확인하여 보완했고, 최종 취소·종료 focused11개가 통과했다. 최종 코드는 취소된 stack을 재시도할 수 있도록 보존하고, startup에 한해 실제 MCP scope unwind 이후 남은 cleanup을 마무리한다. 기존 assertion은 유지했다.
+
+clean checkout SHA4558f53에서 customer setup5/5, Scripted Library 정상 반환, 절대 경로 Evidence 정상/차단 run 조회를 확인했다. 상대 --keep 경로는 MCP child cwd가 달라 counter 파일을 찾지 못했으므로 가이드를 절대 경로로 보완했다. 실패 로그를 삭제하지 않았다. GuardPolicy·데이터 원문 변경 없음.
+
+일반 Live Library는 기존 Qwen3:8b/context2048/output128/120초 제한으로 한 번만 재확인했다. 결과와 남은 Live 범위는 CROSS_PLATFORM_QA를 따른다. 강화 Playground의 이전 lifecycle false/lock는 그대로 보존했다. 외부 독립 수용 완료나 macOS 수정본 Live 성공을 주장하지 않는다. 최종 Freeze는 **NO-GO**다.
+
+
+최신 cross-platform 수정은 코드 SHA `cc1e60f6ccdcdd5e4c5155ffe634a1aac8230a5c` 기준이다. [지원 사전 QA 및 공식 수정 보고](CROSS_PLATFORM_QA.md), [macOS 최소 재검증](MACOS_REVALIDATION.md), [재현 스크립트 checksum 변경 근거](REPRODUCTION_SCRIPT_CHECKSUMS.md)를 참조한다. 아래1975/5 Windows 통과는 수정 전 SHA의 이력이며 새 코드의 전체 통과로 승계하지 않는다. 새 전체 실행 결과는 본 문서의 수정 SHA 결과와 manifest를 따른다. Final Freeze는 Live 및 내부 수용 미완료로 NO-GO다.
+
 ## 확정된 최신 전체 회귀 결과
 
 **1975 passed / 5 skipped / 0 failed / 0 errors**, 총1980개. 사용자 관리자 PowerShell의 단일 전체 실행이며 검증 SHA는 `8dbceacad661dbf463c0f762a3a50e66d0482ac6`다. XML1045.239초, 콘솔1045.37초(17분25초), exit0. XML·revision·종료 코드 확인 완료. 이전 실행과 합산하지 않는다.

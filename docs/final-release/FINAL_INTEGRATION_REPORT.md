@@ -1,5 +1,9 @@
 # 최종 통합 보고
 
+> 최종 종료 지시: 이 문서의 추가 실행·재검증 명령은 향후 재개용이다. 이번 개발/QA에서는 반복하지 않는다. Presentation Freeze는 한계를 공개하는 조건의 승인 후보이며 Strict Final Release NO-GO와 구분한다. 최신 판단은 FINAL_RELEASE_DECISION.md를 따른다.
+
+최신 cross-platform 수정은 코드 SHA `cc1e60f6ccdcdd5e4c5155ffe634a1aac8230a5c` 기준이다. [지원 사전 QA 및 공식 수정 보고](CROSS_PLATFORM_QA.md), [macOS 최소 재검증](MACOS_REVALIDATION.md), [재현 스크립트 checksum 변경 근거](REPRODUCTION_SCRIPT_CHECKSUMS.md)를 참조한다. 아래1975/5 Windows 통과는 수정 전 SHA의 이력이며 새 코드의 전체 통과로 승계하지 않는다. 새 전체 실행 결과는 본 문서의 수정 SHA 결과와 manifest를 따른다. Final Freeze는 Live 및 내부 수용 미완료로 NO-GO다.
+
 Repository: https://github.com/EHWA-Final-Project/ai-agent-security-middleware
 
 새 clone에서 `integration/final-release` 생성. 원래 작업 파일 없음. 기준 dev `dad34f3bc10811682b9cc07581c1301217ca6936`, main `0fcef1161624f9c8ded5366d691b21f831c7a894`. 기존 tag `guardon-freeze-20261127`의 참조 `0304c99fbff509624ac49cf8e1550b234a6b718a` 보존. 적용 가능한 AGENTS.md는 저장소 검색에서 발견하지 못했다.

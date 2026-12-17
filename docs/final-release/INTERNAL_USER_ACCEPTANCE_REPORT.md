@@ -1,5 +1,9 @@
 # Internal Clean-environment Reproduction & User Acceptance
 
+> 최종 종료 지시: 이 문서의 추가 실행·재검증 명령은 향후 재개용이다. 이번 개발/QA에서는 반복하지 않는다. Presentation Freeze는 한계를 공개하는 조건의 승인 후보이며 Strict Final Release NO-GO와 구분한다. 최신 판단은 FINAL_RELEASE_DECISION.md를 따른다.
+
+최신 cross-platform 수정은 코드 SHA `cc1e60f6ccdcdd5e4c5155ffe634a1aac8230a5c` 기준이다. [지원 사전 QA 및 공식 수정 보고](CROSS_PLATFORM_QA.md), [macOS 최소 재검증](MACOS_REVALIDATION.md), [재현 스크립트 checksum 변경 근거](REPRODUCTION_SCRIPT_CHECKSUMS.md)를 참조한다. 아래1975/5 Windows 통과는 수정 전 SHA의 이력이며 새 코드의 전체 통과로 승계하지 않는다. 새 전체 실행 결과는 본 문서의 수정 SHA 결과와 manifest를 따른다. Final Freeze는 Live 및 내부 수용 미완료로 NO-GO다.
+
 ## 확정된 최신 전체 회귀 결과
 
 **1975 passed / 5 skipped / 0 failed / 0 errors**, 총1980개. 사용자 관리자 PowerShell의 단일 전체 실행이며 검증 SHA는 `8dbceacad661dbf463c0f762a3a50e66d0482ac6`다. XML1045.239초, 콘솔1045.37초(17분25초), exit0. XML·revision·종료 코드 확인 완료. 이전 실행과 합산하지 않는다.

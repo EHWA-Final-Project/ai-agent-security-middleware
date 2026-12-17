@@ -65,3 +65,6 @@ Proxy DB 15/15 무결성은 원본 인계의 기록이며 이번에 DB를 독립
 ## 발표 표 최종 사용 원칙
 
 이번 Qwen 단독응답, Host7요청, 추가 회귀109건은 제품 QA이며 기존 연구 실험 분모에 포함하지 않는다. 기존246건은 동일 mock intent의 B→C 추가 사전차단, 37.6%는 특정 옵션 Core 지연시간 감소다. 전체 LLM 응답 속도나 일반 실제 공격 성공률로 표기한 슬라이드는 별도 수정 대상이다. S04 C 원래 과제0/2와 대체검색2/2를 합쳐 정상 성공2/2로 표시하지 않는다. 기존 그래프 원본은 수정하지 않았다. 48회 원본, 추가48회, Stage2 정식22회와 절차반복1회는 각각 다른 실험이다.
+
+
+후속 cross-platform 근거: [Internal Cross-platform Pre-integration QA](CROSS_PLATFORM_QA.md). 지원의 별도 macOS SHA 결과와 공식 수정 SHA의 QA는 연구 실험/사용자 수용 완료와 구분한다. Recorded LF/CRLF 검증 및 취소 cleanup을 수정했으나 macOS 공식 수정본 Live는 NOT VERIFIED다. 기존 연구 수치·분모·그래프는 유지한다.

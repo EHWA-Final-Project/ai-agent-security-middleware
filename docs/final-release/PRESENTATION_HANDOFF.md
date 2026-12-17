@@ -22,3 +22,6 @@
 ## 제작 단계 시작점
 
 촬영 장면·복사 가능한 Windows 명령·교수님용8종 합성 요청·MCP 설정·QR 후보는 FINAL_DEMO_QUICK_START.md를 사용한다. 연구 수치는 EXPERIMENT_EVIDENCE_MATRIX의 원래 분모를 유지한다. 현재 Freeze NO-GO이므로 'Final Release 완료' 표시를 붙이지 않는다. 별도 웹사이트·영상·PPT 구현은 다음 단계다.
+
+
+후속 cross-platform 근거: [Internal Cross-platform Pre-integration QA](CROSS_PLATFORM_QA.md). 지원의 별도 macOS SHA 결과와 공식 수정 SHA의 QA는 연구 실험/사용자 수용 완료와 구분한다. Recorded LF/CRLF 검증 및 취소 cleanup을 수정했으나 macOS 공식 수정본 Live는 NOT VERIFIED다. 기존 연구 수치·분모·그래프는 유지한다.

@@ -83,3 +83,6 @@ Description은 모델 노출 전에 검사한다. 라이브러리 입력/문서�
 ## 최종 검수 관측
 
 새 clean checkout의 실제 ollmcp Host → stdio Proxy → files/notes 연결에서 Tool4개와7개 명시적 요청을 확인했다. Runtime 관측6개의 user_input은 빈 문자열이고 context는 Tool Description이다. 따라서 Proxy가 원본 사용자 프롬프트·전체 Agent context를 검사한다고 표현하지 않는다. 정상/위험 출력의 Host 전달과 후속 LLM 수신은 별개다. 모델 기반 OFF/A/C는 이번에 재현 완료되지 않았다.
+
+
+후속 cross-platform 근거: [Internal Cross-platform Pre-integration QA](CROSS_PLATFORM_QA.md). 지원의 별도 macOS SHA 결과와 공식 수정 SHA의 QA는 연구 실험/사용자 수용 완료와 구분한다. Recorded LF/CRLF 검증 및 취소 cleanup을 수정했으나 macOS 공식 수정본 Live는 NOT VERIFIED다. 기존 연구 수치·분모·그래프는 유지한다.
