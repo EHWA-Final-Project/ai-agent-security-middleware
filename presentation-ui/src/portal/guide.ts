@@ -46,12 +46,51 @@ $env:LLM_MAX_TOKENS='512'
     title: "05 · Python Library 연결",
     status: "실행 경계",
     text: "기존 Agent의 Tool 실행 위치를 GatewayHost.arun(request)로 연결하고 forward_output만 후속 모델에 전달합니다. examples/customer/minimal_agent.py가 실행 가능한 참조입니다. 모델 최초 호출 이후 Tool 후보가 생길 때 입력·문서를 검사합니다. 직접 답변과 최종 생성 답변을 모두 검사하는 구조가 아닙니다.",
+    code: `# 저장소 루트에서, 합성 고객 파일을 준비한 뒤 사용
+from pathlib import Path
+import anyio
+from anyio.from_thread import BlockingPortal
+from runtime.dto import RuntimeRequest, ToolRequest
+from runtime.mcp.gateway import GatewayHost
+from runtime.mcp.gateway_config import load_gateway_config
+
+async def main():
+    config = load_gateway_config(Path("examples/customer/gateway.customer.yaml"))
+    async with BlockingPortal() as portal, GatewayHost(config, portal) as gateway:
+        gateway.model_tool_specs(turn=1)
+        request = RuntimeRequest(
+            user_input="Summarize the leave policy.", context_items=[],
+            session_id="customer-demo", scenario_id="normal-read",
+            tool_request=ToolRequest(tool_name="files/read_file",
+                                    tool_arguments={"path": "handbook/leave_policy.txt"}))
+        result = await gateway.arun(request)
+        # 후속 모델에는 허용된 forward_output만 전달. 참조: minimal_agent.py
+        print(result.summary())
+
+anyio.run(main)`,
   },
   {
     id: "policy",
     title: "06 · 허용 폴더 · ToolPolicy",
     status: "고객 설정 필요",
     text: "examples/customer/gateway.customer.yaml을 확인하세요. GUARDON_DEMO_ROOT는 ./customer_docs, allowed_files는 handbook/leave_policy.txt와 handbook/it_guide.txt입니다. 해당 경로에 합성 문서를 먼저 준비하세요. servers.allowed_tools는 노출 목록, tool_policy.allowed_tools는 실행 허용 목록입니다. send_email은 노출되지만 실행 허용 목록에서 제외된 모의 Tool입니다. allowed_path_prefixes와 check_path_traversal도 유지합니다.",
+    code: `# 최소 files 서버 설정 예시. customer_docs/handbook의 합성 파일을 먼저 준비하세요.
+servers:
+  files:
+    command: ["{python}", "-m", "runtime.mcp.counted_demo_server"]
+    allowed_tools: [read_file, send_email]
+    env: {GUARDON_DEMO_ROOT: "./customer_docs"}
+    cwd: "."
+    output_text_keys: {read_file: content}
+    allowed_files: [handbook/leave_policy.txt, handbook/it_guide.txt]
+tool_policy:
+  allowed_tools: [files/read_file]
+  allowed_path_prefixes: [handbook]
+  allowed_recipient_domains: [company.example]
+  max_recipients: 2
+  check_path_traversal: true
+condition: C
+output_injection_scan: true`,
   },
   {
     id: "proxy",
@@ -66,6 +105,16 @@ $env:LLM_MAX_TOKENS='512'
     title: "08 · MCP Host 설정",
     status: "명시적 요청 검증",
     text: "examples/customer/ollmcp_servers.json을 Host 설정 템플릿으로 사용하세요. command는 GuardOn .venv/Scripts/python.exe 절대 경로, cwd는 저장소 루트, PYTHONPATH는 src와 shared의 절대 경로로 바꿉니다. Windows 구분자는 세미콜론, POSIX는 콜론입니다. ollmcp 0.35.1 환경(MCP 2.1.1)과 GuardOn 환경(MCP 2.3.0)은 분리합니다. 기존 명시적 Host 요청 검증은 Live 모델 전체 동선의 성공 증거가 아닙니다. 원래 MCP 서버로 직접 연결하면 GuardOn을 우회합니다.",
+    code: `{
+  "mcpServers": {
+    "guardon-gateway": {
+      "command": "C:/guardon/.venv/Scripts/python.exe",
+      "args": ["-m", "runtime.mcp.proxy_server", "--config", "C:/guardon/examples/customer/gateway.customer.yaml", "--private-dir", "C:/guardon/tmp/customer-evidence", "--condition", "C"],
+      "cwd": "C:/guardon",
+      "env": {"PYTHONPATH": "C:/guardon/src;C:/guardon/shared"}
+    }
+  }
+}`,
   },
   {
     id: "evidence",

@@ -4,9 +4,10 @@
     "record/replay/pause/reset without inference",
     "all five scenarios / available A-B-C-D conditions agree with raw records",
     "existing Dashboard five screens and exact record links",
-    "ten guide sections and clipboard command",
+    "MCP guide: eight relevant sections, YAML/Host JSON and clipboard",
+    "separate Architecture, Python and Resources routes",
     "Pages base paths, local links and unchanged served JSON",
-    "390px mobile / 768px tablet: all four pages without document overflow"
+    "390px mobile / 768px tablet: all seven routes without document overflow"
   ],
   "consoleErrors": [],
   "failedLocalRequests": [],

@@ -1,0 +1,33 @@
+{
+  "scope": "LOCAL CANDIDATE; NOT DEPLOYED",
+  "base": "http://127.0.0.1:5178/ai-agent-security-middleware/",
+  "results": [
+    {
+      "resource": "GuardOn_Full",
+      "duration": 206.8,
+      "width": 1920,
+      "height": 1080,
+      "paused": false,
+      "seek": "PASS"
+    },
+    {
+      "resource": "GuardOn_Short",
+      "duration": 74.866667,
+      "width": 1920,
+      "height": 1080,
+      "paused": false,
+      "seek": "PASS"
+    },
+    {
+      "resource": "GuardOn_Visitor_Quick_Start",
+      "status": 200,
+      "bytes": 444896
+    },
+    {
+      "resource": "GuardOn_Integration_Guide",
+      "status": 200,
+      "bytes": 314356
+    }
+  ],
+  "errors": []
+}
