@@ -19,19 +19,18 @@
   },
   "pytest": {
     "tests": 1980,
-    "failures": 0,
+    "passed": 1972,
+    "failures": 1,
     "errors": 0,
-    "skipped": 58,
-    "passed": 1922,
-    "seconds": 781.95
+    "skipped": 7,
+    "seconds": 1166.073,
+    "revision": "f6b2b11d6f58af819a6aae86690281d83e1cea00",
+    "xml_sha256": "5db40fbe3b88908bec719a50329c763b4de50a550b0c417bcc5fb15b253b9ca5"
   },
   "skip_reasons": {
-    "Set GUARDON_SCRIPTED_TEST_ROOT to an existing verified private directory": 50,
     "POSIX permission bits": 3,
     "Local MCP comparison evidence is not available": 2,
-    "Host lacks Windows symbolic-link privilege; escape check remains unverified": 1,
-    "Host cannot create symbolic links": 1,
-    "Positive ACL test requires an existing restricted parent": 1
+    "Windows symbolic-link privilege unavailable": 2
   },
   "ruff": {
     "dev_baseline_findings": 0,
@@ -68,15 +67,15 @@
   },
   "gates": {
     "integration": "LOCAL_PASS",
-    "regression": "PARTIAL_ENVIRONMENT_BLOCKED",
+    "regression": "ACL_RESOLVED_SYMLINK_PRIVILEGE_BLOCKED",
     "live": "NOT_PASSED",
     "research": "DOCUMENTED_WITH_PROVENANCE_LIMITS",
     "customer_acceptance": "INTERNAL_ACCEPTANCE_BLOCKED",
     "freeze": "NO_GO_PENDING_GATES_AND_APPROVAL"
   },
   "environment_blockers": [
-    "Strict ACL integration rejects CodexSandboxUsers read ACE added during managed execution; security policy retained",
-    "Windows symlink privilege unavailable; explicit skips, no claimed symlink validation",
+    "Managed ACL restriction resolved by user ordinary PowerShell full run",
+    "Windows symlink privilege unavailable: one failure and two skips",
     "Original two MCP comparison Evidence databases not provided"
   ],
   "historical_evidence_audit": {
@@ -210,5 +209,22 @@
       "models.json": "34968ccfabcb6cff789fc1a30a7856d1c85370d189f65bd92e218cb0b401280b",
       "ollama.log": "09aee8a53a1dc4cbd642789347aa28bb2546c772a39017e8380d63c1d24da762"
     }
+  },
+  "prior_full_pytest": {
+    "tests": 1980,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 58,
+    "passed": 1922,
+    "seconds": 781.95
+  },
+  "user_full_qa": {
+    "previous_acl_dependent_cases": {
+      "PASS": 49,
+      "FAIL": 1
+    },
+    "positive_acl": "PASS",
+    "remaining_failure": "symlink creation WinError1314 before security assertion",
+    "execution": "User ordinary PowerShell; XML independently inspected"
   }
 }

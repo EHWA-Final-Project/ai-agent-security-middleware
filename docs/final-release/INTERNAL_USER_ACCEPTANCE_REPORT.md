@@ -1,5 +1,7 @@
 # Internal Clean-environment Reproduction & User Acceptance
 
+최신 일반 PowerShell 전체 QA: **1972 passed / 1 failed / 7 skipped**. 기존 managed ACL 차단은 해소됐고, 실패1개와 skip2개는 symlink 생성 권한 부족이다. 사용자 실제 Live/사용성 수용은 아직 미완료다. 상세는 FINAL_QA_REPORT의 최신 실행을 따른다.
+
 판정: **BLOCKED**. 외부 제3자 검증 **NOT_PERFORMED**. 사용자 직접 확인 **NOT_PERFORMED (사용자가 이번 대화에서 아직 미확인이라고 응답)**. 설치·Scripted·명시적 Host 호출은 확인했으나 실제 모델 고객 동선과 Playground 종료 복구가 남아 있다.
 
 검증 checkout은 개발 checkout과 별도의 경로, Python 3.12.13 새 가상환경, `uv sync --locked --no-dev --python 3.12`로 생성했다. 코드 SHA `cf1795fda8e89acf030140aec13d320c1bdb6938`. 통합 HEAD 17b122c와 실행 소스·테스트·lock가 같음을 확인하여 기존 설치 결과를 재사용했다. 새 호출의 YAML/JSON·합성 문서·Evidence는 이전 실험과 분리한 final-check 저장 영역을 사용했다. Host는 별도 Python 3.13.12 / ollmcp 0.35.1 / MCP 2.1.1, GuardOn은 MCP 2.3.0이다.

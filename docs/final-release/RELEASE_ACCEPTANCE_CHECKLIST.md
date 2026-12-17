@@ -1,5 +1,7 @@
 # Release Acceptance Gate
 
+최신 일반 PowerShell 전체 QA: **1972 passed / 1 failed / 7 skipped**. 기존 managed ACL 차단은 해소됐고, 실패1개와 skip2개는 symlink 생성 권한 부족이다. 사용자 실제 Live/사용성 수용은 아직 미완료다. 상세는 FINAL_QA_REPORT의 최신 실행을 따른다.
+
 | Gate | 통과 기준 | 현재 판단 원칙 |
 |---|---|---|
 | 1 Integration | 네 PR 포함, 충돌 해결, 계약·기존 화면 보존 | 로컬 통합 확인; 원격 merge 별도 |

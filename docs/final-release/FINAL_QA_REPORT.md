@@ -1,5 +1,19 @@
 # 최종 QA 보고
 
+## 최신 사용자 일반 PowerShell 전체 실행
+
+검증 SHA `f6b2b11d6f58af819a6aae86690281d83e1cea00`. 사용자가 제공한 결과를 로컬 XML과 대조했다. **1972 passed / 1 failed / 7 skipped / 0 errors**, 총1980개, XML1166.073초(콘솔1166.15초). 이전 전체1922/58 결과를 대체하는 최신 단일 실행이며 서로 합산하지 않는다.
+
+기존 GUARDON_SCRIPTED_TEST_ROOT 조건으로 skip된50개 중49개 PASS,1개는 symlink 생성 WinError1314로 FAIL이다. positive ACL 검사1개도 PASS다. 따라서 일반 사용자 실행에서 기존 managed ACL 검증 차단은 해소됐다. 강화 bridge의 cancellation/Evidence/lifecycle 회귀도 이 실행에 포함되었다. 실제 모델 Playground의 과거 lifecycle false/lock와는 별개이며 해당 Live 미완료 상태는 유지한다.
+
+유일한 실패: `test_gateway_caller_mitigations.py::test_invalid_assets_fail_before_startup[symlink]`. Windows가 테스트용 symlink 생성을 거부해 제품의 validate_assets assertion까지 도달하지 못했다. 보안 기능 실패가 입증된 것은 아니지만 symlink 거부 기능 역시 아직 검증 완료가 아니다. 테스트·assertion·skip 정책을 수정하지 않는다.
+
+남은7 skip은 POSIX3(Windows 비적용), 과거 원본DB2(자료 미제공), symlink2(권한 부족)다. 관리자 권한의 일반 PowerShell에서 같은 QA 스크립트를 한 번 실행하여 symlink3개까지 확인한다. 예상은1975 passed/5 skipped/실패0이나 실제 결과 전에는 PASS 처리하지 않는다. 새 전체 결과의 SHA/XML을 보존하고 이전 실행과 합산하지 않는다. Live 고객 동선·내부 사용자 확인은 계속 미완료이므로 Freeze NO-GO다.
+
+---
+
+이하 내용은 앞선 실행의 기록이며 최신 상태는 위 결과를 우선한다.
+
 검수일 2026-12-17. **Release Candidate / Final Freeze NO-GO**. 아래 한 번의 전체 실행 결과는 코드 후보 `cf1795fda8e89acf030140aec13d320c1bdb6938` 기준이다. 이후 변경은 보고서·가이드뿐이며 코드 재검증으로 합산하지 않는다.
 
 ## 실제 실행 결과

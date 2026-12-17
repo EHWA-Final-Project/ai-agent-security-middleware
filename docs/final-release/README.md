@@ -1,5 +1,7 @@
 # GuardOn 최종 Release Candidate 인수인계
 
+최신 일반 PowerShell 전체 QA: **1972 passed / 1 failed / 7 skipped**. 기존 managed ACL 차단은 해소됐고, 실패1개와 skip2개는 symlink 생성 권한 부족이다. 사용자 실제 Live/사용성 수용은 아직 미완료다. 상세는 FINAL_QA_REPORT의 최신 실행을 따른다.
+
 검수일: 2026-12-17 (KST). 목표는 기존 Agent를 교체하지 않고 Agent–MCP 실행 경계를 보호하는 통합본의 재현성 검증이다. 이 디렉터리는 11월 Freeze 문서를 대체 삭제하지 않고 12월 통합 상태를 별도로 기록한다.
 
 **Final Freeze 미승인. 내부 사용자 수용 검증: BLOCKED; 외부 검증 NOT_PERFORMED.** 자동화 테스트와 개발자 Live 재현은 제3자 사용자 검증을 대신하지 않는다.
