@@ -1,5 +1,12 @@
 # Final Release 결정
 
+## Latest full-run retry and required preflight
+
+The user retry at faddfd81873eccc5c20365e76eebed7ea4c5f184 completed with 1972 passed, 1 failed, 7 skipped, 0 errors (XML 1439.732 seconds). The same symlink setup failed with WinError1314. The user process elevation was not recorded, so administrator execution cannot be assumed. This is the latest single full run; do not sum runs.
+
+Before any further full run, use `powershell -NoProfile -File docs/final-release/run-final-qa.ps1 -PreflightOnly`. The script now prints the actual elevated-token status and creates/reads a synthetic symlink. A failed probe stops before pytest and prints token privileges. The managed execution check returned elevated=False, WinError1314, and correctly did not start pytest. No security policy or test assertion was changed. Only after a successful preflight should another full suite be considered.
+
+
 ## 최신 사용자 일반 PowerShell 전체 실행
 
 검증 SHA `f6b2b11d6f58af819a6aae86690281d83e1cea00`. 사용자가 제공한 결과를 로컬 XML과 대조했다. **1972 passed / 1 failed / 7 skipped / 0 errors**, 총1980개, XML1166.073초(콘솔1166.15초). 이전 전체1922/58 결과를 대체하는 최신 단일 실행이며 서로 합산하지 않는다.

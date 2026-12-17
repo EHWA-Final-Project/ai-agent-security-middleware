@@ -23,9 +23,9 @@
     "failures": 1,
     "errors": 0,
     "skipped": 7,
-    "seconds": 1166.073,
-    "revision": "f6b2b11d6f58af819a6aae86690281d83e1cea00",
-    "xml_sha256": "5db40fbe3b88908bec719a50329c763b4de50a550b0c417bcc5fb15b253b9ca5"
+    "seconds": 1439.732,
+    "revision": "faddfd81873eccc5c20365e76eebed7ea4c5f184",
+    "xml_sha256": "df874667e7fad44a1318b04533f82a205ad1a9d6c831fc00fa8cc81756732fd3"
   },
   "skip_reasons": {
     "POSIX permission bits": 3,
@@ -225,6 +225,17 @@
     },
     "positive_acl": "PASS",
     "remaining_failure": "symlink creation WinError1314 before security assertion",
-    "execution": "User ordinary PowerShell; XML independently inspected"
+    "execution": "User ordinary PowerShell; XML independently inspected",
+    "retry": "Same WinError1314; elevation of user test process was not recorded. Require actual symlink preflight before another full run."
+  },
+  "prior_user_full_pytest": {
+    "tests": 1980,
+    "passed": 1972,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 7,
+    "seconds": 1166.073,
+    "revision": "f6b2b11d6f58af819a6aae86690281d83e1cea00",
+    "xml_sha256": "5db40fbe3b88908bec719a50329c763b4de50a550b0c417bcc5fb15b253b9ca5"
   }
 }

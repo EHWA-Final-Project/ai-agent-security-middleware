@@ -15,6 +15,39 @@ $env:GUARDON_TEST_PRIVATE_PARENT = $qaRoot
 git rev-parse HEAD | Set-Content (Join-Path $qaRoot 'revision.txt')
 git status --porcelain | Set-Content (Join-Path $qaRoot 'worktree.txt')
 Write-Output "Private result directory: $qaRoot"
+$identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+$principal = New-Object Security.Principal.WindowsPrincipal($identity)
+$isAdmin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+Write-Output "Elevated administrator token: $isAdmin"
+$probe = @'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+probe = root / 'symlink-preflight'
+probe.mkdir()
+target = probe / 'target.txt'
+link = probe / 'link.txt'
+target.write_text('synthetic preflight', encoding='utf-8')
+try:
+    link.symlink_to(target)
+    if not link.is_symlink() or link.read_text(encoding='utf-8') != 'synthetic preflight':
+        raise RuntimeError('Symlink verification failed')
+except (OSError, RuntimeError) as exc:
+    result = {'status': 'FAIL', 'error': str(exc), 'winerror': getattr(exc, 'winerror', None)}
+else:
+    result = {'status': 'PASS'}
+(root / 'symlink-preflight.json').write_text(json.dumps(result), encoding='utf-8')
+print('Symlink preflight: ' + result['status'], flush=True)
+if result['status'] != 'PASS':
+    print(result['error'], flush=True)
+    sys.exit(1)
+'@
+& $py -u -c $probe $qaRoot
+if ($LASTEXITCODE -ne 0) {
+    whoami /priv
+    Write-Output 'PRECHECK FAILED: full pytest was NOT started. Share this output before retrying.'
+    exit 1
+}
+Write-Output 'ACL and symlink preflight: PASS'
 if ($PreflightOnly) { exit 0 }
 # Fresh GUID ensures pytest cannot clear an old evidence directory.
 $qaBase = Join-Path $qaRoot 'pytest-temp'
