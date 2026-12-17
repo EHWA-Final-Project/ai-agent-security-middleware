@@ -284,10 +284,10 @@ function Resources() {
           <article className="portal-card resource-film" key={film.title}>
             <div className="resource-film-heading"><h2>{film.title}</h2><span>{film.duration}</span></div>
             <p>{film.description}</p>
-            {film.url ? <video controls playsInline preload="metadata" aria-label={film.title}>
+            <video controls playsInline preload="metadata" aria-label={film.title}>
               <source src={film.url} type="video/mp4" />
               <a href={film.url}>영상 파일 열기</a>
-            </video> : <p role="status">음성 해설 버전을 준비하고 있습니다.</p>}
+            </video>
           </article>
         ))}
       </section>
@@ -295,9 +295,10 @@ function Resources() {
         <div>
           <p className="eyebrow">DOWNLOADS</p>
           <h2>영상 파일 · 사용 설명서</h2>
-          <p>발표에 사용할 영상과 방문객·개발자용 PDF를 따로 열 수 있습니다.</p>
+          <p>두 영상 모두 한국어 자막과 강조 표시가 포함되어 있으며, 음성 없이 재생됩니다.</p>
         </div>
         <div className="portal-source-links">
+          <External href={`${base}media/GuardOn_Captioned_Videos.zip`}>자막 영상 2종 ZIP 다운로드</External>
           {films.map((film) => film.url && (
             <External key={film.title} href={film.url}>{film.title}</External>
           ))}
