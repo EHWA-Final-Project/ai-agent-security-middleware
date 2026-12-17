@@ -375,6 +375,10 @@ class GatewayHost:
         """Executors for the tools that are registered (allowed and not quarantined)."""
         return dict(self._tools)
 
+    def tool_input_schema(self, full_name: str) -> dict[str, Any]:
+        """The JSON schema the server listed for a registered tool (a copy)."""
+        return dict(self._schemas[full_name])
+
     @property
     def discovery_report(self) -> list[dict[str, Any]]:
         """Public discovery record per listed tool (no original description text)."""
