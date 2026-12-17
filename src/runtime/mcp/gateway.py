@@ -258,7 +258,14 @@ class GatewayHost:
                 await self._connect(server)
             self._mark_bare_name_collisions()
         except BaseException:
-            await self.__aexit__(None, None, None)
+            try:
+                await self.__aexit__(None, None, None)
+            except anyio.get_cancelled_exc_class():
+                # AsyncExitStack has unwound its callbacks before re-raising.
+                # Startup owns these half-open resources; finish bookkeeping
+                # only after that first unwind, outside the MCP cancel scopes.
+                with anyio.CancelScope(shield=True):
+                    await self.__aexit__(None, None, None)
             raise
         return self
 
@@ -268,6 +275,7 @@ class GatewayHost:
         with anyio.CancelScope(shield=True), suppress(Exception):  # bounded by the drain limit; a cancel must not skip closing the sessions
             await self.finalize()
         cancelled = None
+        retry_stacks = []
         for stack in reversed(self._stacks):
             with suppress(Exception):  # closing must not hide the real error
                 try:
@@ -277,8 +285,10 @@ class GatewayHost:
                     # its scopes. Finish local cleanup before it propagates; do
                     # not wrap entered MCP scopes in a new shield.
                     cancelled = exc
-        self._stacks.clear()
-        if self._tmp is not None:
+                    retry_stacks.append(stack)
+        # A raw close interrupted by native task.cancel() must remain retryable.
+        self._stacks[:] = reversed(retry_stacks)
+        if not self._stacks and self._tmp is not None:
             self._tmp.cleanup()
             self._tmp = None
         if cancelled is not None:
