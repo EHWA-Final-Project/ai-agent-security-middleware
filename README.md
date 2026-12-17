@@ -186,10 +186,10 @@ docs/               설계 · 실험 근거 · 설치 · QA
 
 | 팀원 | 담당 |
 |---|---|
+| **오지송** | **PM / 프로젝트 총괄** · Platform / Integration / Release QA |
 | Fatin | Security Core |
 | Wana | Evidence / Evaluation |
 | 이지원 | Runtime / Enforcement |
-| 오지송 | Platform / Integration / Release QA |
 
 <div align="center">
 
