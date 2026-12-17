@@ -20,3 +20,5 @@ Repository: https://github.com/EHWA-Final-Project/ai-agent-security-middleware
 `presentation-ui/`, 기존 `reports/external_mcp_actual/`, `reports/runtime_demo/public_observations.json`는 dev 대비 변경 없음을 확인했다. 신규 평가를 기존 공개 수치에 합산하지 않았다. 원격 PR 상태는 로컬 merge 상태와 다르다.
 
 첨부 Stage2 v2와 PR56 공통 파일 47개 중 44개는 텍스트 개행 정규화 후 동일했다. README·재현 안내·해시 목록 3개 차이는 ZIP과 저장소의 포장·참조 설명 차이이며 실험 지표 변경이 아니다. 평가 CSV/JSON은 로컬 복사본에서 재집계 후 SHA256 일치. Notion 원문은 접근 가능했으며 페이지의 12/4 계획·체크리스트를 현재 통합 완료의 근거로 사용하지 않았다.
+
+원격 통합 브랜치 게시 완료. [Draft PR #57](https://github.com/EHWA-Final-Project/ai-agent-security-middleware/pull/57), base dev. 최종 merge 및 Release tag 생성은 미수행. 실제 테스트 코드 SHA와 문서 커밋은 manifest에서 구분한다.

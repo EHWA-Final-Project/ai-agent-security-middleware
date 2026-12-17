@@ -9,7 +9,7 @@
   "release_state": "RELEASE_CANDIDATE_BLOCKED",
   "freeze_decision": "NO_GO",
   "release_tag": null,
-  "pull_request": null,
+  "pull_request": "https://github.com/EHWA-Final-Project/ai-agent-security-middleware/pull/57",
   "remote_merge_performed": false,
   "integrated_prs": {
     "53": "0104c8f134b1e63cd50ebe46f67345532de80bbe",
