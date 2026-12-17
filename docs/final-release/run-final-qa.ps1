@@ -19,7 +19,30 @@ if ($PreflightOnly) { exit 0 }
 # Fresh GUID ensures pytest cannot clear an old evidence directory.
 $qaBase = Join-Path $qaRoot 'pytest-temp'
 $qaXml = Join-Path $qaRoot 'pytest.xml'
-& $py -m pytest -q -ra "--basetemp=$qaBase" "--junitxml=$qaXml" *> (Join-Path $qaRoot 'pytest.log')
+Write-Output 'Running full pytest. A progress message appears every 30 seconds. Keep this terminal open.'
+# Merge native stderr in Python, avoiding Windows PowerShell error-stream handling.
+# The monitor reports progress even while pytest buffers its output.
+$monitor = @'
+import pathlib, subprocess, sys, time
+root = pathlib.Path(sys.argv[1])
+log = root / 'pytest.log'
+started = time.monotonic()
+with log.open('wb') as stream:
+    process = subprocess.Popen([sys.executable, '-u', '-m', 'pytest', '-q', '-ra',
+        '--basetemp=' + str(root / 'pytest-temp'),
+        '--junitxml=' + str(root / 'pytest.xml')], stdout=stream, stderr=subprocess.STDOUT)
+    print('pytest PID: ' + str(process.pid), flush=True)
+    while True:
+        try:
+            code = process.wait(timeout=30)
+            break
+        except subprocess.TimeoutExpired:
+            print('QA still running: ' + str(int(time.monotonic()-started)) + ' seconds; log bytes: ' + str(log.stat().st_size), flush=True)
+(root / 'exit-code.txt').write_text(str(code), encoding='utf-8')
+print('pytest process exited: ' + str(code), flush=True)
+sys.exit(code if 0 <= code <= 255 else 1)
+'@
+& $py -u -c $monitor $qaRoot
 $testExit = $LASTEXITCODE
 Get-Content (Join-Path $qaRoot 'pytest.log') -Tail 25
 Write-Output "Exit: $testExit; logs and XML: $qaRoot"
