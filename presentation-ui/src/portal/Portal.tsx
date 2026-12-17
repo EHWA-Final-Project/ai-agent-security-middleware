@@ -277,19 +277,28 @@ function Resources() {
       <div className="portal-title">
         <p className="eyebrow">RESOURCES</p>
         <h1>영상과 사용 설명서</h1>
-        <p>
-          실제 실행과 Recorded를 구분한 시연 자료입니다. 현재 Qwen Live 검증은
-          미완료입니다.
-        </p>
+        <p>GuardOn의 사용 흐름을 영상으로 보고, 필요한 연결 가이드를 내려받으세요.</p>
       </div>{" "}
+      <section className="portal-section resource-videos" aria-label="GuardOn 시연 영상">
+        {[
+          { title: "전체 시연", description: "아키텍처부터 MCP 연결, 실행 통제와 Evidence까지", url: videoUrl, duration: "3분 27초" },
+          { title: "핵심 시연", description: "정상 실행과 위험 요청 차단을 빠르게 살펴보기", url: `${base}media/GuardOn_Short.mp4`, duration: "1분 15초" },
+        ].map((film) => film.url && (
+          <article className="portal-card resource-film" key={film.title}>
+            <div className="resource-film-heading"><h2>{film.title}</h2><span>{film.duration}</span></div>
+            <p>{film.description}</p>
+            <video controls playsInline preload="metadata" aria-label={film.title}>
+              <source src={film.url} type="video/mp4" />
+              <a href={film.url}>영상 파일 열기</a>
+            </video>
+          </article>
+        ))}
+      </section>
       <section className="portal-section video-slot">
         <div>
-          <p className="eyebrow">DEMO FILM</p>
-          <h2>시연 영상 · 사용 설명서</h2>
-          <p>
-            실제 MCP 실행 결과와 과거 Recorded를 구분한 자막 영상과 고객용
-            안내입니다.
-          </p>
+          <p className="eyebrow">DOWNLOADS</p>
+          <h2>영상 파일 · 사용 설명서</h2>
+          <p>발표에 사용할 영상과 방문객·개발자용 PDF를 따로 열 수 있습니다.</p>
         </div>
         <div className="portal-source-links">
           {videoUrl && (
@@ -1000,9 +1009,6 @@ export default function Portal() {
           <External href={repository}>
             <GithubLogo size={16} />
             GitHub
-          </External>
-          <External href={documentUrl("PRESENTATION_FREEZE")}>
-            발표 인수인계
           </External>
           <External href={documentUrl("FINAL_QA_REPORT")}>
             검증 범위와 한계

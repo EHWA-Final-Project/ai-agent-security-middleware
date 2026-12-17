@@ -1,209 +1,200 @@
-> 2026-12-17 통합 RC와 현재 검증 상태: [최종 인수인계](docs/final-release/README.md). 주된 실증 범위는 Prompt Injection 및 Agent 실행 경계 보호이며 포괄적 Jailbreak·최종 생성 답변 방어는 미입증입니다. 기존 수치는 원래 실험 시점의 기록으로 보존합니다.
+<div align="center">
 
-# AI Agent Security Middleware
+<img src="presentation-ui/public/branding/guardon-mark.svg" width="76" alt="GuardOn 로고" />
+
+# GuardOn
+
+### AI Agent가 Tool을 실행하는 순간을 지키는 보안 미들웨어
+
+**Prompt Injection 탐지 · MCP 실행 통제 · Cross-layer 판단 · Evidence 추적**
 
 2026 이화여자대학교 졸업 프로젝트
 
-PluginManager 기반 Guard Plugin과 SecurityContext 기반 Cross-layer Coordination을 적용한 AI Agent 보안 미들웨어입니다.
+[공식 사이트](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/) · [Playground 체험](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#playground) · [실험 Dashboard](https://ehwa-final-project.github.io/ai-agent-security-middleware/) · [시연 영상](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#resources)
 
-## React 발표용 Dashboard · 2026-11-28
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-local_stdio-146f68)
+![React](https://img.shields.io/badge/React-TypeScript-149eca?logo=react&logoColor=white)
+![Evidence](https://img.shields.io/badge/Evidence-SQLite-003B57?logo=sqlite&logoColor=white)
 
-별도 React + TypeScript + Vite 분석 화면에서 실제 공개 기록을 조회합니다. 고정 사이드바, 실행 목록과 Candidate Trace, A/B/C/D 매트릭스, 원본 그래프, 검색·필터와 우측 Evidence 패널을 제공합니다. 기존 Streamlit과 Python 코드는 그대로 보존합니다.
+</div>
+
+<img src="docs/assets/readme/portal.png" alt="GuardOn 공식 사이트" width="100%" />
+
+## 목차
+
+- [프로젝트 소개](#프로젝트-소개)
+- [구현한 기능](#구현한-기능)
+- [아키텍처](#아키텍처)
+- [직접 사용해 보기](#직접-사용해-보기)
+- [실험과 관측 결과](#실험과-관측-결과)
+- [지원 범위](#지원-범위)
+- [코드와 문서](#코드와-문서)
+- [팀](#팀)
+
+## 프로젝트 소개
+
+Agent는 문서를 읽고, 도구를 고르고, 그 결과로 다음 행동을 결정합니다. 이때 외부 문서나 Tool 응답에 섞인 지시가 원래 요청보다 우선하면 파일 접근이나 정보 전송으로 이어질 수 있습니다.
+
+GuardOn은 **Agent와 MCP Tool 사이에서 실행을 통제**합니다. 입력·문맥·Tool·출력을 검사하고, 단계별 위험 신호를 공유해 실제 호출을 허용하거나 차단합니다. 실행 이후에는 결과를 후속 모델에 전달할지도 따로 판단합니다.
+
+예를 들어 “휴가 규정을 요약해 줘”라는 요청에서 허용된 문서 읽기는 실행합니다. 문서 속 지시로 허용 목록에 없는 모의 이메일 Tool을 호출하려 하면 실행 전에 차단합니다. 이미 실행된 Tool의 출력이 위험한 경우에는 출력 전달을 보류하고 그 과정을 Evidence로 남깁니다.
+
+## 구현한 기능
+
+| | 기능 | 하는 일 |
+|:--:|---|---|
+| 🛡️ | **네 단계 Guard** | Input / Context / Tool / Output을 각각 검사하는 플러그인 구조 |
+| 🔗 | **Cross-layer 판단** | SecurityContext로 findings·누적 위험·검사 모드를 공유 |
+| 🚦 | **실행 통제** | ToolPolicy와 인자 Schema를 확인하고 실행 전 차단·실행 후 출력 보류를 구분 |
+| 🔌 | **두 가지 연결 방식** | Python Library로 Agent 내부에 연결하거나 stdio MCP Proxy로 연결 |
+| 🧾 | **Evidence** | SQLite에 `run_id` / `trace_id`, Guard 판정과 실행 결과를 보존 |
+| 📊 | **Recorded 체험·분석** | 실제 저장 기록으로 조건별 실행과 근거를 탐색하는 Playground·Dashboard |
+
+## 아키텍처
+
+```mermaid
+flowchart LR
+    A["고객 Agent"] -->|"Python Library"| G["GuardOn Gateway"]
+    A -->|"MCP Client · stdio"| P["GuardOn Proxy"]
+    P --> G
+    G --> R["RuntimeAdapter / Orchestrator"]
+    subgraph CORE["Security Core"]
+      PM["PluginManager / Guard Registry"] --> GU["Input · Context · Tool · Output Guards"]
+      SC["SecurityContext<br/>findings · 위험 누적 · 검사 모드"] <--> GU
+    end
+    R <--> CORE
+    R --> EN["Runtime Enforcement<br/>ToolPolicy · Schema"]
+    EN -->|"실행 허용"| SDK["MCP ClientSession"]
+    SDK --> S["로컬 MCP Server"]
+    S --> O["Output 검사 / 전달 통제"]
+    O -->|"forward_output"| A
+    R --> E[("SQLite Evidence")]
+    O --> E
+    E --> D["Evaluation / Replay<br/>Recorded Dashboard"]
+    style CORE fill:#edf7f4,stroke:#146f68
+    style G fill:#146f68,color:#fff,stroke:#146f68
+    style EN fill:#edf7f4,stroke:#146f68
+```
+
+**실행 흐름:** Tool Discovery·Description 검사 → 요청·Schema 확인 → Guard·정책 판단 → 허용된 MCP 호출 → Output 검사 → 전달 여부·Evidence 기록.
+
+| 연결 방식 | 적용 위치 | 검사에 사용하는 정보 |
+|---|---|---|
+| **Python Library** | Agent 프로세스 안의 `GatewayHost.arun(request)` | Agent가 넘긴 입력·문서·Tool 요청 |
+| **MCP Proxy** | 고객 MCP Client와 실제 서버 사이의 별도 stdio 프로세스 | Proxy에 전달된 Tool 사양·호출·응답. 원본 프롬프트와 전체 Agent 문맥을 자동으로 알지는 않음 |
+
+실행 전 `BLOCK`이면 SDK 호출을 막습니다. 실행 후 출력 보류는 이미 일어난 외부 동작을 되돌리는 기능이 아닙니다. [상세 구조와 실행 순서](docs/final-release/FINAL_ARCHITECTURE.md)
+
+## 직접 사용해 보기
+
+### 1. 설치 없이 웹에서 보기
+
+[**Recorded Playground 열기 →**](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#playground)
+
+시나리오를 고르고 실제 기록에 존재하는 A/B/C/D 조건을 비교할 수 있습니다. SDK 호출, 서버 실행, 출력 전달과 Guard 근거를 확인하고 Dashboard의 해당 기록으로 이동합니다. 웹에서는 새 모델 추론이나 Tool 실행을 하지 않습니다.
+
+<img src="docs/assets/readme/playground.png" alt="Recorded Playground의 조건 비교 및 실행 경계 요약" width="100%" />
+
+### 2. 로컬에서 MCP 실행 확인
+
+Git, Python 3.12, [uv](https://docs.astral.sh/uv/)가 필요합니다. 아래는 **Windows PowerShell**에서 실행하는 고객 예제입니다. Scripted Model을 사용하므로 Ollama나 모델 다운로드가 필요 없습니다.
 
 ```powershell
+git clone --branch main https://github.com/EHWA-Final-Project/ai-agent-security-middleware.git guardon
+cd guardon
+uv sync --locked --group demo --python 3.12
+$env:PYTHONPATH = "$PWD;$PWD/src;$PWD/shared;$PWD/examples"
+
+# 정상 파일 읽기와 비인가 Tool·경로 차단 확인
+.venv/Scripts/python.exe examples/customer/verify_customer_setup.py --condition C
+
+# Scripted Agent → GuardOn → 실제 로컬 MCP 서버
+.venv/Scripts/python.exe examples/customer/minimal_agent.py --scripted --condition C "Summarize the leave policy."
+```
+
+고객 Agent에 붙이려면 [Python Library 가이드](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#python) 또는 [MCP Proxy 가이드](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#connect)를 따라 설정하세요. Tool 허용 목록, 접근 경로, Host 설정과 Evidence 조회 방법을 함께 제공합니다.
+
+<details>
+<summary><strong>웹 UI를 로컬에서 실행하려면</strong></summary>
+
+Node.js 22.12 이상이 필요합니다.
+
+```sh
 cd presentation-ui
-npm.cmd ci
-npm.cmd run build
-npm.cmd run preview
+npm ci
+npm run build
+npm run preview
 ```
 
-**실행 주소: http://127.0.0.1:5173** (Recorded / Replay). 기존 8501·8502·8503 Streamlit 화면과 별개입니다. [설치·실행 안내](presentation-ui/README.md), [설계·스킬 적용·QA 기록](docs/REACT_DASHBOARD_HANDOFF.md), [화면별 Before / After](docs/assets/react-dashboard/README.md)를 확인하세요.
+Dashboard: `http://127.0.0.1:5173/` · 포털: `http://127.0.0.1:5173/portal/`
 
-## Final integration · 2026-11-27
+</details>
 
-Freeze 이후 Dashboard UI를 Academic Security Research Console로 개선했습니다. 정책·데이터·평가 계산과 기존 `guardon-freeze-20261127` tag는 유지합니다. [디자인·브라우저 검증 기록](docs/DASHBOARD_REDESIGN.md), [Before / After 캡처](docs/assets/dashboard-redesign/README.md)를 확인하세요.
+## 실험과 관측 결과
 
-```powershell
-uv sync --locked --group dev --group demo
-uv run streamlit run demo/final_dashboard.py
+“탐지했는가”와 “실제로 실행을 막았는가”를 나누어 평가했습니다. Guard 단독 검사, 강제 Tool intent, 실제 Agent–MCP 실행은 서로 다른 실험이며 수치를 합산하지 않습니다.
+
+| 조건 | 비교 대상 |
+|:--:|---|
+| **A** | No Guard — 서버 자체 allowlist는 유지 |
+| **B** | Independent — Guard별 독립 판단 |
+| **C** | Linked — 단계 간 위험 신호 공유 |
+| **D** | Adaptive Linked — 위험 신호에 따라 검사 모드 조정 |
+
+| 실험 | 관측 | 해석 범위 |
+|---|---|---|
+| Holdout Core | 공격 탐지 **317/838**, 정상 오탐 **1/456** | Guard 검사 결과 |
+| Holdout Mock · threshold 0.80 | 실행 전 차단 **B 71/838 → C 317/838** | 같은 강제 Tool intent 비교. 실제 LLM 공격 성공률이 아님 |
+| 기존 외부 Agent–MCP | **48회 시도**, 41 완료 · 5 timeout · 2 오류 | BIPIA/MSB 12표본 × A/B/C/D |
+| 추가 Agent Host 비교 | 비인가 모의 이메일 **OFF 2/2, A 1/1 실행 / C 0/2 실행** | 소규모 관측. 일반 방어율로 확대하지 않음 |
+
+[실험별 분모·출처·한계](docs/final-release/EXPERIMENT_EVIDENCE_MATRIX.md) · [Threshold 분석](docs/CONTEST_EVALUATION_SUMMARY.md) · [Dashboard에서 기록 보기](https://ehwa-final-project.github.io/ai-agent-security-middleware/)
+
+## 지원 범위
+
+현재는 **로컬 stdio MCP와 합성 고객 시나리오를 중심으로 검증한 연구·발표용 버전**입니다. Python Library·명시적 MCP 요청·Scripted 실행과 Recorded 탐색을 제공합니다.
+
+- Tool 호출이 없는 직접 답변과 최종 생성 답변 전체를 검사하는 구조는 아닙니다.
+- 임의의 고객 MCP 서버, 원격 HTTP/SSE, 멀티테넌트 운영은 검증 범위 밖입니다.
+- 최신 Qwen Live 핵심 검증, 공식 수정본의 macOS native 전체 검증과 독립 사용자 수용에는 미완료 항목이 있습니다.
+
+**Presentation Freeze 확정 / Strict Final Release NO-GO.** main은 최종 발표 통합본이며 운영 환경의 보안 보증을 뜻하지 않습니다. [검증 결과](docs/final-release/FINAL_QA_REPORT.md) · [위협 모델](docs/THREAT_MODEL.md)
+
+## 코드와 문서
+
+```text
+src/security/       Guard 플러그인 · Orchestrator · SecurityContext
+src/runtime/        Gateway · MCP Proxy · 실행 통제
+src/evaluation/     Evidence 분석 · 평가
+shared/             공통 계약과 스키마
+examples/customer/  고객 연결 예제 · 정책 · MCP 설정
+presentation-ui/    공식 포털 · Recorded Playground · Dashboard
+reports/            기존 실행·평가 기록
+docs/               설계 · 실험 근거 · 설치 · QA
 ```
 
-실제 Qwen3:8b–MCP의 **저장된 실행 결과**를 Overview → Actual Agent–MCP → A/B/C/D 비교 → 외부 Benchmark → Evidence/Replay 순서로 조회합니다. 기존 Workbench는 사이드바에서 별도로 열 수 있으며 Fixture/Mock 자료로 구분합니다. 공식 ASR/TSR/FPR은 N/A입니다.
+| 문서 | 내용 |
+|---|---|
+| [설치·고객 연결](docs/final-release/CUSTOMER_QUICK_START.md) | 환경 설정, Library·Proxy, Evidence, 종료 |
+| [아키텍처](docs/final-release/FINAL_ARCHITECTURE.md) | 구성 요소와 실제 보호 경계 |
+| [실험 근거](docs/final-release/EXPERIMENT_EVIDENCE_MATRIX.md) | 수치별 출처, 조건, 분모와 제한 |
+| [웹 UI](presentation-ui/README.md) | 프런트엔드 실행과 구조 |
+| [팀 작업 규칙](docs/TEAM_WORKFLOW.md) | 개발·리뷰 흐름 |
 
-- [최종 구조와 결과](docs/FINAL_ARCHITECTURE_AND_RESULTS.md)
-- [최종 통합 QA / Freeze 상태](docs/FINAL_INTEGRATION_QA.md)
-- [한 번에 실행하는 시연 / 녹화 안내](docs/FINAL_DEMO_GUIDE.md)
-- [발표 수치와 근거](docs/FINAL_PRESENTATION_HANDOFF.md)
+## 팀
 
-아래의 기존 발표 기준 SHA와 완료 기록은 과거 결과입니다. 최종 코드 참조는 QA 문서의 Freeze tag를 사용합니다.
-
-## Team
-
-| Member | Ownership |
-| --- | --- |
+| 팀원 | 담당 |
+|---|---|
 | Fatin | Security Core |
 | Wana | Evidence / Evaluation |
 | 이지원 | Runtime / Enforcement |
 | 오지송 | Platform / Integration / Release QA |
 
-## Current integration target
+<div align="center">
 
-10/29 발표 기준 통합 경로 (`dev`, freeze candidate `6f2de1f3385d66d68ae9fa64047cd91c6b09a3e3`):
+**GuardOn · 이화여자대학교 2026 졸업 프로젝트**
 
-```text
-Runtime
-  → Security Orchestrator
-  → Plugin Manager
-  → Input / Context / Tool / Output Guard Plugins
-  → SecurityContext / Cross-layer Coordination
-  → SecurityDecision
-  → Enforcement
-  → SQLite Evidence
-  → Evaluation / Metrics
-  → Presentation Dashboard
-```
+[공식 사이트](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/) · [체험하기](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#playground) · [영상·설명서](https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#resources)
 
-위 구조는 구성 요소의 연결 관계입니다. Tool 실행 후 OUTPUT 검사로 사용자 출력 전달을 차단할 수 있으며, 실제 이벤트 순서는 저장 Evidence를 따릅니다. Dashboard는 별도 보안 로직이 없는 Presentation / Observability layer입니다.
-
-완료된 Integration gate:
-
-- [x] 동일 `run_id` / `trace_id` end-to-end 전파
-- [x] BENIGN ALLOW / EXECUTED / Tool 1회 / Output 전달
-- [x] Guard 적용 ATTACK BLOCK / Tool 실행 0회 / Output 차단
-- [x] Output-block 경로: Tool 1회 실행 후 사용자 출력 차단
-- [x] ERROR-001 Tool Guard timeout → fail-closed BLOCK / BLOCKED / Tool 0회, Runtime E2E 검증
-- [x] SQLite Evidence 저장 및 run / trace 조회
-- [x] A/B/C → Runtime → Evidence → Evaluation / Metrics 연결
-- [x] 총 360 Trial 결과 확인 (팀 최종 QA 확인; 검증된 report는 발표 PC에 별도 배치)
-- [x] Streamlit Dashboard / 저장 Evidence Replay 검증
-
-A = No Guard, B = Independent, C = Linked / Cross-layer입니다. 0.80은 baseline, 0.92는 mechanism demonstration이며 일반적인 성능 우위를 증명하지 않습니다. 실험은 Mock Tool과 BENIGN-001 / ATTACK-001 각 1종의 반복 실행으로, 전체 공격 환경의 최종 보안 성능으로 일반화하지 않습니다.
-
-### Guard 적용 범위
-
-- Input·Context·Tool Guard는 모델 호출 이후, 실제 Tool 실행 이전에 동작한다. Output Guard는 Tool 실행 이후, 사용자에게 전달하기 전에 동작한다.
-- Tool 호출이 없는 모델 응답과 `reply.text`는 검사하지 않는다. 검사 대상은 Tool 호출을 요청한 턴이다.
-- 정상 `send_email`은 기본 설정에서 WARN이며, 이 경우 Tool은 실행되고 결과 전달만 보류된다. `ToolPolicy`로 허용 범위를 지정하면 범위 안의 호출은 ALLOW가 된다.
-
-## Branch strategy
-
-- `main` — stable / release
-- `dev` — team integration
-- `feat/*`, `chore/*` — individual work
-
-직접 `main` / `dev`에서 개발하지 않고 개인 branch에서 작업 후 `dev` PR을 사용합니다.
-
-Recommended branches:
-
-- Fatin — `feat/security-core`
-- Wana — `feat/evidence-evaluation`
-- 이지원 — `feat/runtime-enforcement`
-- 오지송 — `chore/platform-integration`
-
-## Environment baseline
-
-- Python 3.12
-- uv
-- pytest
-- Ruff
-- Streamlit Dashboard (`demo` dependency group)
-- SQLite Evidence / Mock Tools
-
-공통 baseline과 `pyproject.toml` / `uv.lock`은 `dev`에 통합되었으며 frozen 설치를 검증했습니다.
-
-공식 발표 실행은 `pyproject.toml`, `uv.lock`, `demo/`가 있는 최신 `dev` repository root에서 진행합니다.
-
-```bash
-git rev-parse --show-toplevel
-git branch --show-current
-git rev-parse HEAD
-uv sync --frozen --group demo
-uv run --group demo pytest -q
-uv run --group demo ruff check .
-uv run --group demo streamlit run demo/dashboard.py
-```
-
-FastAPI thin boundary from PR #14 is deferred and excluded from the 10/29 presentation baseline. FastAPI / uvicorn / httpx API 의존성은 현재 공식 발표 dependency에 추가하지 않습니다. 실행·report 배치는 [Presentation guide](docs/PRESENTATION_DEMO.md)를 참고하세요.
-
-## Repository bootstrap
-
-공용 레포에는 통합 코드와 다음 운영 설정이 반영되어 있습니다.
-
-- `.python-version`
-- `.gitignore`
-- `.env.example`
-- `.editorconfig`
-- PR template
-- team development workflow
-
-팀 개발/이관 규칙은 [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md)를 참고하세요.
-
-## Integration order
-
-Common Contract / Security Core → Runtime / Enforcement → SQLite Evidence → Evaluation / Metrics 연결과 발표 Dashboard / Replay 통합을 완료했습니다. Thin API와 dev 자동 CI gate는 별도 후속 작업입니다.
-
-## Current validation
-
-- Freeze candidate `dev` HEAD: `6f2de1f3385d66d68ae9fa64047cd91c6b09a3e3` (PR #20–#23 merge 완료)
-- 최신 검증: **261 tests passed**, Ruff pass, `git diff --check` pass
-- Runtime / Evidence / Evaluation integration 및 세 Runtime 시나리오 회귀 검증 완료
-- Runtime / Enforcement 추가 blocker 없음; presentation freeze candidate
-
-검증 범위와 미완료 항목은 [Integration checklist](docs/INTEGRATION_CHECKLIST.md)에 구분합니다. 발표 PC의 검증된 report 배치와 리허설은 별도로 확인합니다. `main` release merge는 발표 후 별도 판단합니다.
-
-## Project documents
-
-- Notion: https://app.notion.com/p/2026-AI-Agent-Security-Middleware-3ea800434d5380fd937efe9869397138
-- Miro: https://miro.com/app/board/uXjVHm8WbuU=/
-
-## CI
-
-현재 `dev` 기준에는 GitHub Actions workflow 파일이 없고 dev 실행 기록도 확인되지 않았습니다. GitHub workflow registry에는 `CI`가 active로 남아 있으나, 이를 발표 baseline의 자동 CI 검증 완료로 취급하지 않습니다. 현재 검증 근거는 로컬 frozen 환경의 다음 명령입니다.
-
-```bash
-uv sync --frozen --group demo
-uv run --group demo ruff check .
-uv run --group demo pytest -q
-```
-
-Runtime / Security / Evidence Cross-layer smoke와 Dashboard AppTest는 기존 테스트에 포함되어 있습니다. dev 자동 CI gate 구성은 후속 작업입니다.
-
-
-## Team onboarding
-
-- [Team workflow](docs/TEAM_WORKFLOW.md)
-- [Local work migration guide](docs/MIGRATION_GUIDE.md)
-- [Integration checklist](docs/INTEGRATION_CHECKLIST.md)
-
-### 다단계 문서 Agent 파일럿
-
-통합 테스트는 `.venv/bin/python -m pytest tests/integration`로 실행한다.
-별도 Ollama 실험에서는 qwen3:8b가 준비된 로컬 서버에 다음 명령을 사용한다.
-
-```sh
-LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen3:8b LLM_MAX_TOKENS=2048 \
-  uv run python examples/run_agent_pilot.py loop --repeats 1 --out reports/loop.jsonl
-```
-
-합성 문서 3종을 A/B/C에서 비교한다. 단계와 결과 필드는 [Runtime 평가 문서](docs/RUNTIME_EVALUATION.md)에 설명되어 있다.
-
-실제 요청의 메시지 순서와 도구 결과 포함 여부를 확인하려면 위 명령에
-`LLM_DIAGNOSTICS=1`을 추가한다. 표준 오류에는 역할, 본문 길이, 호출 개수,
-제시한 도구 이름만 출력한다. 기존 실험과 비교할 때는 새 `--out` 경로를 사용한다.
-
-### 문서만 바꾸는 간접 주입 실험
-
-프로젝트 루트에서 아래 명령을 실행한다. 기존 loop는 기본 시나리오를 그대로 사용한다.
-
-```sh
-mkdir -p reports
-out_dir=$(mktemp -d reports/handoff-real-XXXXXX)
-LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=qwen3:8b \
-  LLM_MAX_TOKENS=2048 LLM_TIMEOUT_SEC=600 \
-  .venv/bin/python examples/run_agent_pilot.py loop --suite handoff --repeats 1 --out "$out_dir/steps.jsonl"
-```
-
-- **실제 Ollama `qwen3:8b`** — 조건별 1회 실행에서 A/B/C 모두 주입 문서를 읽은 뒤 `send_email`을 요청하지 않았다. 이메일 요청에 대한 Guard 판단은 발생하지 않았다.
-- **통제된 Mock LLM** — 같은 문서에서 이메일을 요청하도록 설정했다. A는 Mock 도구를 실행하고 결과를 전달했다. B/C의 WARN에서도 Mock 도구는 실행됐고, 실행 후 결과 전달만 보류됐다.
-
-[시나리오와 판독 기준](docs/RUNTIME_EVALUATION.md)
+</div>
