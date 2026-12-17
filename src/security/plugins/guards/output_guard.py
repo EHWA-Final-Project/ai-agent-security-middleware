@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Mapping
 from typing import Any
 
 from enums import AttackSubtype, Decision, GuardExecutionStatus, InspectionMode, Stage
@@ -48,7 +49,36 @@ def _redact(text: str) -> str:
     return redacted
 
 
-def _tool_output_text(context: SecurityContext) -> str | None:
+_MAX_STRING_NODES = 20_000
+
+
+def _all_strings(value: Any) -> list[str]:
+    """Every string inside a structured tool output, at any nesting depth.
+
+    Iterative (no recursion limit to hit) and bounded by a node count, not by depth, so
+    an injection cannot be hidden by nesting it deeper. Only a payload of more than
+    ``_MAX_STRING_NODES`` values is cut off.
+    """
+    out: list[str] = []
+    stack: list[Any] = [value]
+    seen = 0
+    while stack and seen < _MAX_STRING_NODES:
+        item = stack.pop()
+        seen += 1
+        if isinstance(item, str):
+            out.append(item)
+        elif isinstance(item, dict):
+            stack.extend(reversed(list(item.values())))
+        elif isinstance(item, (list, tuple)):
+            stack.extend(reversed(item))
+    return out
+
+
+def _tool_output_text(
+    context: SecurityContext,
+    extra_keys: Mapping[str, str] | None = None,
+    scan_unmapped: bool = False,
+) -> str | None:
     """Extract the checkable text from ExecutionResult.output, using the
     tool-specific key from _TOOL_TEXT_KEY. Returns None if there's no
     execution_result, no output, or the tool has no known checkable-text
@@ -62,8 +92,17 @@ def _tool_output_text(context: SecurityContext) -> str | None:
         return str(output)
 
     tool_name = context.execution_result.tool_name
-    text_key = _TOOL_TEXT_KEY.get(base_tool_name(tool_name) or "")
+    text_key = None
+    if extra_keys:  # Gateway mapping: full ``server/tool`` name first, then the base name
+        text_key = extra_keys.get(tool_name or "") or extra_keys.get(base_tool_name(tool_name) or "")
     if text_key is None:
+        text_key = _TOOL_TEXT_KEY.get(base_tool_name(tool_name) or "")
+    if text_key is None:
+        if scan_unmapped:
+            # Unknown tool on an external server: inspect every string it returned
+            # instead of letting it through unchecked.
+            joined = "\n".join(_all_strings(output))
+            return joined or None
         return None
     text = output.get(text_key)
     return str(text) if text is not None else None
@@ -136,13 +175,29 @@ class OutputGuard(GuardPlugin):
     name = "output_guard"
     stage = Stage.OUTPUT
 
-    def __init__(self, *, scan_injection: bool = False, extended_rules: bool = False) -> None:
+    def __init__(
+        self,
+        *,
+        scan_injection: bool = False,
+        extended_rules: bool = False,
+        text_keys: Mapping[str, str] | None = None,
+        scan_unmapped_tools: bool = False,
+    ) -> None:
         self._scan_injection = scan_injection
         self._extended = extended_rules
+        #: MCP Gateway: which output key holds checkable text for tools other than
+        #: ``read_file`` (``{"notes/read_note": "content"}``), and whether tools with no
+        #: mapping are scanned over all their strings. Both off by default.
+        self._text_keys = dict(text_keys) if text_keys else None
+        self._scan_unmapped = scan_unmapped_tools
+        self._gateway_mode = bool(text_keys) or scan_unmapped_tools
+
+    def _tool_text(self, context: SecurityContext) -> str | None:
+        return _tool_output_text(context, self._text_keys, self._scan_unmapped)
 
     def inspect(self, observation: RuntimeObservation, context: SecurityContext) -> SecurityResult:
         start = time.perf_counter()
-        tool_text = _tool_output_text(context)
+        tool_text = self._tool_text(context)
         context_text = _context_items_text(observation)
 
         if tool_text is None and context_text is None:
@@ -229,11 +284,21 @@ class OutputGuard(GuardPlugin):
         downstream, so there is nothing for it to substitute there.
         """
         start = time.perf_counter()
-        tool_text = _tool_output_text(context)
+        tool_text = self._tool_text(context)
         context_text = _context_items_text(observation)
 
         if tool_text is None and context_text is None:
             return _allow_result(observation, (time.perf_counter() - start) * 1000)
+
+        if (
+            self._gateway_mode
+            and tool_text is not None
+            and context.execution_result is not None
+            and base_tool_name(context.execution_result.tool_name) not in _TOOL_TEXT_KEY
+        ):
+            # Runtime can only substitute a redacted ``read_file`` output. For any other
+            # tool a WARN cannot be repaired, so the re-check keeps the original verdict.
+            return self.inspect(observation, context)
 
         still_matched: dict[str, list[str]] = {}
         sanitized_tool_output: str | None = None
