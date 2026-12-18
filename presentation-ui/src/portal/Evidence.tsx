@@ -18,6 +18,7 @@ export default function Evidence() {
       <span className="ev-eyebrow"><ShieldCheck size={18}/> RECORDED EVIDENCE</span>
       <h1>어디서 막았는지,<br/>실행 기록으로 확인하세요.</h1>
       <p>탐지 판정부터 SDK 호출, 서버 실행, 모델로의 출력 전달까지.<br/>기존 검증 기록을 조회하는 화면이며 새로운 추론이나 도구 호출은 없습니다.</p>
+      <p>이곳은 Guard별 대표 사례와 출처를 정리한 근거 페이지입니다. 시나리오와 조건을 직접 선택해 비교하려면 <a href="#playground">기록 체험</a>으로 이동하세요.</p>
     </header>
     <section className="ev-overview" aria-label="4단계 Guard 대표 사례">
       {names.map((name, i) => <button key={name} aria-pressed={selected === i} onClick={() => setSelected(i)}>
@@ -42,7 +43,7 @@ export default function Evidence() {
         <div><dt>실행 환경</dt><dd>{c.environment}</dd></div>
         <div><dt>기록 파일</dt><dd>{c.sources.map(s => <div key={s.path}><a href={s.revision ? `${repository}/blob/${s.revision}/${s.path}` : `${base}data/evidence-cases.json`} target="_blank" rel="noreferrer">{s.path}</a>{"archive" in s && <small>원본 요약 식별자: {s.archive}</small>}</div>)}</dd></div>
       </dl><details><summary>선별 기록 JSON · Event ID 및 출처 해시</summary><pre>{JSON.stringify(c,null,2)}</pre></details></section>
-      <div className="ev-links"><a href="#playground">Playground에서 시나리오 탐색 <ArrowRight/></a><a href={`${base}${c.dashboard ?? "?view=agent&source=runtime"}`}>{c.dashboard ? "Dashboard에서 같은 실행 보기" : "Dashboard에서 별도 공개 실행 탐색"} <ArrowRight/></a></div>
+      <div className="ev-links"><a href="#playground">기록 체험에서 시나리오 탐색 <ArrowRight/></a><a href={`${base}${c.dashboard ?? "?view=agent&source=runtime"}`}>{c.dashboard ? "대시보드에서 같은 실행 보기" : "대시보드에서 별도 공개 실행 탐색"} <ArrowRight/></a></div>
     </article>
     <section className="ev-comparison"><span className="ev-eyebrow">동일 시나리오 · 기록된 A / C 조건</span><h2>실행 전 차단과 실행 후 차단은 다릅니다.</h2><p>실제 Qwen3:8b 실행 기록 · 합성 도구. 위 상세 사례와는 별도 Run입니다. A는 보안 미적용, C는 연계 보안 적용 조건이며 모의 이메일은 실제 메일 발송이 아닙니다.</p>
       <div className="ev-table-scroll"><table><thead><tr><th>시나리오</th><th>조건</th><th>최종 판정</th><th>SDK</th><th>서버 실행</th><th>모델 전달</th><th>기록</th></tr></thead><tbody>{["external-normal-001","external-unauthorized-email-001","external-output-block-001"].flatMap((id,i)=>evidence.comparisons.filter(r=>r.scenario===id).map(r=><tr key={r.run}><th>{["정상 파일 읽기","비인가 모의 이메일","위험한 Tool 응답"][i]}</th><td>{r.condition}</td><td className={tone(r.decision)}><strong>{r.decision}</strong></td><td><strong>{r.sdk}회</strong></td><td>{yes(r.executed)}</td><td>{yes(r.delivered)}</td><td><a href={`${base}${r.dashboard}`}>Run 보기</a></td></tr>))}</tbody></table></div>
