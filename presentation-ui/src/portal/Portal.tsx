@@ -38,13 +38,13 @@ import Evidence from "./Evidence";
 
 const base = import.meta.env.BASE_URL;
 const pages = [
-  { id: "home", label: "Home" },
-  { id: "architecture", label: "Architecture" },
-  { id: "playground", label: "Playground" },
+  { id: "home", label: "홈" },
+  { id: "architecture", label: "보안 구조" },
+  { id: "playground", label: "기록 체험" },
   { id: "evidence", label: "보안 검증 사례" },
-  { id: "connect", label: "Integration" },
-  { id: "evaluation", label: "Evaluation" },
-  { id: "resources", label: "Resources" },
+  { id: "connect", label: "설치·연결" },
+  { id: "evaluation", label: "연구 결과" },
+  { id: "resources", label: "영상·설명서" },
 ];
 const pageFromHash = () => {
   const id = location.hash.slice(1);
@@ -280,11 +280,12 @@ function Playground({ data }: { data: Data }) {
     <>
       <div className="portal-title">
         <p className="eyebrow">RECORDED INTERACTIVE PLAYGROUND</p>
-        <h1>실행의 경계를 직접 살펴보세요.</h1>
+        <h1>시나리오를 고르고, 실행 기록을 비교하세요.</h1>
         <p>
           공개된 과거 실행 기록을 탐색·비교합니다. 새로운 입력, 추론 또는 Tool
           실행은 없습니다.
         </p>
+        <p>이곳에서는 시나리오와 A/B/C/D 조건을 직접 선택합니다. Guard별 대표 판정과 Rule·Run ID를 정리한 근거는 <a href="#evidence">보안 검증 사례</a>에서 확인하세요.</p>
       </div>
       <section className="playground-local-guide" aria-labelledby="local-playground-heading">
         <div>
@@ -779,7 +780,7 @@ export default function Portal() {
           ))}
         </nav>
         <a className="portal-dashboard-link" href={`${base}?view=overview`}>
-          Dashboard <ArrowUpRight size={16} />
+          실험 대시보드 <ArrowUpRight size={16} />
         </a>
       </header>
       </div>
@@ -832,14 +833,14 @@ export default function Portal() {
           <ProjectCredit />
         </div>
         <div>
-          <h3>Explore</h3>
+          <h3>둘러보기</h3>
           <a href="#playground">
             <Play size={16} />
-            Recorded Playground
+            기록 체험
           </a>
           <a href={`${base}?view=overview`}>
             <ChartBar size={16} />
-            Recorded Dashboard
+            실험 대시보드
           </a>
           <a href="#connect">
             <BookOpen size={16} />
@@ -847,7 +848,7 @@ export default function Portal() {
           </a>
         </div>
         <div>
-          <h3>Project</h3>
+          <h3>프로젝트</h3>
           <External href={repository}>
             <GithubLogo size={16} />
             GitHub

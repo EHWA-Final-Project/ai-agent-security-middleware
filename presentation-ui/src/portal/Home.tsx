@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, ShieldCheck, Fingerprint, Terminal, FileText, EnvelopeSimple, ShieldWarning, Play, GithubLogo, Check, Minus } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Fingerprint, Terminal, FileText, EnvelopeSimple, ShieldWarning, Play, GithubLogo, Check, Minus, TreeStructure, ChartBar } from "@phosphor-icons/react";
 import { BrandMark } from "../Branding";
 import { fmt, type Data } from "../data";
 import { documentUrl, recordedRuns, repository, scenarios, toolFacts } from "./records";
+import "./wayfinding.css";
 
 const base = import.meta.env.BASE_URL;
 const previewOptions = [
@@ -35,7 +36,7 @@ function ExecutionPreview({ data, error }: { data: Data | null; error: string })
         </> : <p className="preview-loading" role="status">{error || (data ? "이 조건의 공개 기록이 없습니다." : "공개 기록을 불러오고 있습니다…")}</p>}
       </div>
     </div>
-    <div className="preview-bottom"><span>판정 · SDK 호출 · 실행 · 전달을 구분해서 확인합니다.</span><a href="#playground">Playground 열기 <ArrowRight size={15}/></a></div>
+    <div className="preview-bottom"><span>판정 · SDK 호출 · 실행 · 전달을 구분해서 확인합니다.</span><a href="#playground">기록 체험 열기 <ArrowRight size={15}/></a></div>
   </div>;
 }
 
@@ -46,10 +47,28 @@ export default function Home({ data, error }: { data: Data | null; error: string
         <div className="hero-topline"><span><span className="mode-dot"/>AI AGENT SECURITY MIDDLEWARE</span><a href={repository} target="_blank" rel="noreferrer"><GithubLogo size={16}/>프로젝트 코드 <ArrowUpRight size={14}/></a></div>
         <div className="product-intro">
           <h1>AI의 도구 실행,<br/><em>확인하고 허용하세요.</em></h1>
-          <div><p>문서 속 지시가 도구 실행으로 이어지기 전에.<br/>GuardOn은 AI Agent와 MCP 사이에서<br className="desktop-break"/> 요청을 검사하고, 실행과 결과 전달을 통제합니다.</p><div className="portal-actions"><a className="button primary" href="#playground">Playground 체험 <ArrowRight size={18}/></a><a className="hero-text-link" href="#resources"><Play size={15} weight="fill"/>시연 영상 보기</a></div><small>설치 없이 Recorded 체험 · 직접 실행은 로컬 가이드로</small></div>
+          <div><p>문서 속 지시가 도구 실행으로 이어지기 전에.<br/>GuardOn은 AI Agent와 MCP 사이에서<br className="desktop-break"/> 요청을 검사하고, 실행과 결과 전달을 통제합니다.</p><div className="portal-actions"><a className="button primary" href="#playground">기록 체험 시작 <ArrowRight size={18}/></a><a className="hero-text-link" href="#resources"><Play size={15} weight="fill"/>시연 영상 보기</a></div><small>설치 없이 Recorded 체험 · 직접 실행은 로컬 가이드로</small></div>
         </div>
         <ExecutionPreview data={data} error={error}/>
         <div className="hero-capabilities"><span>네 단계의 Guard</span><span>SecurityContext</span><span>MCP · Python</span><span>SQLite Evidence</span></div>
+      </div>
+    </section>
+
+    <section className="product-section portal-wayfinding" aria-labelledby="portal-wayfinding-title">
+      <div className="product-section-heading"><p className="eyebrow">사이트 이용 안내</p><h2 id="portal-wayfinding-title">어떤 내용이 궁금한가요?</h2><p>홈에서는 프로젝트를 소개합니다. 아래에서 체험, 검증 근거, 설치 방법을 목적에 맞게 찾아보세요.</p></div>
+      <div className="portal-purpose-pair">
+        <a href="#playground"><Play size={25}/><span className="purpose-question">“조건을 바꾸면 결과가 어떻게 달라질까?”</span><h3>기록 체험 <ArrowRight size={19}/></h3><p>정상·공격 시나리오를 고르고, 기록된 A/B/C/D 조건의 실행 결과를 비교하거나 순서대로 재생합니다.</p><small>Playground · 기존 기록을 직접 탐색 · 새 AI 실행 없음</small></a>
+        <a href="#evidence"><Fingerprint size={25}/><span className="purpose-question">“무엇을 탐지했고, 어디서 막았을까?”</span><h3>보안 검증 사례 <ArrowRight size={19}/></h3><p>Guard별 대표 사례의 판정, 적용 Rule, SDK 호출과 출력 전달 여부를 Run ID 및 출처와 함께 확인합니다.</p><small>Evidence · 선별된 근거 확인 · 미검증 범위도 표시</small></a>
+      </div>
+      <p className="purpose-connection">같은 실행 기록을 서로 다른 관점에서 봅니다. <strong>기록 체험은 시나리오·조건 비교</strong>, <strong>보안 검증 사례는 단계별 판정과 출처 확인</strong>에 초점을 맞춥니다.</p>
+      <div className="portal-purpose-links">
+        {[
+          {href:"#architecture",title:"보안 구조",Icon:TreeStructure,text:"4단계 Guard와 Agent–MCP 연결 흐름을 이해합니다."},
+          {href:"#connect",title:"설치·연결",Icon:Terminal,text:"내 PC에 설치하고 Python·MCP를 연결해 직접 실행합니다."},
+          {href:"#evaluation",title:"연구 결과",Icon:ChartBar,text:"실험 조건, 평가 수치와 결과의 한계를 살펴봅니다."},
+          {href:"#resources",title:"영상·설명서",Icon:FileText,text:"시연 영상을 보고 사용자·개발자 PDF를 내려받습니다."},
+          {href:`${base}?view=overview`,title:"실험 대시보드",Icon:ShieldCheck,text:"공개 실험의 그래프, 조건 비교와 개별 기록을 자세히 조사합니다."},
+        ].map(({href,title,Icon,text})=><a key={href} href={href}><Icon size={23}/><h3>{title} <ArrowUpRight size={16}/></h3><p>{text}</p></a>)}
       </div>
     </section>
 
