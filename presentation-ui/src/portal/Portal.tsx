@@ -34,12 +34,14 @@ import { guideSections } from "./guide";
 import { films } from "./films";
 import ArchitecturePage from "./ArchitecturePage";
 import Home from "./Home";
+import Evidence from "./Evidence";
 
 const base = import.meta.env.BASE_URL;
 const pages = [
   { id: "home", label: "Home" },
   { id: "architecture", label: "Architecture" },
   { id: "playground", label: "Playground" },
+  { id: "evidence", label: "보안 검증 사례" },
   { id: "connect", label: "Integration" },
   { id: "evaluation", label: "Evaluation" },
   { id: "resources", label: "Resources" },
@@ -791,6 +793,8 @@ export default function Portal() {
       <main id="portal-content" tabIndex={-1}>
         {page === "home" ? (
           <Home data={data} error={error} />
+        ) : page === "evidence" ? (
+          <Evidence />
         ) : page === "connect" ? (
           <Connect />
         ) : page === "python" ? (
