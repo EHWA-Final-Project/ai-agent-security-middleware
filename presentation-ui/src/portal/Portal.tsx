@@ -35,6 +35,7 @@ import { films } from "./films";
 import ArchitecturePage from "./ArchitecturePage";
 import Home from "./Home";
 import Evidence from "./Evidence";
+import PortalNavigation from "./PortalNavigation";
 
 const base = import.meta.env.BASE_URL;
 const pages = [
@@ -764,21 +765,7 @@ export default function Portal() {
           </span>
         </a>
         <button className="portal-menu-toggle" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen} aria-controls="portal-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={23}/> : <List size={23}/>}</button>
-        <nav id="portal-navigation" aria-label="포털 메뉴" className={menuOpen ? "is-open" : ""}>
-          {pages.map((p) => (
-            <a
-              key={p.id}
-              href={`#${p.id}`}
-              aria-current={
-                page === p.id || (page === "python" && p.id === "connect")
-                  ? "page"
-                  : undefined
-              }
-            >
-              {p.label}
-            </a>
-          ))}
-        </nav>
+        <PortalNavigation pages={pages} page={page} mobileOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
         <a className="portal-dashboard-link" href={`${base}?view=overview`}>
           실험 대시보드 <ArrowUpRight size={16} />
         </a>
