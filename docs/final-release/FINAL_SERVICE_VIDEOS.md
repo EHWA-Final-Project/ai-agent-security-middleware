@@ -1,6 +1,6 @@
 # GuardOn 최종 서비스 시연 영상
 
-최신 공개 포털을 Chrome에서 직접 클릭·스크롤·조건 변경하여 녹화했습니다. 공통 장면을 재사용한 두 편집본이며 한국어 자막을 영상에 포함했습니다. 음성은 없습니다.
+최신 공개 포털을 Chrome에서 직접 클릭·스크롤·조건 변경하여 녹화했습니다. 공통 장면을 재사용한 두 편집본이며 한국어 자막을 영상에 포함했습니다. 각 줄의 글자 뒤에만 불투명 검정 박스를 두고 흰색 글씨로 표시합니다. 전체 폭의 검정 띠와 작은 장 제목은 제거했습니다. 음성은 없습니다.
 
 녹화 기준 dev: `2547f1b3fc27f8b9d6af46dcde2d55348fac8fbb`
 
@@ -93,8 +93,8 @@
   {
     "file": "GuardOn_Full_Demo_KR.mp4",
     "publicFile": "GuardOn_Full.mp4",
-    "sha256": "7dc9f3d195a22cef10dbfc4522ae2702eedf4451306e4c0ddc255dc442e6e891",
-    "bytes": 14551865,
+    "sha256": "45e32f16f8c28d5f3d9e87cf0f2156be64c3d079374d369241aa329db9dd5377",
+    "bytes": 14707207,
     "duration": 350.934,
     "width": 1920,
     "height": 1080,
@@ -104,8 +104,8 @@
   {
     "file": "GuardOn_Presentation_Demo_KR.mp4",
     "publicFile": "GuardOn_Short.mp4",
-    "sha256": "f6b7f41a68845835be87e626471ba8bc0f7dca87354dcee39f68bd5ba56d280f",
-    "bytes": 9768619,
+    "sha256": "2dc3ffdfe246af68d75feb5fb5d0d3383f5674f16ed4ddf7ff441879eea8366a",
+    "bytes": 9688076,
     "duration": 173,
     "width": 1920,
     "height": 1080,
