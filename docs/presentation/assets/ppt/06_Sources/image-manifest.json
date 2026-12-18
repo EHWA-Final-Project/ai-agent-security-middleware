@@ -1,0 +1,137 @@
+[
+  {
+    "file": "01_Site_Playground/01_Official_Portal.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "01_Site_Playground/02_Recorded_Playground.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "01_Site_Playground/03_Output_Control.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "01_Site_Playground/04_Mobile_Portal.png",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "02_Dashboard_Evidence/01_Dashboard_overview.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "02_Dashboard_Evidence/02_Dashboard_agent.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "02_Dashboard_Evidence/03_Dashboard_comparison.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "02_Dashboard_Evidence/04_Dashboard_benchmark.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "02_Dashboard_Evidence/05_Dashboard_evidence.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "02_Dashboard_Evidence/06_Recorded_Guard_Evidence.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "02_Dashboard_Evidence/07_Dashboard_Record_Detail.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "02_Dashboard_Evidence/08_Actual_SQLite_Evidence.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "03_Architecture/01_System_Architecture.png",
+    "width": 980,
+    "height": 930
+  },
+  {
+    "file": "03_Architecture/02_Library_and_MCP_Proxy.png",
+    "width": 1184,
+    "height": 381
+  },
+  {
+    "file": "03_Architecture/03_Security_Execution_Flow.png",
+    "width": 1184,
+    "height": 337
+  },
+  {
+    "file": "03_Architecture/04_Cross_Layer_B_C_D.png",
+    "width": 1184,
+    "height": 382
+  },
+  {
+    "file": "04_MCP_Execution/01_MCP_Connection_Guide.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "04_MCP_Execution/02_Python_Library_Guide.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "04_MCP_Execution/03_Actual_MCP_Normal_and_Block.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "04_MCP_Execution/04_Actual_Scripted_Library.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "04_MCP_Execution/05_ToolPolicy_Configuration.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "file": "05_QR/Dashboard.png",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "05_QR/GitHub.png",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "05_QR/Guide.png",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "05_QR/Playground.png",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "05_QR/Portal.png",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "05_QR/Video.png",
+    "width": 1023,
+    "height": 1023
+  }
+]
