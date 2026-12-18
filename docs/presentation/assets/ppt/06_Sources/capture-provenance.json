@@ -1,0 +1,104 @@
+[
+  {
+    "file": "01_Site_Playground/01_Official_Portal.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/",
+    "notes": "Published portal; 1920x1080",
+    "capturedAt": "2026-12-17T18:28:21.897Z"
+  },
+  {
+    "file": "01_Site_Playground/02_Recorded_Playground.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#playground",
+    "notes": "Recorded data, not live model execution",
+    "capturedAt": "2026-12-17T18:28:22.088Z"
+  },
+  {
+    "file": "02_Dashboard_Evidence/06_Recorded_Guard_Evidence.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#playground",
+    "notes": "Recorded guard detail; available fields only",
+    "capturedAt": "2026-12-17T18:28:22.389Z"
+  },
+  {
+    "file": "01_Site_Playground/03_Output_Control.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#playground",
+    "notes": "Recorded: execution and delivery are separate",
+    "capturedAt": "2026-12-17T18:28:22.874Z"
+  },
+  {
+    "file": "02_Dashboard_Evidence/07_Dashboard_Record_Detail.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/?view=agent&source=runtime&run=abc_postblock%2FC-external-output-block-001%2Fobservation_summary.json",
+    "notes": "Deep link to the actual Recorded run",
+    "capturedAt": "2026-12-17T18:28:24.206Z"
+  },
+  {
+    "file": "02_Dashboard_Evidence/01_Dashboard_overview.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/?view=overview",
+    "notes": "Existing published Dashboard; original evaluation values",
+    "capturedAt": "2026-12-17T18:28:25.070Z"
+  },
+  {
+    "file": "02_Dashboard_Evidence/02_Dashboard_agent.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/?view=agent",
+    "notes": "Existing published Dashboard; original evaluation values",
+    "capturedAt": "2026-12-17T18:28:25.880Z"
+  },
+  {
+    "file": "02_Dashboard_Evidence/03_Dashboard_comparison.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/?view=comparison",
+    "notes": "Existing published Dashboard; original evaluation values",
+    "capturedAt": "2026-12-17T18:28:26.704Z"
+  },
+  {
+    "file": "02_Dashboard_Evidence/04_Dashboard_benchmark.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/?view=benchmark",
+    "notes": "Existing published Dashboard; original evaluation values",
+    "capturedAt": "2026-12-17T18:28:27.882Z"
+  },
+  {
+    "file": "02_Dashboard_Evidence/05_Dashboard_evidence.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/?view=evidence",
+    "notes": "Existing published Dashboard; original evaluation values",
+    "capturedAt": "2026-12-17T18:28:28.821Z"
+  },
+  {
+    "file": "04_MCP_Execution/01_MCP_Connection_Guide.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#connect",
+    "notes": "Installation guide, not a running remote MCP service",
+    "capturedAt": "2026-12-17T18:28:29.632Z"
+  },
+  {
+    "file": "04_MCP_Execution/02_Python_Library_Guide.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#python",
+    "notes": "Python Library integration guide",
+    "capturedAt": "2026-12-17T18:28:29.766Z"
+  },
+  {
+    "file": "03_Architecture/01_System_Architecture.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#architecture",
+    "notes": "Implementation-based published system diagram",
+    "capturedAt": "2026-12-17T18:28:30.013Z"
+  },
+  {
+    "file": "03_Architecture/02_Library_and_MCP_Proxy.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#architecture",
+    "notes": "Customer process boundaries; proxy does not see full prompt/context automatically",
+    "capturedAt": "2026-12-17T18:28:30.211Z"
+  },
+  {
+    "file": "03_Architecture/03_Security_Execution_Flow.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#architecture",
+    "notes": "Pre-execution block vs post-execution output control",
+    "capturedAt": "2026-12-17T18:28:30.379Z"
+  },
+  {
+    "file": "03_Architecture/04_Cross_Layer_B_C_D.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/#architecture",
+    "notes": "Independent / Linked / Adaptive Linked",
+    "capturedAt": "2026-12-17T18:28:30.508Z"
+  },
+  {
+    "file": "01_Site_Playground/04_Mobile_Portal.png",
+    "url": "https://ehwa-final-project.github.io/ai-agent-security-middleware/portal/",
+    "notes": "Chrome mobile viewport, not physical phone",
+    "capturedAt": "2026-12-17T18:28:31.268Z"
+  }
+]

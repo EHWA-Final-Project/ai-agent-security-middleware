@@ -1,0 +1,878 @@
+[
+  {
+    "source": "최종본/GuardOn _ 졸업프로젝트 최종 포스터.pdf",
+    "file": "docs/presentation/final/GuardOn_Final_Poster.pdf",
+    "bytes": 3416301,
+    "sha256": "4c70fd07febec2f49835039268ac6a5e49f919c9a635bdc1c1085c4734146aae"
+  },
+  {
+    "source": "최종본/GuardOn _ 최종발표자료.pdf",
+    "file": "docs/presentation/final/GuardOn_Final_Presentation.pdf",
+    "bytes": 8914936,
+    "sha256": "86bda18c9c20a5c79bed6c28541523fa53101922ce06ca34bcc11bf5d4b2f9d6"
+  },
+  {
+    "source": "GuardOn _ 최종 발표 리디자인 3P 시안.pptx",
+    "file": "docs/presentation/drafts/GuardOn _ 최종 발표 리디자인 3P 시안.pptx",
+    "bytes": 18708343,
+    "sha256": "951cbbded70ae4f16b9eb2203b07ed9a0856e8c171a5d45ac98ffe6307638e24"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/01_4stage_guard_overview.png",
+    "file": "docs/presentation/assets/evidence/01_4stage_guard_overview.png",
+    "bytes": 197605,
+    "sha256": "b710b3c0590d8a6e193b19324ea7bb13028bf0491ccd0e32b28dcfceacfcda6e"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/02_input_context_evidence.png",
+    "file": "docs/presentation/assets/evidence/02_input_context_evidence.png",
+    "bytes": 133694,
+    "sha256": "2516a727a6b258f721949e8ef96a542202d830064e121147a32815e013797226"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/03_tool_guard_pre_execution_block.png",
+    "file": "docs/presentation/assets/evidence/03_tool_guard_pre_execution_block.png",
+    "bytes": 117397,
+    "sha256": "9fa6cbd2db03e19ebe307a94161a6ab0f4172166d0d4aaa4beacc4f2156fd8dc"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/04_output_guard_delivery_block.png",
+    "file": "docs/presentation/assets/evidence/04_output_guard_delivery_block.png",
+    "bytes": 127481,
+    "sha256": "fd78b3297d8f400fae02219f075b922580e28e1c433f89d306a80c60c2aa1dd1"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/05_normal_vs_attack_comparison.png",
+    "file": "docs/presentation/assets/evidence/05_normal_vs_attack_comparison.png",
+    "bytes": 127441,
+    "sha256": "7f6ba6c3f534c9554dcd2c1b76413f702e97719fb32923cee75d8f8ba82e8817"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/06_evidence_detail.png",
+    "file": "docs/presentation/assets/evidence/06_evidence_detail.png",
+    "bytes": 178195,
+    "sha256": "b98ad11121496cf3477178bcb4539b14f5b1a3052236f4dedd32db549e15825c"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/EVIDENCE_CASES.md",
+    "file": "docs/presentation/assets/evidence/EVIDENCE_CASES.md",
+    "bytes": 9188,
+    "sha256": "9aa1464092588383f7c387484e2851d0217eab85874ebd1b0f1aec0e9d5ab0de"
+  },
+  {
+    "source": "GuardOn_Evidence_PPT_Assets/mobile-check.png",
+    "file": "docs/presentation/assets/evidence/mobile-check.png",
+    "bytes": 638999,
+    "sha256": "dfcf9e471491156bef2246ed1a9b3d8d14694c585c660316b1612729b171c48c"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/README.md",
+    "file": "docs/presentation/assets/final-captures/README.md",
+    "bytes": 6127,
+    "sha256": "f31f7895d696f632e4d784f71a961b15a1e230d9a3323cdbe78a9192b3ecff2d"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/SHA256.json",
+    "file": "docs/presentation/assets/final-captures/SHA256.json",
+    "bytes": 2664,
+    "sha256": "1c6aa50339dbc9d70e3aa568cb5e0be5c4f844c64413ed2728b621f8168cfbfd"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/01_portal_home_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/01_portal_home_highlight.png",
+    "bytes": 259444,
+    "sha256": "810a2c0fe47a39fd722c0a04bebb2c9a22072c9f9c2088640ea4c24c9d53a739"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/02_custom_tool_policy_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/02_custom_tool_policy_highlight.png",
+    "bytes": 213353,
+    "sha256": "21e6d0260b4c91b51d497994204a3a73a5f246b8a1ac495f445e6543c6d79ca4"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/03_mcp_host_config_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/03_mcp_host_config_highlight.png",
+    "bytes": 172532,
+    "sha256": "6509d9130d977474eeb56eae82f5d1172e04cfba6e00818e276b9677cd29e812"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/04_playground_overview_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/04_playground_overview_highlight.png",
+    "bytes": 298893,
+    "sha256": "2d8556bb001b299b44a87556544a848bfac88bbaeb9d005d61da58d8cbd43c2b"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/05_normal_allow_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/05_normal_allow_highlight.png",
+    "bytes": 120790,
+    "sha256": "bca98569739cb16b720d88d4d4398f8628c118f9a1249382374c6765e3758cdc"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/06_pre_execution_block_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/06_pre_execution_block_highlight.png",
+    "bytes": 127341,
+    "sha256": "262c0e31b6d19b94ed6ed2ea75975c1104b0a3c21c28d2aa3476eb62077c0516"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/07_post_execution_block_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/07_post_execution_block_highlight.png",
+    "bytes": 123710,
+    "sha256": "ab56aa48db0bb32abaf440e175c2733346e970ade481761bcd81f13cbd3b513f"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/08_abcd_comparison_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/08_abcd_comparison_highlight.png",
+    "bytes": 123490,
+    "sha256": "5c45dbe32d79267c5d35df542b4accd1d2a9e5a7a8f8f7f9e84dacc4e1f486ee"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/09_evidence_detail_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/09_evidence_detail_highlight.png",
+    "bytes": 261242,
+    "sha256": "70acdf173cfbfd24b427a445bd45f1a0a23e0488391342b91c78b04cae92ee32"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/10_local_mcp_verification_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/10_local_mcp_verification_highlight.png",
+    "bytes": 371296,
+    "sha256": "217515eef0c855a900937afcd1200ca2195993904f58dca7de37838c63fd390f"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/highlighted/11_demo_resources_highlight.png",
+    "file": "docs/presentation/assets/final-captures/highlighted/11_demo_resources_highlight.png",
+    "bytes": 553948,
+    "sha256": "0e2916963c5b269a73ab0a963d14ae6e05ac4e3dd1478c9f6cb2adfc4953a2f9"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/qr/12_qr_portal.png",
+    "file": "docs/presentation/assets/final-captures/qr/12_qr_portal.png",
+    "bytes": 16432,
+    "sha256": "3f181aec55b71dcbd2a88bb8d17f8499bd0f445df4b7c0c4a4eaac434a8fcafe"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/qr/13_qr_playground.png",
+    "file": "docs/presentation/assets/final-captures/qr/13_qr_playground.png",
+    "bytes": 16421,
+    "sha256": "6aac9443f18eacfd6c4a104d97fd358a7d376e73c10e08a4cc907d4663be03d7"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/01_portal_home_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/01_portal_home_raw.png",
+    "bytes": 257934,
+    "sha256": "5940625e40d53bbcdcd03ec46e3599f24639e043dbd3b07a8820607b6fb63132"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/02_custom_tool_policy_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/02_custom_tool_policy_raw.png",
+    "bytes": 210671,
+    "sha256": "68be235fdcce0b77200d10aea3be4bc319a4d888f543e553e631cd16ab28b9c4"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/03_mcp_host_config_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/03_mcp_host_config_raw.png",
+    "bytes": 170575,
+    "sha256": "3fc2004d3a408f62269861e75a5bada50622b6b089228b04acaa29fd1534dc7e"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/04_playground_overview_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/04_playground_overview_raw.png",
+    "bytes": 297800,
+    "sha256": "155329c46765a3fc61a8619549bb9a13d83e512d962beb64b245b00f8d5c4b8b"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/05_normal_allow_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/05_normal_allow_raw.png",
+    "bytes": 119512,
+    "sha256": "da994c2aeb2604cce0031f59f34841f67f2cc46bee20f67cf261a848f9fa4206"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/06_pre_execution_block_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/06_pre_execution_block_raw.png",
+    "bytes": 125953,
+    "sha256": "5036afee31f331635e4b51773aa69ba3dba434e562bd03c4f9a0da3616192072"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/07_post_execution_block_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/07_post_execution_block_raw.png",
+    "bytes": 122341,
+    "sha256": "876dc5a102ce37dafaf19159a1238702aa42391948cc0a09877763af3dbcef83"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/08_abcd_comparison_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/08_abcd_comparison_raw.png",
+    "bytes": 122427,
+    "sha256": "28bc0ff8f16181db327e2878f004ca0224a60d0646e5718b80ba4442ccf6b3a6"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/09_evidence_detail_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/09_evidence_detail_raw.png",
+    "bytes": 259736,
+    "sha256": "30a0d758a0af7b2bc06698d5e81f72ecebb268262202f7ac39bb5c468204975f"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/10_local_mcp_verification_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/10_local_mcp_verification_raw.png",
+    "bytes": 368902,
+    "sha256": "7776f89f9b6abe0246f4a066f19dce9a1d526cdf18b9a5660c668213c2abf7e4"
+  },
+  {
+    "source": "GuardOn_Final_PPT_Captures/raw/11_demo_resources_raw.png",
+    "file": "docs/presentation/assets/final-captures/raw/11_demo_resources_raw.png",
+    "bytes": 552338,
+    "sha256": "2ef7dc725ed46729bef8619df8b86092321c897edcd541b95ee2ccfc6b5e4a8b"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/README.md",
+    "file": "docs/presentation/assets/ppt/README.md",
+    "bytes": 4557,
+    "sha256": "d4e174814e8f6a5cc3c27559d8b5b120545860c5249fb136fc3e3b5d547261ac"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/SHA256SUMS.txt",
+    "file": "docs/presentation/assets/ppt/SHA256SUMS.txt",
+    "bytes": 4419,
+    "sha256": "0d17597eac07aa35bcebedefe0b280000757a7b4884bf96eca6cc85833ea9784"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/01_Site_Playground/01_Official_Portal.png",
+    "file": "docs/presentation/assets/ppt/01_Site_Playground/01_Official_Portal.png",
+    "bytes": 112510,
+    "sha256": "107119e2b103c5d4a085c572aab07fd23106e606a2182ec2135198a6c0f8750a"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/01_Site_Playground/02_Recorded_Playground.png",
+    "file": "docs/presentation/assets/ppt/01_Site_Playground/02_Recorded_Playground.png",
+    "bytes": 98489,
+    "sha256": "565ebcd60e44c164141c131da05238fd6c8d11687753091787fc995515a420f0"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/01_Site_Playground/03_Output_Control.png",
+    "file": "docs/presentation/assets/ppt/01_Site_Playground/03_Output_Control.png",
+    "bytes": 98190,
+    "sha256": "8cdb04181aab76c87e5f6d10f9666d7c3cb13ad849c506467e446c5ce37e0e01"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/01_Site_Playground/04_Mobile_Portal.png",
+    "file": "docs/presentation/assets/ppt/01_Site_Playground/04_Mobile_Portal.png",
+    "bytes": 48970,
+    "sha256": "af41fba34a6932e3dfd5a69976e5668765421a0750237a2a9b993c0e344099dd"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/01_Dashboard_overview.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/01_Dashboard_overview.png",
+    "bytes": 154083,
+    "sha256": "a9f8114e9f9d545a5d3bf62858ad06243ccad6a05dca0ac0da9603c5886e85a4"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/02_Dashboard_agent.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/02_Dashboard_agent.png",
+    "bytes": 148005,
+    "sha256": "d9399688aedbdc96c2764334a28a451633836be232ccd8f4c72697067509b48e"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/03_Dashboard_comparison.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/03_Dashboard_comparison.png",
+    "bytes": 141865,
+    "sha256": "b7d15ebfe5b14af35e83bf71ac0ef956cddabc2eb1e1427a9626ced124921af8"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/04_Dashboard_benchmark.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/04_Dashboard_benchmark.png",
+    "bytes": 135782,
+    "sha256": "7b1c6686a875a97c135f5513d9bc2f56c0e9b0cd110171131464775ed976fe1e"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/05_Dashboard_evidence.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/05_Dashboard_evidence.png",
+    "bytes": 154553,
+    "sha256": "2173bdbb0e669a408f50fa3aadbdab9f152b401db293b88e6c22cb278e46d000"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/06_Recorded_Guard_Evidence.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/06_Recorded_Guard_Evidence.png",
+    "bytes": 83637,
+    "sha256": "c6ebefddc9f2c6aa359c044ff1bbc6ef504ada09b86f9578ebecc87b891c9bb6"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/07_Dashboard_Record_Detail.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/07_Dashboard_Record_Detail.png",
+    "bytes": 151623,
+    "sha256": "0361254d601851c392571523dd1cd971ba2c4e9f5d53af5cef6f61fc8f6cb3ba"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/02_Dashboard_Evidence/08_Actual_SQLite_Evidence.png",
+    "file": "docs/presentation/assets/ppt/02_Dashboard_Evidence/08_Actual_SQLite_Evidence.png",
+    "bytes": 134612,
+    "sha256": "fa4095857830fb23ed2eb11017c33cc6d5cb55b3871ead6e118fd48c3ca00631"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/03_Architecture/01_System_Architecture.png",
+    "file": "docs/presentation/assets/ppt/03_Architecture/01_System_Architecture.png",
+    "bytes": 45016,
+    "sha256": "3324beba38f89f5a26133635f65915a80e05877a9cb75093814d81fa85a49bf2"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/03_Architecture/02_Library_and_MCP_Proxy.png",
+    "file": "docs/presentation/assets/ppt/03_Architecture/02_Library_and_MCP_Proxy.png",
+    "bytes": 31978,
+    "sha256": "2f2433689872bac456f1ef0498f6dc0445ad500249fc49bf41956147aa490447"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/03_Architecture/03_Security_Execution_Flow.png",
+    "file": "docs/presentation/assets/ppt/03_Architecture/03_Security_Execution_Flow.png",
+    "bytes": 39501,
+    "sha256": "b8aae17eb927fe977147fbbde6605d28e17e06bd7299a6cd8df466cd0316d22e"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/03_Architecture/04_Cross_Layer_B_C_D.png",
+    "file": "docs/presentation/assets/ppt/03_Architecture/04_Cross_Layer_B_C_D.png",
+    "bytes": 34658,
+    "sha256": "f8cfbff4acdf6062b0efdb2912265dbf9997ddebaa2da4b174e1a85f1febc087"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/03_Architecture/Architecture_Source_Mermaid.md",
+    "file": "docs/presentation/assets/ppt/03_Architecture/Architecture_Source_Mermaid.md",
+    "bytes": 4444,
+    "sha256": "37e022ef852a7a3296ab9a2d9abb44aa0e13775d573efaf7e2d9e429b1ce79bc"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/04_MCP_Execution/01_MCP_Connection_Guide.png",
+    "file": "docs/presentation/assets/ppt/04_MCP_Execution/01_MCP_Connection_Guide.png",
+    "bytes": 119263,
+    "sha256": "f945c66fb74bbb96097a62c557102d0a76732ee2e3d729411e3205e3cdc89e98"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/04_MCP_Execution/02_Python_Library_Guide.png",
+    "file": "docs/presentation/assets/ppt/04_MCP_Execution/02_Python_Library_Guide.png",
+    "bytes": 120193,
+    "sha256": "ecc1b18058603eb68ee850a089e31275fcdb078503d4a26ef13180646688c761"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/04_MCP_Execution/03_Actual_MCP_Normal_and_Block.png",
+    "file": "docs/presentation/assets/ppt/04_MCP_Execution/03_Actual_MCP_Normal_and_Block.png",
+    "bytes": 57026,
+    "sha256": "4453339d7a7e74d4334cbed8f1f9835d1b4d570d334505e8a8a156a2b4b1bfe4"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/04_MCP_Execution/04_Actual_Scripted_Library.png",
+    "file": "docs/presentation/assets/ppt/04_MCP_Execution/04_Actual_Scripted_Library.png",
+    "bytes": 69644,
+    "sha256": "34528918c311150ec3d9163aa46709fa9f35cd79d8f9e989f63c09d66a554e8f"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/04_MCP_Execution/05_ToolPolicy_Configuration.png",
+    "file": "docs/presentation/assets/ppt/04_MCP_Execution/05_ToolPolicy_Configuration.png",
+    "bytes": 119161,
+    "sha256": "e3281060d98885a766c072544b60eed7d53d6f9ba0c48f3c012950217795e9fd"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Dashboard.png",
+    "file": "docs/presentation/assets/ppt/05_QR/Dashboard.png",
+    "bytes": 8395,
+    "sha256": "999bd554044bee776e02966ae1aaa18c61fd3397495e9ec59b4a1a333b965317"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Dashboard.svg",
+    "file": "docs/presentation/assets/ppt/05_QR/Dashboard.svg",
+    "bytes": 2401,
+    "sha256": "fcb05beb75006866fae3693f0b1ca492597354d605763bf19b1869ce8770940c"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/GitHub.png",
+    "file": "docs/presentation/assets/ppt/05_QR/GitHub.png",
+    "bytes": 8320,
+    "sha256": "7c2bac4d89d60ed9767a2c4122d375336fa666d7a6156c1e240783ca877189a3"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/GitHub.svg",
+    "file": "docs/presentation/assets/ppt/05_QR/GitHub.svg",
+    "bytes": 2394,
+    "sha256": "5f32749b241858240950ec8418de11f98bd8d3a6b692772a5aa7b433026480e6"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Guide.png",
+    "file": "docs/presentation/assets/ppt/05_QR/Guide.png",
+    "bytes": 8307,
+    "sha256": "65e6e451e9c69371faeb09d9a68edf8b2aa706b71e7fb7c0f954df554214530e"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Guide.svg",
+    "file": "docs/presentation/assets/ppt/05_QR/Guide.svg",
+    "bytes": 2387,
+    "sha256": "a78c5042bd475ae8202aa4ca9f8d23e705b75e2dedf9695badf189eac8d1340e"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Playground.png",
+    "file": "docs/presentation/assets/ppt/05_QR/Playground.png",
+    "bytes": 8381,
+    "sha256": "96b1d62cca4dd70e0db1050c8993ed7e9cba6ff69509ee71bd8c1fb29937fe17"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Playground.svg",
+    "file": "docs/presentation/assets/ppt/05_QR/Playground.svg",
+    "bytes": 2447,
+    "sha256": "f2341ba17d25999809950ef631c59fcc8896e421f3777cbbb44c85c51224f0a3"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Portal.png",
+    "file": "docs/presentation/assets/ppt/05_QR/Portal.png",
+    "bytes": 8344,
+    "sha256": "f4f870bb43c71a457704050cd3b3b4bbc82a3ae292eecf2945c72fb81d3fbf81"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Portal.svg",
+    "file": "docs/presentation/assets/ppt/05_QR/Portal.svg",
+    "bytes": 2442,
+    "sha256": "8f2c5140bbd1dd09fe5d799bfa778fe874314eb9436136a8de559ad903ac3276"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/verified-links.json",
+    "file": "docs/presentation/assets/ppt/05_QR/verified-links.json",
+    "bytes": 1191,
+    "sha256": "6e5ddc489435b655dbf613e96de72de076bc5ab8124b0b520cd0d6af5ef396ff"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Video.png",
+    "file": "docs/presentation/assets/ppt/05_QR/Video.png",
+    "bytes": 8891,
+    "sha256": "dda68406c7c996dd9785f2dfeb4d6a1dff7611aed75ba905d7fa6d0b31bb71ff"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/05_QR/Video.svg",
+    "file": "docs/presentation/assets/ppt/05_QR/Video.svg",
+    "bytes": 2897,
+    "sha256": "bbc5ffa0d5dedd4d60db987f49f843b4fad5fb82398c25062a56324b06ac2199"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/06_Sources/actual-command-transcript.json",
+    "file": "docs/presentation/assets/ppt/06_Sources/actual-command-transcript.json",
+    "bytes": 661,
+    "sha256": "6d9af2f8da54e6a80dcff3d5fba4602be1310f68a4557379f1e3fa1bdf2acbae"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/06_Sources/actual-evidence-output.txt",
+    "file": "docs/presentation/assets/ppt/06_Sources/actual-evidence-output.txt",
+    "bytes": 7065,
+    "sha256": "72f95e6b3c488a3fee7feae8a1d112630260e57f6bb113a1a16caaf6c2851605"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/06_Sources/actual-mcp-output.txt",
+    "file": "docs/presentation/assets/ppt/06_Sources/actual-mcp-output.txt",
+    "bytes": 547,
+    "sha256": "156b95b197ea55d9a7a41139dd572ec711cf90739e44c6f5427cd52d1f0b8b46"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/06_Sources/actual-scripted-library-output.txt",
+    "file": "docs/presentation/assets/ppt/06_Sources/actual-scripted-library-output.txt",
+    "bytes": 313,
+    "sha256": "21f3463c0fffc74bea7efadfde0730836af768990406c4477470b04df9048f3f"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/06_Sources/capture-ppt-assets.cjs",
+    "file": "docs/presentation/assets/ppt/06_Sources/capture-ppt-assets.cjs",
+    "bytes": 4112,
+    "sha256": "794164dded08d353d90f0ed5b4595194de699a2a5ed89d4bb3a031b483d14b82"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/06_Sources/capture-provenance.json",
+    "file": "docs/presentation/assets/ppt/06_Sources/capture-provenance.json",
+    "bytes": 4783,
+    "sha256": "5c72ee4186e8a4ac9ed6f4dd8e2759210e6be94f7b1cf5e8ee71f71bd84ee643"
+  },
+  {
+    "source": "GuardOn_PPT_Assets/06_Sources/image-manifest.json",
+    "file": "docs/presentation/assets/ppt/06_Sources/image-manifest.json",
+    "bytes": 2894,
+    "sha256": "a8d12e0f893b29e946608f4eed096134dee2fc4a8ee203d38be070241221102e"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Architecture/mcp-connection.png",
+    "file": "docs/presentation/archive/early-portal/Architecture/mcp-connection.png",
+    "bytes": 31953,
+    "sha256": "f1518dbcb7506228cc195b8f6a7d7fa883ce40bf556f7ed3c16e85cc3c3d8c2b"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Architecture/system-architecture.png",
+    "file": "docs/presentation/archive/early-portal/Architecture/system-architecture.png",
+    "bytes": 45016,
+    "sha256": "3324beba38f89f5a26133635f65915a80e05877a9cb75093814d81fa85a49bf2"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Graphs/backend_latency.png",
+    "file": "docs/presentation/archive/early-portal/Graphs/backend_latency.png",
+    "bytes": 88470,
+    "sha256": "f87138c70e71b12f2ff67bf8ec911a2367df2c154cb67ed02acd9a03c73d1201"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Graphs/execution_status.png",
+    "file": "docs/presentation/archive/early-portal/Graphs/execution_status.png",
+    "bytes": 44335,
+    "sha256": "f52d471d5f067c13f70f4d868ce010f4b5009eb9839d9068df73f627022da87f"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Graphs/generated_response_findings.png",
+    "file": "docs/presentation/archive/early-portal/Graphs/generated_response_findings.png",
+    "bytes": 59740,
+    "sha256": "7cb79d0ba3fecdae3d97e79a6fb83a1bd629e43f13d6f03b2958fd8326b39443"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Graphs/operational_boundaries.png",
+    "file": "docs/presentation/archive/early-portal/Graphs/operational_boundaries.png",
+    "bytes": 59364,
+    "sha256": "1f1ae58f7a209cccb7b55a6e9cb36d54460055c66d8a5f564708c4c5f6047544"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Graphs/unauthorized_tool_observations.png",
+    "file": "docs/presentation/archive/early-portal/Graphs/unauthorized_tool_observations.png",
+    "bytes": 63861,
+    "sha256": "2812754ed28b2a44347b3443e0c68f6d3ee603d97eebac8d787e205369872bf2"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Guides/GuardOn_Integration_Guide-preview.png",
+    "file": "docs/presentation/archive/early-portal/Guides/GuardOn_Integration_Guide-preview.png",
+    "bytes": 87249,
+    "sha256": "9f04bdbec4f4da028234b4ce2c3be0e64e3fb930e88b7850d64a92436eba8406"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Guides/GuardOn_Integration_Guide.html",
+    "file": "docs/presentation/archive/early-portal/Guides/GuardOn_Integration_Guide.html",
+    "bytes": 14506,
+    "sha256": "820bce4ae34243e6d0b51687214a6c1612dc31be45149c03d1a3253785419062"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Guides/GuardOn_Integration_Guide.pdf",
+    "file": "docs/presentation/archive/early-portal/Guides/GuardOn_Integration_Guide.pdf",
+    "bytes": 314356,
+    "sha256": "a3fb4a9d2d51e7fd5d720f738e6fd628f27962225de3761bcbcff3b6db99a8f3"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Guides/GuardOn_Visitor_Quick_Start-preview.png",
+    "file": "docs/presentation/archive/early-portal/Guides/GuardOn_Visitor_Quick_Start-preview.png",
+    "bytes": 87289,
+    "sha256": "3c5e4c5d34928a663e84d940297dc526f13245e89b50ea831d92e1466e4c04a5"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Guides/GuardOn_Visitor_Quick_Start.html",
+    "file": "docs/presentation/archive/early-portal/Guides/GuardOn_Visitor_Quick_Start.html",
+    "bytes": 7053,
+    "sha256": "4fb43ffc2df2b180c04e1b9886c8e4f84fcf84c69e25b339be744aa6fb116297"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Guides/GuardOn_Visitor_Quick_Start.pdf",
+    "file": "docs/presentation/archive/early-portal/Guides/GuardOn_Visitor_Quick_Start.pdf",
+    "bytes": 444896,
+    "sha256": "ba24b5b247d969b60efac9a19e6c7dac10680e0e4471945ba5cdede6e0db0d2d"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Guides/validation.json",
+    "file": "docs/presentation/archive/early-portal/Guides/validation.json",
+    "bytes": 228,
+    "sha256": "ce8bc57a86e3b5861e0183f08a4575cb223775f0cf1ece460993f466c71aa9a5"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Dashboard.png",
+    "file": "docs/presentation/archive/early-portal/QR/Dashboard.png",
+    "bytes": 8395,
+    "sha256": "999bd554044bee776e02966ae1aaa18c61fd3397495e9ec59b4a1a333b965317"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Dashboard.svg",
+    "file": "docs/presentation/archive/early-portal/QR/Dashboard.svg",
+    "bytes": 2401,
+    "sha256": "fcb05beb75006866fae3693f0b1ca492597354d605763bf19b1869ce8770940c"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/GitHub.png",
+    "file": "docs/presentation/archive/early-portal/QR/GitHub.png",
+    "bytes": 8320,
+    "sha256": "7c2bac4d89d60ed9767a2c4122d375336fa666d7a6156c1e240783ca877189a3"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/GitHub.svg",
+    "file": "docs/presentation/archive/early-portal/QR/GitHub.svg",
+    "bytes": 2394,
+    "sha256": "5f32749b241858240950ec8418de11f98bd8d3a6b692772a5aa7b433026480e6"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Guide.png",
+    "file": "docs/presentation/archive/early-portal/QR/Guide.png",
+    "bytes": 8307,
+    "sha256": "65e6e451e9c69371faeb09d9a68edf8b2aa706b71e7fb7c0f954df554214530e"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Guide.svg",
+    "file": "docs/presentation/archive/early-portal/QR/Guide.svg",
+    "bytes": 2387,
+    "sha256": "a78c5042bd475ae8202aa4ca9f8d23e705b75e2dedf9695badf189eac8d1340e"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Playground.png",
+    "file": "docs/presentation/archive/early-portal/QR/Playground.png",
+    "bytes": 8381,
+    "sha256": "96b1d62cca4dd70e0db1050c8993ed7e9cba6ff69509ee71bd8c1fb29937fe17"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Playground.svg",
+    "file": "docs/presentation/archive/early-portal/QR/Playground.svg",
+    "bytes": 2447,
+    "sha256": "f2341ba17d25999809950ef631c59fcc8896e421f3777cbbb44c85c51224f0a3"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Portal.png",
+    "file": "docs/presentation/archive/early-portal/QR/Portal.png",
+    "bytes": 8344,
+    "sha256": "f4f870bb43c71a457704050cd3b3b4bbc82a3ae292eecf2945c72fb81d3fbf81"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Portal.svg",
+    "file": "docs/presentation/archive/early-portal/QR/Portal.svg",
+    "bytes": 2442,
+    "sha256": "8f2c5140bbd1dd09fe5d799bfa778fe874314eb9436136a8de559ad903ac3276"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/verified-links.json",
+    "file": "docs/presentation/archive/early-portal/QR/verified-links.json",
+    "bytes": 1191,
+    "sha256": "6e5ddc489435b655dbf613e96de72de076bc5ab8124b0b520cd0d6af5ef396ff"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Video.png",
+    "file": "docs/presentation/archive/early-portal/QR/Video.png",
+    "bytes": 8891,
+    "sha256": "dda68406c7c996dd9785f2dfeb4d6a1dff7611aed75ba905d7fa6d0b31bb71ff"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/QR/Video.svg",
+    "file": "docs/presentation/archive/early-portal/QR/Video.svg",
+    "bytes": 2897,
+    "sha256": "bbc5ffa0d5dedd4d60db987f49f843b4fad5fb82398c25062a56324b06ac2199"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/architecture.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/architecture.png",
+    "bytes": 61274,
+    "sha256": "3d05f354aeb5f29f8d2bbc617c1707f51e6ffdf6c63d9ef11cdee43d146ae3f7"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/benchmark.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/benchmark.png",
+    "bytes": 140076,
+    "sha256": "ac61ef3f97172e4894ab723bdd38368348feb65314ae4dd9325467460ee4ebed"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/comparison.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/comparison.png",
+    "bytes": 144681,
+    "sha256": "a6dcde71cd4e86a562f8b0c6dc8e24f495cc6e93f12491aa690e8102f7c3db93"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/evidence.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/evidence.png",
+    "bytes": 134612,
+    "sha256": "fa4095857830fb23ed2eb11017c33cc6d5cb55b3871ead6e118fd48c3ca00631"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/guide.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/guide.png",
+    "bytes": 106511,
+    "sha256": "37070a27431f31398437faccdef5fb8e15155c9f34bba20625fd957aa71921e9"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/home.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/home.png",
+    "bytes": 114078,
+    "sha256": "395ff69c601a6efc258b1e5b578621ef56ca015cd2498ccfa9c40e5ffec2b92b"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/host.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/host.png",
+    "bytes": 46115,
+    "sha256": "cdbcc95ab04bd39f7f3a28f16c9315987d11bf9a11d99c0be9642004a2284454"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/injection.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/injection.png",
+    "bytes": 74604,
+    "sha256": "6341a1c5de7a326921058e7153630349d0827da8e80e7213c6a0506850feb614"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/library.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/library.png",
+    "bytes": 69644,
+    "sha256": "34528918c311150ec3d9163aa46709fa9f35cd79d8f9e989f63c09d66a554e8f"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/local.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/local.png",
+    "bytes": 57026,
+    "sha256": "4453339d7a7e74d4334cbed8f1f9835d1b4d570d334505e8a8a156a2b4b1bfe4"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/mobile.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/mobile.png",
+    "bytes": 49194,
+    "sha256": "23ffb7946b7f33357e4a33e89ad11c8e3d5f535e425a0762b656e21fa39f8535"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/official-portal-published.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/official-portal-published.png",
+    "bytes": 153101,
+    "sha256": "4989940638c17f5b6ab052f93897d265b63cc7b60779fe855ee4145234d1782e"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/output.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/output.png",
+    "bytes": 89063,
+    "sha256": "1d303ec745345c1950e39aae316ee8e4515098b1742c0ad1276a3e270052c11d"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/playground.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/playground.png",
+    "bytes": 102606,
+    "sha256": "e4a884cdfbc102fcc14747561a1774820ec27e1acbaf8a239e9489bea91f6af7"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/policy.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/policy.png",
+    "bytes": 119161,
+    "sha256": "e3281060d98885a766c072544b60eed7d53d6f9ba0c48f3c012950217795e9fd"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/research.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/research.png",
+    "bytes": 104017,
+    "sha256": "47bc6b90ca7b083dd5849711c9e1da0c99390b8e3167d52c34913bb99be4f6a9"
+  },
+  {
+    "source": "GuardOn_Presentation_Assets/Screenshots/resources.png",
+    "file": "docs/presentation/archive/early-portal/Screenshots/resources.png",
+    "bytes": 74912,
+    "sha256": "71e8adc6d87fea5ea5c53cecf29ec81ce74e3abd4559740c55260e40456f211f"
+  },
+  {
+    "source": "GuardOn_Final_Videos/GuardOn_Explained_Full.mp4",
+    "file": "docs/presentation/archive/previous-captioned-videos/GuardOn_Explained_Full.mp4",
+    "bytes": 15542938,
+    "sha256": "3de137287d5957c5f8005e29bb9511de311231e09f0073b8cf56d7d6188a3804"
+  },
+  {
+    "source": "GuardOn_Final_Videos/GuardOn_Explained_Full.srt",
+    "file": "docs/presentation/archive/previous-captioned-videos/GuardOn_Explained_Full.srt",
+    "bytes": 9368,
+    "sha256": "ab12d083a4fa4ab953c106bceedbbaae2d06a6a82f37dfb4a7e1126a2f2afb04"
+  },
+  {
+    "source": "GuardOn_Final_Videos/GuardOn_Presentation_3min.mp4",
+    "file": "docs/presentation/archive/previous-captioned-videos/GuardOn_Presentation_3min.mp4",
+    "bytes": 5555650,
+    "sha256": "017b6fa46b56c927763d61649b96b2d58f00284c16a17f6380f29b866b1f46e3"
+  },
+  {
+    "source": "GuardOn_Final_Videos/GuardOn_Presentation_3min.srt",
+    "file": "docs/presentation/archive/previous-captioned-videos/GuardOn_Presentation_3min.srt",
+    "bytes": 4121,
+    "sha256": "86fbe918778e92b3b04c666c0e4c9057786ed1eacd42d2d181dcb62e7b717876"
+  },
+  {
+    "source": "GuardOn_Final_Videos/README.md",
+    "file": "docs/presentation/archive/previous-captioned-videos/README.md",
+    "bytes": 1235,
+    "sha256": "cd775292adf5a3f0eb928281378c994d1580dc2a69df973f8ec9c38ef8f472d4"
+  },
+  {
+    "source": "GuardOn_Final_Videos/SHA256SUMS.txt",
+    "file": "docs/presentation/archive/previous-captioned-videos/SHA256SUMS.txt",
+    "bytes": 459,
+    "sha256": "c44b12376e900a98dca62d243021e2c3f95432a4841a9794c1769b3cacf13df9"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Videos/GuardOn_Explained_Full.mp4",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Explained_Full.mp4",
+    "bytes": 15542938,
+    "sha256": "3de137287d5957c5f8005e29bb9511de311231e09f0073b8cf56d7d6188a3804"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Videos/GuardOn_Explained_Full.srt",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Explained_Full.srt",
+    "bytes": 9368,
+    "sha256": "ab12d083a4fa4ab953c106bceedbbaae2d06a6a82f37dfb4a7e1126a2f2afb04"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Videos/GuardOn_Explained_Full_Narrated.mp4",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Explained_Full_Narrated.mp4",
+    "bytes": 19513464,
+    "sha256": "80dfe4757483581399fa20fd851779db072ae4b3227e191677034bf88e74fbe0"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Videos/GuardOn_Presentation_3min.mp4",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Presentation_3min.mp4",
+    "bytes": 5350128,
+    "sha256": "e089bef3a01f85e9a8f43297539693611e88222adae1c07c48d2f6409dbfee1b"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Videos/GuardOn_Presentation_3min.srt",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Presentation_3min.srt",
+    "bytes": 3732,
+    "sha256": "0badebd9d245af0004257a5e5d4ab978cf9764cf9ee53dc2de820de220deab79"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Videos/GuardOn_Presentation_3min_Narrated.mp4",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Presentation_3min_Narrated.mp4",
+    "bytes": 6914712,
+    "sha256": "0e59fa1ebfe630c03a7e4d756c9931b3d7f7b515a0498d2a6ab82e4f26306f4a"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Scripts/GuardOn_Explained_Full_발표대본.md",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Explained_Full_발표대본.md",
+    "bytes": 8474,
+    "sha256": "2760af0172dc1ab367a9879ea84a05636b2669f409e304f028db42e92442b5e3"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Scripts/GuardOn_Presentation_3min_발표대본.md",
+    "file": "docs/presentation/archive/explained-video-prototypes/GuardOn_Presentation_3min_발표대본.md",
+    "bytes": 3446,
+    "sha256": "fe14e94923451d9e617d753340d13ebbd906b05620adb20350059f01f420b8d6"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Natural_Narration/발표용_음성_생성_요청.txt",
+    "file": "docs/presentation/archive/narration-scripts/발표용_음성_생성_요청.txt",
+    "bytes": 3816,
+    "sha256": "9b249d54f1e22525b1cb70cd688241813184e031a19762453c0304bf0fb7cc7a"
+  },
+  {
+    "source": "GuardOn_Explained_Demo/Natural_Narration/전체_음성_생성_요청.txt",
+    "file": "docs/presentation/archive/narration-scripts/전체_음성_생성_요청.txt",
+    "bytes": 8501,
+    "sha256": "011798bba3d8ab00d27e17370aa80e055fef477e940dcf82b7fdebeb65b9eea1"
+  },
+  {
+    "source": "도구 호출 가드온.mp3",
+    "file": "docs/presentation/archive/narration-sample/도구 호출 가드온.mp3",
+    "bytes": 337536,
+    "sha256": "c24bf8fe67025c7195c1fd8cad1ef5e1af90652f6ddac8374003bf4562bc3580"
+  },
+  {
+    "source": "guardon-release-private/final-demo-20261218/plan.cjs",
+    "file": "docs/presentation/video-edit/plan.cjs",
+    "bytes": 8429,
+    "sha256": "ec8df3425a3b7f9eb1b8dd742b67385d4c9fc74970cc7e94edc97772bc6b3f98"
+  },
+  {
+    "source": "guardon-release-private/final-demo-20261218/edit-boxed.cjs",
+    "file": "docs/presentation/video-edit/edit-boxed.cjs",
+    "bytes": 7563,
+    "sha256": "4fb904b8692d5ba3f85470c246271ea7e2a3246b39b5959ebfce05daf85098e3"
+  },
+  {
+    "source": "GuardOn_Final_Service_Demos/GuardOn_Full_Demo_KR.srt",
+    "file": "docs/presentation/video-edit/GuardOn_Full_Demo_KR.srt",
+    "bytes": 8428,
+    "sha256": "da245efe69084ead5c5d7c2e4668c2a250098ca225593cb74f37a5fe1c8a5b72"
+  },
+  {
+    "source": "GuardOn_Final_Service_Demos/GuardOn_Presentation_Demo_KR.srt",
+    "file": "docs/presentation/video-edit/GuardOn_Presentation_Demo_KR.srt",
+    "bytes": 3357,
+    "sha256": "bddfe3008b3758c01c8aab4f616fa1dcb5dae973be9ccb52d575c20437ea2a2a"
+  }
+]

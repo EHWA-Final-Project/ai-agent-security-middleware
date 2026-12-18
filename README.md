@@ -197,6 +197,7 @@ GuardOn/
 
 | 문서 | 내용 |
 |---|---|
+| [최종 발표·제출 자료](docs/presentation/README.md) | 발표 PDF·포스터·시연 영상·PPT 캡처·QR·편집 시안 |
 | [설치·고객 연결](docs/final-release/CUSTOMER_QUICK_START.md) | 환경 설정, Library·Proxy, Evidence, 종료 |
 | [아키텍처](docs/final-release/FINAL_ARCHITECTURE.md) | 구성 요소와 실제 보호 경계 |
 | [실험 근거](docs/final-release/EXPERIMENT_EVIDENCE_MATRIX.md) | 수치별 출처, 조건, 분모와 제한 |
