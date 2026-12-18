@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import Portal from "./Portal";
 import "../styles.css";
 import "./portal.css";
+import "./redesign.css";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

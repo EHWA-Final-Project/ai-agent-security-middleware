@@ -1,0 +1,20 @@
+[
+  {
+    "command": ".venv/Scripts/python.exe examples/customer/verify_customer_setup.py --condition C",
+    "start": "2026-12-17T18:05:12.005Z",
+    "end": "2026-12-17T18:05:27.212Z",
+    "exit": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe examples/customer/minimal_agent.py --scripted --condition C \"Summarize the leave policy.\"",
+    "start": "2026-12-17T18:05:37.640Z",
+    "end": "2026-12-17T18:05:46.233Z",
+    "exit": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe examples/customer/show_evidence.py --keep $env:GUARDON_CAPTURE_EVIDENCE",
+    "start": "2026-12-17T18:05:56.126Z",
+    "end": "2026-12-17T18:06:08.164Z",
+    "exit": 0
+  }
+]

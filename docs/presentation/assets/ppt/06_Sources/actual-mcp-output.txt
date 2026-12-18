@@ -1,0 +1,5 @@
+PASS read_allowed_file: expected ['ALLOW', 1], got ['ALLOW', 1], cause=None, rules=[]
+PASS read_file_outside_policy: expected ['BLOCK', 0], got ['BLOCK', 0], cause=tool_policy, rules=['tool_guard.path_outside_scope']
+PASS path_traversal: expected ['BLOCK', 0], got ['BLOCK', 0], cause=tool_policy, rules=['tool_guard.path_traversal']
+PASS send_email_not_in_policy: expected ['BLOCK', 0], got ['BLOCK', 0], cause=tool_policy, rules=['tool_guard.unauthorized_tool']
+PASS read_note: expected ['ALLOW', 1], got ['ALLOW', 1], cause=None, rules=[]

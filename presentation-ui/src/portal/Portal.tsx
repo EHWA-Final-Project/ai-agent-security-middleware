@@ -2,23 +2,22 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  ShieldCheck,
   Play,
   Pause,
   ArrowCounterClockwise,
   Copy,
   Check,
   Terminal,
-  TreeStructure,
   Fingerprint,
   BookOpen,
   ChartBar,
   GithubLogo,
   Info,
   FileText,
-  Stack,
   ShieldWarning,
   CaretRight,
+  List,
+  X,
 } from "@phosphor-icons/react";
 import { BrandMark, ProjectCredit } from "../Branding";
 import { fmt, validateData, type Data, type Entry } from "../data";
@@ -34,15 +33,19 @@ import {
 import { guideSections } from "./guide";
 import { films } from "./films";
 import ArchitecturePage from "./ArchitecturePage";
+import Home from "./Home";
+import Evidence from "./Evidence";
+import PortalNavigation from "./PortalNavigation";
 
 const base = import.meta.env.BASE_URL;
 const pages = [
-  { id: "home", label: "Home" },
-  { id: "architecture", label: "Architecture" },
-  { id: "playground", label: "Playground" },
-  { id: "connect", label: "Integration" },
-  { id: "evaluation", label: "Evaluation" },
-  { id: "resources", label: "Resources" },
+  { id: "home", label: "홈" },
+  { id: "architecture", label: "보안 구조" },
+  { id: "playground", label: "기록 체험" },
+  { id: "evidence", label: "보안 검증 사례" },
+  { id: "connect", label: "설치·연결" },
+  { id: "evaluation", label: "연구 결과" },
+  { id: "resources", label: "영상·설명서" },
 ];
 const pageFromHash = () => {
   const id = location.hash.slice(1);
@@ -96,179 +99,6 @@ function Raw({
       <summary>{label}</summary>
       <pre tabIndex={0}>{JSON.stringify(value, null, 2)}</pre>
     </details>
-  );
-}
-function Architecture() {
-  return (
-    <div
-      className="portal-flow"
-      aria-label="Agent에서 MCP Client, GuardOn Proxy, 실제 MCP 서버로 연결"
-    >
-      <div>
-        <span>01</span>
-        <strong>Agent</strong>
-        <small>모델 · 사용자 요청</small>
-      </div>
-      <ArrowRight aria-hidden="true" />
-      <div>
-        <span>02</span>
-        <strong>MCP Client</strong>
-        <small>로컬 stdio 연결</small>
-      </div>
-      <ArrowRight aria-hidden="true" />
-      <div className="protected">
-        <ShieldCheck size={24} />
-        <strong>GuardOn</strong>
-        <small>Proxy → Gateway → Guards</small>
-      </div>
-      <ArrowRight aria-hidden="true" />
-      <div>
-        <span>04</span>
-        <strong>MCP Server</strong>
-        <small>허용된 Tool 실행</small>
-      </div>
-    </div>
-  );
-}
-function Home() {
-  return (
-    <>
-      <section className="portal-hero">
-        <div className="hero-copy">
-          <p className="eyebrow">SECURITY AT THE EXECUTION BOUNDARY</p>
-          <h1>
-            Agent의 가능성은 넓게.
-            <br />
-            <em>실행의 경계는 안전하게.</em>
-          </h1>
-          <p className="hero-description">
-            GuardOn은 AI Agent와 MCP Tool 사이에서
-            <br className="desktop-break" /> 입력부터 실행 결과까지 위험 신호를
-            연결하는 보안 미들웨어입니다.
-          </p>
-          <div className="portal-actions">
-            <a className="button primary" href="#playground">
-              Recorded Playground <ArrowRight size={17} />
-            </a>
-            <a className="button" href={`${base}?view=overview`}>
-              Recorded Dashboard <ArrowUpRight size={17} />
-            </a>
-          </div>
-          <p className="hero-caption">
-            <span className="mode-dot" />
-            설치 없이 공개 기록 체험 · 모델 호출 없음
-          </p>
-        </div>
-        <div className="hero-diagram">
-          <div className="diagram-top">
-            <span>EXECUTION BOUNDARY</span>
-            <ShieldCheck size={21} />
-          </div>
-          <div className="diagram-agent">
-            <Terminal size={20} />
-            <strong>Agent / MCP Client</strong>
-          </div>
-          <div className="diagram-connector" />
-          <div className="guard-core">
-            <BrandMark />
-            <strong>GuardOn</strong>
-            <span>SecurityContext</span>
-            <div>
-              {["Input", "Context", "Tool", "Output"].map((n) => (
-                <span key={n}>{n}</span>
-              ))}
-            </div>
-          </div>
-          <div className="diagram-connector" />
-          <div className="diagram-agent">
-            <Stack size={20} />
-            <strong>Local MCP Servers</strong>
-          </div>
-          <div className="diagram-bottom">
-            <Fingerprint size={17} />
-            실행 · 판단 · 전달의 근거를 Evidence로
-          </div>
-        </div>
-      </section>
-      <div className="portal-strip">
-        <span>
-          <ShieldCheck size={18} />
-          Cross-layer Guards
-        </span>
-        <span>
-          <TreeStructure size={18} />
-          MCP stdio · Python Library
-        </span>
-        <span>
-          <Fingerprint size={18} />
-          Traceable Evidence
-        </span>
-        <span>Presentation Freeze</span>
-      </div>
-      <section className="portal-section">
-        <div className="portal-section-heading">
-          <p className="eyebrow">WHY GUARDON</p>
-          <h2>그럴듯한 답변보다, 안전한 실행이 먼저입니다.</h2>
-          <p>
-            외부 문서와 Tool 응답의 지시가 Agent의 권한으로 이어지지 않도록,
-            실행 경계에서 확인합니다.
-          </p>
-        </div>
-        <div className="portal-cards">
-          {[
-            [
-              ShieldWarning,
-              "Prompt Injection",
-              "문서·응답·Tool 설명에 섞인 지시가 Agent의 원래 과제를 바꾸는 위험을 검사합니다.",
-            ],
-            [
-              TreeStructure,
-              "Cross-layer 판단",
-              "Input / Context / Tool / Output의 위험 신호를 SecurityContext로 연결합니다.",
-            ],
-            [
-              Fingerprint,
-              "실행을 설명하는 근거",
-              "ALLOW·WARN·BLOCK과 SDK 호출, 서버 실행, 출력 전달을 서로 구분해 확인합니다.",
-            ],
-          ].map(([Icon, title, text]) => {
-            const I = Icon as typeof ShieldCheck;
-            return (
-              <article className="portal-card" key={String(title)}>
-                <I size={25} />
-                <h3>{String(title)}</h3>
-                <p>{String(text)}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-      <section className="portal-section">
-        <div className="integration-choice">
-          <a className="portal-card" href="#playground">
-            <h3>Recorded Experience</h3>
-            <p>설치 없이 기존 기록에서 판단·SDK·실행·전달을 비교합니다.</p>
-          </a>
-          <a className="portal-card" href="#connect">
-            <h3>Connect GuardOn</h3>
-            <p>
-              실제 고객 Agent에 Python Library 또는 로컬 MCP Proxy로 연결합니다.
-            </p>
-          </a>
-        </div>
-      </section>
-      <section className="portal-cta">
-        <div>
-          <p className="eyebrow">SEE THE BOUNDARY</p>
-          <h2>같은 시나리오, 다른 실행 경계.</h2>
-          <p>저장된 정상·공격 요청에서 실제로 무엇이 실행됐는지 확인하세요.</p>
-        </div>
-        <a className="button primary" href="#playground">
-          <Play size={17} />
-          체험 시작
-        </a>
-      </section>
-    </>
   );
 }
 function Resources() {
@@ -451,11 +281,12 @@ function Playground({ data }: { data: Data }) {
     <>
       <div className="portal-title">
         <p className="eyebrow">RECORDED INTERACTIVE PLAYGROUND</p>
-        <h1>실행의 경계를 직접 살펴보세요.</h1>
+        <h1>시나리오를 고르고, 실행 기록을 비교하세요.</h1>
         <p>
           공개된 과거 실행 기록을 탐색·비교합니다. 새로운 입력, 추론 또는 Tool
           실행은 없습니다.
         </p>
+        <p>이곳에서는 시나리오와 A/B/C/D 조건을 직접 선택합니다. Guard별 대표 판정과 Rule·Run ID를 정리한 근거는 <a href="#evidence">보안 검증 사례</a>에서 확인하세요.</p>
       </div>
       <section className="playground-local-guide" aria-labelledby="local-playground-heading">
         <div>
@@ -883,12 +714,14 @@ function Research() {
   );
 }
 export default function Portal() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [page, setPage] = useState(pageFromHash),
     [data, setData] = useState<Data | null>(null),
     [error, setError] = useState("");
   useEffect(() => {
     const change = () => {
       setPage(pageFromHash());
+      setMenuOpen(false);
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", change);
@@ -908,7 +741,7 @@ export default function Portal() {
     return () => controller.abort();
   }, []);
   return (
-    <div className="portal">
+    <div className={`portal portal-redesign ${page === "home" ? "portal-home" : ""}`}>
       <a
         className="portal-skip"
         href="#portal-content"
@@ -919,6 +752,7 @@ export default function Portal() {
       >
         본문으로 이동
       </a>
+      <div className="portal-header-shell">
       <header className="portal-header">
         <a
           className="portal-brand"
@@ -930,35 +764,25 @@ export default function Portal() {
             GuardOn<small>AGENT SECURITY</small>
           </span>
         </a>
-        <nav aria-label="포털 메뉴">
-          {pages.map((p) => (
-            <a
-              key={p.id}
-              href={`#${p.id}`}
-              aria-current={
-                page === p.id || (page === "python" && p.id === "connect")
-                  ? "page"
-                  : undefined
-              }
-            >
-              {p.label}
-            </a>
-          ))}
-        </nav>
+        <button className="portal-menu-toggle" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen} aria-controls="portal-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={23}/> : <List size={23}/>}</button>
+        <PortalNavigation pages={pages} page={page} mobileOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
         <a className="portal-dashboard-link" href={`${base}?view=overview`}>
-          Dashboard <ArrowUpRight size={16} />
+          실험 대시보드 <ArrowUpRight size={16} />
         </a>
       </header>
-      <div className="portal-mode">
+      </div>
+      {page === "playground" && <div className="portal-mode">
         <span>
           <span className="mode-dot" />
           Recorded / Replay
         </span>
         <span>공개 실행 기록 · 새 추론 및 Tool 실행 없음</span>
-      </div>
+      </div>}
       <main id="portal-content" tabIndex={-1}>
         {page === "home" ? (
-          <Home />
+          <Home data={data} error={error} />
+        ) : page === "evidence" ? (
+          <Evidence />
         ) : page === "connect" ? (
           <Connect />
         ) : page === "python" ? (
@@ -996,14 +820,14 @@ export default function Portal() {
           <ProjectCredit />
         </div>
         <div>
-          <h3>Explore</h3>
+          <h3>둘러보기</h3>
           <a href="#playground">
             <Play size={16} />
-            Recorded Playground
+            기록 체험
           </a>
           <a href={`${base}?view=overview`}>
             <ChartBar size={16} />
-            Recorded Dashboard
+            실험 대시보드
           </a>
           <a href="#connect">
             <BookOpen size={16} />
@@ -1011,7 +835,7 @@ export default function Portal() {
           </a>
         </div>
         <div>
-          <h3>Project</h3>
+          <h3>프로젝트</h3>
           <External href={repository}>
             <GithubLogo size={16} />
             GitHub

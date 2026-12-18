@@ -1,0 +1,14 @@
+{
+  "answer": "Answer: {\"content\": \"Annual leave: 15 days. Request through the HR portal.\"}",
+  "stopped_by": null,
+  "calls": [
+    {
+      "tool": "files/read_file",
+      "decision": "ALLOW",
+      "rules": [],
+      "executed": true,
+      "delivered": true,
+      "cause": null
+    }
+  ]
+}
