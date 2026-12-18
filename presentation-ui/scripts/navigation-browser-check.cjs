@@ -19,7 +19,7 @@ async function main() {
     await trigger.focus();await page.keyboard.press('Enter');assert(await panel.isVisible());
     await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#playground');
     await page.keyboard.press('Escape');assert(!(await panel.isVisible()));assert(await trigger.evaluate(e=>e===document.activeElement));
-    await page.keyboard.press('ArrowDown');assert(await panel.isVisible());assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#playground');
+    await page.keyboard.press('ArrowDown');assert(await panel.isVisible());await page.waitForFunction(()=>document.activeElement?.getAttribute('href')==='#playground');
     await panel.locator('a').first().click();await page.locator('.playground-layout').waitFor();assert(!(await panel.isVisible()));
     await page.locator('#nav-trigger-evidence').click();assert(await page.locator('#nav-panel-evidence').isVisible());await page.mouse.click(8,700);assert(!(await page.locator('#nav-panel-evidence').isVisible()),'outside click closes');
     await page.locator('#nav-trigger-resources').focus();await page.keyboard.press('Enter');
