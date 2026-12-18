@@ -56,14 +56,16 @@ export default function PortalNavigation({ pages, page, mobileOpen, onNavigate }
       const panel = panels[p.id];
       const current = page === p.id || (page === "python" && p.id === "connect");
       if (!panel) return <a key={p.id} className="nav-home" href={`#${p.id}`} aria-current={current ? "page" : undefined} onPointerEnter={() => { cancelClose(); setOpen(null); }} onClick={() => { setOpen(null); onNavigate(); }}>{p.label}</a>;
-      return <div className="nav-disclosure" key={p.id}>
-        <button className="nav-trigger" id={`nav-trigger-${p.id}`} aria-expanded={open === p.id} aria-controls={`nav-panel-${p.id}`} aria-current={current ? "page" : undefined}
-          onPointerEnter={e => { if (e.pointerType === "mouse" && matchMedia("(hover: hover)").matches) { cancelClose(); setOpen(p.id); } }}
+      return <div className="nav-disclosure" key={p.id}
+        onPointerEnter={e => { if (e.pointerType === "mouse" && matchMedia("(hover: hover)").matches) { cancelClose(); setOpen(p.id); } }}>
+        <a className="nav-page-link" id={`nav-page-${p.id}`} href={`#${p.id}`} aria-current={current ? "page" : undefined}
+          onClick={() => { cancelClose(); setOpen(null); onNavigate(); }}>{p.label}</a>
+        <button className="nav-trigger" id={`nav-trigger-${p.id}`} aria-label={`${p.label} 하위 메뉴`} aria-expanded={open === p.id} aria-controls={`nav-panel-${p.id}`}
           onClick={() => { cancelClose(); setOpen(open === p.id ? null : p.id); }}
           onKeyDown={e => { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(p.id); requestAnimationFrame(() => nav.current?.querySelector<HTMLAnchorElement>(`#nav-panel-${p.id} a`)?.focus()); } }}>
-          {p.label}<CaretDown size={12} aria-hidden="true"/>
+          <CaretDown size={12} aria-hidden="true"/>
         </button>
-        <div className="nav-panel" id={`nav-panel-${p.id}`} aria-labelledby={`nav-trigger-${p.id}`} hidden={open !== p.id}>
+        <div className="nav-panel" id={`nav-panel-${p.id}`} aria-labelledby={`nav-page-${p.id}`} hidden={open !== p.id}>
           <div className="nav-panel-intro"><span>GuardOn · {p.label}</span><p>{panel.description}</p></div>
           <div className="nav-panel-links">{panel.links.map(link => <a href={link.href} key={link.href} onClick={() => { setOpen(null); onNavigate(); }}><span><strong>{link.label}</strong><small>{link.description}</small></span><ArrowRight size={18} aria-hidden="true"/></a>)}</div>
         </div>

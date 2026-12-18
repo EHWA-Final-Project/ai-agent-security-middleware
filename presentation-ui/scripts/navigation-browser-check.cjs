@@ -10,6 +10,11 @@ async function main() {
     const page = await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:2});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(base+'portal/#home',{waitUntil:'networkidle'});
+    for(const route of ['architecture','playground','evidence','connect','evaluation','resources']){
+      await page.locator(`#nav-page-${route}`).click();await page.waitForURL(`**/#${route}`);
+      assert.equal(await page.locator('.nav-panel:not([hidden])').count(),0,'direct navigation closes submenu');
+    }
+    await page.goto(base+'portal/#home',{waitUntil:'networkidle'});
     const trigger=page.locator('#nav-trigger-playground'), panel=page.locator('#nav-panel-playground');
     await trigger.hover();assert.equal(await trigger.getAttribute('aria-expanded'),'true');assert(await panel.isVisible());
     await panel.locator('a').first().hover();await page.waitForTimeout(220);assert(await panel.isVisible(),'pointer can enter panel');
@@ -31,6 +36,7 @@ async function main() {
     if(shot)await mobile.screenshot({path:path.join(shot,'mobile-dropdown.png')});
     assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await mobile.locator('#nav-panel-connect a[href="#python"]').tap();await mobile.waitForURL('**/#python');assert(!(await mobile.locator('#portal-navigation').isVisible()));
     await mobile.locator('.portal-menu-toggle').tap();assert(!(await mobile.locator('#nav-panel-connect').isVisible()),'reopening starts collapsed');await mobile.locator('#nav-trigger-evidence').tap();assert(await mobile.locator('#nav-panel-evidence').isVisible());await mobile.locator('#nav-trigger-evidence').tap();assert(!(await mobile.locator('#nav-panel-evidence').isVisible()));
+    await mobile.locator('#nav-page-evidence').tap();await mobile.waitForURL('**/#evidence');assert(!(await mobile.locator('#portal-navigation').isVisible()),'mobile page label navigates and closes menu');
     assert.deepEqual(errors,[]);console.log('PASS: hover traversal, mouse leave, keyboard Enter/Tab/ArrowDown/Escape/focus, outside click, navigation close, tablet bounds, mobile tap/toggle/reset.');
   } finally { await browser.close(); }
 }
